@@ -1215,16 +1215,12 @@ function isValidTimeValue(value) {
   });
 }
 
+// 与 Obsidian 的判定一致：首行恰好是 --- 才算属性区开始，结束于下一行行首的 ---。
+// Obsidian 不校验 YAML 内容是否合法（无效属性同样整块隐藏），... 也不是结束标记。
 function frontmatterEnd(lines) {
-  if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0] || "")) return -1;
-  let hasProperty = false;
+  if (!/^\uFEFF?---\r?$/.test(lines[0] || "")) return -1;
   for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^(?:---|\.\.\.)[ \t]*\r?$/.test(line)) return i;
-    if (hasProperty || /^\s*(?:#|$)/.test(line)) continue;
-    // 分隔线后的正文也可能含有独占一行的省略号，属性区应以 YAML 键值开始。
-    if (/^\s*-\s/.test(line) || !/^\s*(?:\{|.+?:(?:\s|$))/.test(line)) return -1;
-    hasProperty = true;
+    if (/^---/.test(lines[i])) return i;
   }
   return -1;
 }
@@ -1258,10 +1254,24 @@ function scanTaskMarkdown(content) {
     } else {
       while (indent < listIndents[listIndents.length - 1]) listIndents.pop();
       let base = listIndents[listIndents.length - 1];
-      const item = text.slice(base).match(/^ {0,3}(?:[-+*]|\d{1,9}[.)])(?:[ \t]{1,4}|$)/);
-      if (item) {
-        base += item[0].length;
-        listIndents.push(base);
+      const seg = text.slice(base);
+      // 缩进超出容器基准 4 空格是缩进代码块或段落续行，里面的围栏和复选框都是字面文本。
+      // 合法的嵌套列表项达不到这个深度（达到时 CommonMark 也不再视作列表项）。
+      if (indent >= base + 4) {
+        const cr = line.endsWith("\r") ? "\r" : "";
+        lines[i] = "\u2588".repeat(line.length - cr.length) + cr;
+        continue;
+      }
+      // 分隔线不是列表项（CommonMark 中分隔线优先），否则 - - - 会被当成列表。
+      if (!/^ {0,3}([*_-])(?:[ \t]*\1){2,}[ \t]*$/.test(seg)) {
+        const item = seg.match(/^ {0,3}(?:[-+*]|\d{1,9}[.)])(?=[ \t]|$)/);
+        if (item) {
+          let sp = 0;
+          while (seg[item[0].length + sp] === " ") sp++;
+          // 标记后超过 4 个空格时正文缩进只算 1 格，其余空格属于缩进代码。
+          base += item[0].length + (sp > 4 ? 1 : sp || 1);
+          listIndents.push(base);
+        }
       }
       const open = text.slice(base).match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
       if (open && !(open[1][0] === "`" && open[2].includes("`"))) {
