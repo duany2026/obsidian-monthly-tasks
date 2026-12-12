@@ -1215,35 +1215,58 @@ function isValidTimeValue(value) {
   });
 }
 
+function frontmatterEnd(lines) {
+  if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0] || "")) return -1;
+  let hasProperty = false;
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^(?:---|\.\.\.)[ \t]*\r?$/.test(line)) return i;
+    if (hasProperty || /^\s*(?:#|$)/.test(line)) continue;
+    // 分隔线后的正文也可能含有独占一行的省略号，属性区应以 YAML 键值开始。
+    if (/^\s*-\s/.test(line) || !/^\s*(?:\{|.+?:(?:\s|$))/.test(line)) return -1;
+    hasProperty = true;
+  }
+  return -1;
+}
+
 // 遮罩与原文的 UTF-16 长度和换行一致，便于按匹配位置原位写回。
 function maskFrontmatter(content) {
-  const lines = String(content == null ? "" : content).split("\n");
-  if (!/^\uFEFF?---[ \t]*\r?$/.test(lines[0])) return content;
-  for (let i = 1; i < lines.length; i++) {
-    if (/^(?:---|\.\.\.)[ \t]*\r?$/.test(lines[i])) {
-      for (let j = 0; j <= i; j++) {
-        const cr = lines[j].endsWith("\r") ? "\r" : "";
-        lines[j] = "\u2588".repeat(lines[j].length - cr.length) + cr;
-      }
-      break;
-    }
+  const lines = content.split("\n");
+  const end = frontmatterEnd(lines);
+  for (let i = 0; i <= end; i++) {
+    const cr = lines[i].endsWith("\r") ? "\r" : "";
+    lines[i] = "\u2588".repeat(lines[i].length - cr.length) + cr;
   }
-  return lines.join("\n");
+  return lines;
 }
 
 function scanTaskMarkdown(content) {
-  const lines = maskFrontmatter(content).split("\n");
+  const lines = maskFrontmatter(content);
+  const listIndents = [0];
   let fence = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    let inside = false;
+    const text = line.replace(/\r$/, "").replace(/^\s+/, ws => ws.replace(/\t/g, "    "));
+    const indent = text.search(/\S/);
+    if (indent === -1) continue;
+
+    // 围栏缩进相对列表正文计算。退回上级列表时，未闭合的围栏也随之结束。
+    if (fence && indent < fence.base) fence = null;
+    let inside = !!fence;
     if (fence) {
-      inside = true;
-      if (new RegExp(`^\\s{0,3}${fence.char}{${fence.length},}[ \\t]*\\r?$`).test(line)) fence = null;
+      if (fence.close.test(text.slice(fence.base))) fence = null;
     } else {
-      const open = line.replace(/\r$/, "").match(/^\s{0,3}(`{3,}|~{3,})(.*)$/);
+      while (indent < listIndents[listIndents.length - 1]) listIndents.pop();
+      let base = listIndents[listIndents.length - 1];
+      const item = text.slice(base).match(/^ {0,3}(?:[-+*]|\d{1,9}[.)])(?:[ \t]{1,4}|$)/);
+      if (item) {
+        base += item[0].length;
+        listIndents.push(base);
+      }
+      const open = text.slice(base).match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
       if (open && !(open[1][0] === "`" && open[2].includes("`"))) {
-        fence = { char: open[1][0], length: open[1].length, line: i };
+        const close = new RegExp(`^ {0,3}${open[1][0]}{${open[1].length},}[ \\t]*$`);
+        fence = { base, close, line: i };
         inside = true;
       }
     }
@@ -1252,9 +1275,9 @@ function scanTaskMarkdown(content) {
       lines[i] = "\u2588".repeat(line.length - cr.length) + cr;
     }
   }
-  // 未闭合代码块之后不能追加任务，写入点截在开栏之前。
+  // 顶层围栏不会因退出列表而结束，须在开栏之前写入。
   const masked = lines.join("\n");
-  const end = fence ? lines.slice(0, fence.line).join("\n").length + (fence.line ? 1 : 0) : masked.length;
+  const end = fence && fence.base === 0 ? lines.slice(0, fence.line).join("\n").length + (fence.line ? 1 : 0) : masked.length;
   return { masked, end };
 }
 
