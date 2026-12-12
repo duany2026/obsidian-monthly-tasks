@@ -1,30 +1,5 @@
-/**
- * ============================================================
- * 月历任务插件样式 (Monthly Tasks Plugin)
- * ============================================================
- *
- * 版本：1.9.0
- * 作者：duany
- *
- * 样式架构：
- * - CSS 变量：颜色、间距、圆角等设计令牌
- * - 基础布局：容器、标题、网格
- * - 视图组件：月历头部、日期格子、任务项
- * - 模态框：任务创建、日期选择器
- * - 响应式：移动端适配
- * - 深色模式：自动适配 Obsidian 主题
- *
- * 作用域约定：凡是通用类名（.task-item、.day-cell、.nav-btn、.modal-buttons…）的规则，
- * 一律前置 :where(.mt-scope)。.mt-scope 由 main.js 挂在插件的每个根上（月历视图根、
- * 四个弹窗、body 上的日期浮层），所以这些规则只在插件自己的界面里生效，不会和主题或
- * 别的插件的同名类互相影响。:where() 不增加特异性，层叠顺序与不加时完全一样。
- * 新增规则照此写；自带 mt- 前缀或已含根类（.monthly-tasks-container、.create-task-modal…）
- * 的选择器不用再加。
- *
- * ============================================================
- */
+/* 通用类名限定在 .mt-scope 内，避免覆盖宿主与其他插件的同名控件。 */
 
-/* ========== CSS 变量 ========== */
 .monthly-tasks-container {
 	--primary-50: #EFF6FF;
 	--primary-100: #DBEAFE;
@@ -33,31 +8,27 @@
 	--primary-500: #3B82F6;
 	--primary-600: #2563EB;
 	--primary-700: #1D4ED8;
-	
+
 	--success: #10B981;
 	--warning: #F59E0B;
 	--danger: #EF4444;
 	--info: #06B6D4;
-	
-	/* 休息日配色 - 更醒目的红色系 */
+
 	--holiday-bg: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
 	--holiday-text: #DC2626;
 	--holiday-border: #FCA5A5;
-	
-	/* 调休上班日配色 - 醒目的蓝色系 */
+
 	--workday-bg: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
 	--workday-text: #2563EB;
 	--workday-border: #93C5FD;
 	--workday-badge: #3B82F6;
-	
-	/* 周末配色 - 温和的蓝色 */
+
 	--weekend-bg: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
 	--weekend-text: #0369A1;
 	--weekend-border: #7DD3FC;
-	
-	/* 普通工作日 - 干净的白色 */
+
 	--weekday-bg: #FFFFFF;
-	
+
 	--gray-50: #F9FAFB;
 	--gray-100: #F3F4F6;
 	--gray-200: #E5E7EB;
@@ -67,50 +38,43 @@
 	--gray-600: #4B5563;
 	--gray-700: #374151;
 	--gray-900: #111827;
-	
+
 	--bg-primary: #FFFFFF;
 	--bg-secondary: #F8FAFC;
 	--bg-tertiary: #F1F5F9;
-	
+
 	--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 	--shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 	--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-	
+
 	--radius-sm: 6px;
 	--radius: 12px;
 	--radius-lg: 16px;
-	
+
 	--transition: all 0.2s ease;
 }
 
-/* ========== 容器 ========== */
 .monthly-tasks-container {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
-	/* height:100% + padding 在默认 content-box 下会渲染成 100%+24px，容器恒溢出
-	   view-content 24px（被裁切的幽灵溢出）；border-box 让高度口径与 100% 一致 */
+
 	box-sizing: border-box;
 	padding: 12px;
 	background: var(--bg-secondary);
 	font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-	/* 矮面板（右侧栏/矮视口）下 6 行网格整体可滚，最后若干周不再被裁切不可达 */
+
 	overflow-y: auto;
 	min-height: 0;
-	/* 切换到其他视图再切回时，Obsidian 对 .view-content 的高度约束在重新挂载后才异步生效，
-	   期间容器按自然内容高度布局会瞬间溢出 → 滚动条闪现又消失，经典滚动条占用宽度导致
-	   网格左右抖动。固定预留滚动条槽位，滚动条出现/消失不再改变内容宽度。 */
+
 	scrollbar-gutter: stable;
 }
 
-/* 本视图的滚动由 .monthly-tasks-container 自行管理，view-content 永远无需自身滚动；
-   overflow:hidden 消除重挂载瞬间高度链未就绪时它在右侧闪现的滚动条 */
 .workspace-leaf-content[data-type="monthly-tasks-view"] .view-content {
 	overflow: hidden;
 }
 
-/* ========== 头部导航 ========== */
 :where(.mt-scope) .monthly-header {
 	display: flex;
 	align-items: center;
@@ -161,8 +125,6 @@
 	transform: scale(0.95);
 }
 
-/* 顶栏按钮可用键盘操作（Tab 聚焦，Enter/空格触发）：键盘聚焦时给一圈可见的焦点环；
-   鼠标、触屏点击不触发 :focus-visible，观感不变 */
 :where(.mt-scope) .nav-btn:focus-visible,
 :where(.mt-scope) .today-btn:focus-visible,
 :where(.mt-scope) .month-title.clickable:focus-visible {
@@ -170,10 +132,6 @@
 	outline-offset: 2px;
 }
 
-/* 视图切换按钮（v1.6.0 批次一）：原 .nav-btn.close-btn 的两条规则随 × 按钮一并删除
-   （Obsidian 标签页自带关闭，插件再放一个 × 既冗余又容易误触）。切换按钮沿用 .nav-btn
-   的全部基础样式（尺寸/圆角/hover/active），这里只补一条「当前处于日程视图」的弱强调，
-   让用户不看格子也能知道自己在哪个视图——不改变按钮位置，避免顶栏抖动。 */
 :where(.mt-scope) .nav-btn.view-toggle-btn.is-agenda {
 	color: var(--primary-600);
 	background: var(--primary-100);
@@ -227,15 +185,11 @@
 
 :where(.mt-scope) .today-btn:active {
 	transform: translateY(0);
-	/* 按下时的深色反馈（触屏修复 hover 粘滞后，按压反馈由 :active 承担，不会粘住） */
+
 	background: var(--primary-100);
 	border-color: var(--primary-200);
 }
 
-/* 真机反馈回退：图标化方案下线，「回到本月」恢复 v1.4.2 文本按钮 */
-
-/* 批次二⑤：漏斗筛选按钮 —— 与 .nav-btn 同尺寸，激活筛选时右上角挂一个色点角标，
-   不展开面板也能看出「当前不是全部」 */
 :where(.mt-scope) .nav-btn.filter-btn.filter-active {
 	position: relative;
 	color: var(--primary-600);
@@ -253,7 +207,6 @@
 	border: 1px solid var(--bg-secondary);
 }
 
-/* ========== 星期标题 ========== */
 :where(.mt-scope) .weekday-header {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
@@ -277,25 +230,22 @@
 	background: var(--holiday-bg);
 }
 
-/* ========== 日历网格 ========== */
 :where(.mt-scope) .calendar-grid {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	/* 行数随实际渲染的周数（5 或 6 周）生成，配合 generateMonthCalendar 不再固定 6 行 */
+
 	grid-auto-rows: 1fr;
 	gap: 4px;
 	flex: 1;
 	min-height: 0;
 }
 
-/* ========== 日期格子 ========== */
 :where(.mt-scope) .day-cell {
 	display: flex;
 	flex-direction: column;
 	padding: 4px 5px;
 	background: var(--bg-primary);
-	/* 所有格子统一 1px 边框盒：today 此前 2px、工作日 0px、节假日 1px，
-	   网格中同行格子内容区错位；透明边框不占视觉、只统一盒模型 */
+
 	border: 1px solid transparent;
 	border-radius: var(--radius);
 	box-shadow: var(--shadow-sm);
@@ -315,13 +265,10 @@
 	transform: scale(0.98);
 }
 
-/* 其他月份 */
 :where(.mt-scope) .day-cell.other-month {
 	opacity: 0.4;
 }
 
-/* 字体度量探针（main.js onload 里量数字墨迹偏移与基线用）：
-   不参与布局、不可见，只为拿到当前主题/字号下的真实度量 */
 .mt-measure-probe {
 	position: absolute;
 	visibility: hidden;
@@ -335,28 +282,22 @@
 	height: 0;
 }
 
-/* 今天 - 简洁高亮显示（描边 + 轻投影，不再用外圈光晕强调）。
-   1px 边框 + inset 内描边凑出 2px 观感，外盒与其他格子的 1px 边框对齐 */
 :where(.mt-scope) .day-cell.today {
 	border: 1px solid var(--primary-500);
 	box-shadow: inset 0 0 0 1px var(--primary-500), 0 1px 4px rgba(59, 130, 246, 0.15);
 	background: linear-gradient(135deg, var(--primary-50) 0%, #dbeafe 100%);
 }
 
-/* 不再覆盖字号：此前固定 15px 会在移动端（13px）放大日期、桌面端（17/19px）缩小日期，
-   两端观感不一致；今天与其他日期同字号，仅用颜色和加粗区分 */
 :where(.mt-scope) .day-cell.today .day-number {
 	color: var(--primary-700);
 	font-weight: 600;
 }
 
-/* 当日高亮优先级最高，覆盖节假日样式 */
 :where(.mt-scope) .day-cell.today.holiday .day-number,
 :where(.mt-scope) .day-cell.today.weekend .day-number {
 	font-weight: 600;
 }
 
-/* 普通工作日 */
 :where(.mt-scope) .day-cell.weekday {
 	background: var(--weekday-bg);
 }
@@ -365,7 +306,6 @@
 	color: var(--gray-900);
 }
 
-/* 周末 - 温和蓝色 */
 :where(.mt-scope) .day-cell.weekend {
 	background: var(--weekend-bg);
 	border: 1px solid var(--weekend-border);
@@ -376,7 +316,6 @@
 	font-weight: 600;
 }
 
-/* 节假日 - 醒目红色 */
 :where(.mt-scope) .day-cell.holiday {
 	background: var(--holiday-bg);
 	border: 1px solid var(--holiday-border);
@@ -387,7 +326,6 @@
 	font-weight: 700;
 }
 
-/* 调休上班日 - 醒目蓝色 */
 :where(.mt-scope) .day-cell.workday {
 	background: var(--workday-bg);
 	border: 1px solid var(--workday-border);
@@ -398,15 +336,12 @@
 	font-weight: 600;
 }
 
-/* 调休标识 - 左下角。文案走 CSS 变量：伪元素 content 是编译期常量、i18n 够不着，
-   由 main.js 的 applyBadgeLocale() 按界面语言写入，'班' 只是兜底值 */
 :where(.mt-scope) .day-cell.workday::after {
 	content: var(--mt-badge-work, '班');
 	position: absolute;
 	bottom: 4px;
 	left: 4px;
-	/* 单字（班）时是 16px 圆点；英文 Work 这类长文案会被硬宽度裁掉，
-	   改 min-width + padding 让它自动扩成胶囊 */
+
 	min-width: 16px;
 	height: 16px;
 	padding: 0 3px;
@@ -423,20 +358,16 @@
 	justify-content: center;
 }
 
-/* 今天同时是周末/节假日/调休日时保持蓝色外框：.day-cell.today 与类型规则同优先级且在前，
-   外框色会被类型色覆盖；复合选择器提权，与暗色主题（today 规则在后天然胜出）对齐 */
 :where(.mt-scope) .day-cell.today.weekend,
 :where(.mt-scope) .day-cell.today.holiday,
 :where(.mt-scope) .day-cell.today.workday {
 	border-color: var(--primary-500);
 }
 
-/* hover 的 box-shadow 会整体替换 today 的内描边，悬停时补回 */
 :where(.mt-scope) .day-cell.today:hover {
 	box-shadow: inset 0 0 0 1px var(--primary-500), var(--shadow-md);
 }
 
-/* ========== 日期头部 ========== */
 :where(.mt-scope) .day-header {
 	display: flex;
 	flex-direction: column;
@@ -460,7 +391,6 @@
 	font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* 农历信息 - 优化字体，单行显示 */
 :where(.mt-scope) .lunar-info {
 	font-size: 10px;
 	color: var(--gray-600);
@@ -479,7 +409,6 @@
 	font-weight: 500;
 }
 
-/* 节假日名称（如"春节"、"国庆"） */
 :where(.mt-scope) .holiday-name {
 	font-size: 10px;
 	font-weight: 500;
@@ -491,7 +420,6 @@
 	margin-top: 1px;
 }
 
-/* ========== 任务列表 ========== */
 :where(.mt-scope) .day-tasks {
 	display: flex;
 	flex-direction: column;
@@ -499,36 +427,14 @@
 	flex: 1;
 	overflow-y: auto;
 	overflow-x: hidden;
-	/* 审计 M14：格子内**不显示**滚动条（v1.7.6 起，此前只在手机端媒体查询里隐藏）。
-	   原因是 Chromium 121 起的级联规则：元素上只要有非 auto 的 scrollbar-width 或
-	   任何 scrollbar-color，就整体忽略该元素所有 ::-webkit-scrollbar* 伪元素样式、
-	   改走原生滚动条。原先这里写的是 `scrollbar-width: thin` + `scrollbar-color`，
-	   于是下面那段自定义 3px 细条**从未生效**，实际渲染成原生 thin = 10px。
-	   经典（非 overlay）滚动条要从内容盒里扣宽度，而 .day-tasks 是每格独立的滚动
-	   容器 → 只有内容溢出的那一格被扣 10px、同排邻居不扣；格子字号 10px、一个汉字
-	   恰约 10px，所以「原本一行四个字、有了滚动条只剩三个」是精确的，不是观感误差。
-	   隐藏后实测条占 0px，格与格之间不再有宽窄差。
-	   代价：格内看不见滚动条（滚轮／触控板／触摸仍能滚）——这个代价手机端早在
-	   「批次四⑥」就接受过，现在只是两端统一。
-	   两条声明必须同时给：`scrollbar-width: none` 管 Firefox 与 Chromium 121+，
-	   `::-webkit-scrollbar{width:0}` 管更老的 Chromium/Safari；只改一条会在另一端漏。
-	   （另注：不能指望 `!important` 让 3px 生效——这不是层叠优先级之争，是渲染模式
-	   开关，标准属性一旦非 auto，伪元素根本不参与渲染。） */
+
 	scrollbar-width: none;
 }
 
-/* 审计 M14：宽度归零。原先这里是 3px 加 track/thumb/thumb:hover 三段配色，
-   全部是被上面 scrollbar-color 掐死的死代码；隐藏方案下也没有可着色的滑块，
-   一并删除，免得后来者以为改这里能调出细滚动条。
-   真要恢复「3px 细条」方案，需把 scrollbar-width 与 scrollbar-color 一起归 auto
-   （只归一个更糟：条会退回原生默认 15px），再把那三段配色加回来。 */
 :where(.mt-scope) .day-tasks::-webkit-scrollbar {
 	width: 0;
 	height: 0;
-	/* 2026-10-10 真机补丁：Android WebView（<Chromium 121）上 width:0 仍给经典滚动条
-	   保留 5px 内容宽（诊断实测 bar=5、文字盒 40.7→35.7px）；display:none 连占位一并
-	   关掉。Chromium 121+ 由上面 .day-tasks 的 scrollbar-width:none 接管（伪元素不参与
-	   渲染），不会走到这条，两端互不干扰。 */
+	/* 旧 Android WebView 的经典滚动条在宽度为零时仍可能占位。 */
 	display: none;
 }
 
@@ -557,9 +463,6 @@
 	flex-shrink: 0;
 }
 
-/* 任务内容：v1.5.4 全审合并——原先此处与暗色区之前各有一条 .task-content，
-   同特异度下后者靠源码顺序截胡（font-size/padding-left/font-family 全靠它生效），
-   合并为一条后字号收口规则（见移动端 ⑨）的覆盖面也更清楚 */
 :where(.mt-scope) .task-content {
 	flex: 1;
 	min-width: 0;
@@ -571,11 +474,6 @@
 	word-break: break-word;
 }
 
-/* 跨天/定时信息行统一「置顶独占一行」—— v1.7.3 两端对齐
-   原先只有手机端（@media max-width:480 批次四⑦）把 .task-time 折到任务上方，
-   桌面端留在右侧：同一批数据两种读法，且右侧那一列要常年占着宽度、挤短标题。
-   现在把手机端这套升为全局：色带 + 标题一行读到底，时间/N天 在上方小字。
-   字号仍分端（桌面沿用基处 9px，手机端 480 块里另压到 8px）。 */
 :where(.mt-scope) .day-cell .task-item {
 	flex-wrap: wrap;
 }
@@ -586,17 +484,12 @@
 	margin-left: 0;
 }
 
-/* ========== 类别标签（批次二⑧） ========== */
-/* 视觉通道纪律（v1.5.4 定稿）：「宽处」用尾部小号 #标签 文字，「窄处」（日历格子）只用
-   左缘色带，两者不同时出现。文字标签如今只剩创建弹窗的已有任务行（.existing-task-item）
-   一条路径——那里整行宽，够放；格子里渲染器已不再产出 .task-category，下面的
-   .task-item .task-category 选择器保留作防御，真出现文字也由色带段的规则统一隐藏。 */
 :where(.mt-scope) .task-item .task-category,
 :where(.mt-scope) .existing-task-item .task-category {
 	flex-shrink: 0;
 	font-size: 9px;
 	line-height: 1.3;
-	/* --gray-400 定义在 .monthly-tasks-container 上，弹窗内取不到，故留同值兜底 */
+
 	color: var(--gray-400, #9CA3AF);
 	margin-left: 4px;
 	white-space: nowrap;
@@ -608,14 +501,6 @@
 	color: #6b7280;
 }
 
-/* ========== 日历格子里的类别：左缘色带（v1.5.4 真机反馈） ========== */
-/* 原先只有手机端（@media max-width:480px）走色带、桌面端走 #标签 文字，同一个位置两端
-   说的是两件事——桌面端左缘那条是优先级（绿/黄/红），手机端左缘那条是类别（类别自己的色），
-   同一天同一条任务两端颜色不同。现在两端统一：格子只认色带，#标签 文字留给整行宽的
-   弹窗列表（.existing-task-item）与筛选面板对照用。
-   左缘槽位让给色带后，优先级与跨天的 border-left 一并取消——优先级仍有背景渐变 + 文字色，
-   跨天仍有时间行的「N天」，信息不丢，只是不再和色带抢同一条线。
-   选择器一律带 .day-cell 前缀：只作用于日历格子，不碰弹窗列表。 */
 :where(.mt-scope) .day-cell .task-item .task-category {
 	display: none;
 }
@@ -635,8 +520,6 @@
 	background: var(--mt-cat-color, #64748b);
 }
 
-/* 过期红条（.task-item.overdue::before）同在 left:0，两者同时出现时红条留在 0、
-   色带右移避让并补内边距，否则过期信号被色带盖掉 */
 :where(.mt-scope) .day-cell .task-item.overdue.has-category::after {
 	left: 2px;
 }
@@ -645,21 +528,14 @@
 	padding-left: 7px;
 }
 
-/* 左缘让位给类别色带：优先级与跨天不再画 border-left */
 :where(.mt-scope) .day-cell .task-item[class*="priority-bg-"],
 :where(.mt-scope) .day-cell .task-item.multi-day-task {
 	border-left-width: 0;
 }
 
-/* 跨天的 3px 蓝色 ::before 竖条同样占 left:0（与色带完全重叠），且窄格里遮挡文字，
-   一并取消；跨天延续由时间行「N天」表意（v1.5.0 起跨天无时间任务也会建时间行） */
 :where(.mt-scope) .day-cell .task-item.multi-day-task::before {
 	display: none;
 }
-
-/* v1.5.4 真机核验补充：色带只作用于日历格子，弹窗宽列表与筛选面板不受影响
-   （.existing-task-item 不在 .day-cell 内，天然不被上面这组规则命中；
-   优先级归零同样限定 .day-cell，弹窗/其他列表里的任务条边框保持原样）。 */
 
 @media (hover: hover) and (pointer: fine) {
 	:where(.mt-scope) .task-item:hover {
@@ -667,14 +543,6 @@
 	}
 }
 
-/* v1.5.2 方案A：.completed 只表意"已完成"，恒加；删除线拆给 .completed-strike，
-   仅「已完成隐藏删除线」关闭时叠加。此前二者耦合：开关打开（默认）时格子里完成态毫无反馈。
-   v1.5.3 可读性回调：0.4 压得太深、文字近乎不可读；提到 0.7——整条明显退后一层，
-   但优先级底色与文字色仍可辨认（真机反馈：变暗也要保持可读感）。
-   文字色不再单独压灰：格子里每条任务都带 priority-bg-N，其文字色特异度相同且更靠后，
-   压灰规则实际不生效，与其留一段死代码，不如只调 opacity。
-   v1.5.3 通道归还：手机端那条专用灰竖条取消（它与删除线开关联动时出现"双反馈"、
-   又与左缘类别色带抢槽位），完成态反馈收敛为「变暗 + （可选）删除线」。 */
 :where(.mt-scope) .task-item.completed {
 	opacity: 0.7;
 }
@@ -694,8 +562,6 @@
 	border-radius: 1px;
 }
 
-/* 优先级背景色 - 整个任务（更紧凑） */
-/* 0=普通(绿), 2=中(黄), 3=高(红) */
 :where(.mt-scope) .task-item.priority-bg-0 {
 	background: linear-gradient(135deg, #dcfce7, #bbf7d0);
 	border-left: 2px solid #22c55e;
@@ -723,7 +589,6 @@
 	color: #991b1b;
 }
 
-/* 深色模式适配 */
 .theme-dark :where(.mt-scope) .task-item.priority-bg-0 {
 	background: rgba(34, 197, 94, 0.15);
 }
@@ -748,24 +613,19 @@
 	color: #fca5a5;
 }
 
-/* 更多任务 */
 :where(.mt-scope) .more-tasks {
 	text-align: center;
 	font-size: 10px;
 	color: var(--gray-400);
 	padding: 2px;
-	/* 与 .task-item 同规格（见其 flex-shrink: 0）：.day-tasks 是 flex 纵向列，
-	   内容超出时若不钉住，被压扁的只会是这一枚「+N」——它是唯一能看全该日任务的
-	   入口，压缩后判高与实际可视高度也不同源（v1.7.11） */
+
 	flex-shrink: 0;
 }
 
-/* 手机端量测发现「+N」已不需要时收起（JS 加/去这个类） */
 :where(.mt-scope) .more-tasks.is-hidden {
 	display: none;
 }
 
-/* 跨天任务样式 */
 :where(.mt-scope) .task-item.multi-day-task {
 	position: relative;
 	border-left: 3px solid var(--primary-500);
@@ -786,16 +646,10 @@
 	color: var(--primary-700);
 }
 
-/* 跨天任务首日箭头已于 v1.7.3 移除（.multi-day-start 不再产出）：
-   「 →」占尾部宽度、且在「N天」置顶独占一行之后纯属重复信息。
-   尾日记号保留，见下。 */
-
-/* 跨天任务尾日：左侧渐变条改浅收尾，与首日形成首尾区分 */
 :where(.mt-scope) .task-item.multi-day-end::before {
 	background: linear-gradient(180deg, var(--primary-200) 0%, var(--primary-100) 100%);
 }
 
-/* 跨天任务 - 深色模式 */
 .theme-dark :where(.mt-scope) .task-item.multi-day-task .task-content {
 	color: var(--primary-400);
 }
@@ -804,20 +658,10 @@
 	background: linear-gradient(180deg, var(--primary-600) 0%, var(--primary-400) 100%);
 }
 
-/* 遮罩层：由 Obsidian Modal 基类的 .modal-bg 提供，这里仅补充与原设计一致的模糊效果。
-   只作用于本插件自己的弹窗：.modal-container 是 Obsidian 所有弹窗共用的容器，不限定的话
-   设置页、命令面板、别的插件的弹窗遮罩都会被一起加上模糊。mt-modal-host 由四个弹窗在
-   onOpen 里挂到各自的容器上（不用 :has()，旧版 Obsidian 的内核不认）。
-   v1.7.5：只在桌面端加模糊。backdrop-filter 是全屏实时高斯模糊，手机 GPU 要先做一次
-   整屏快照才能出结果，于是它必然比弹窗晚一两帧生效（用户读作「点下去、过一瞬背景才糊」），
-   而弹窗进/出场那 150~160ms 里它每帧都要重算，把动画帧挤掉——低端机直接就是掉帧卡顿。
-   手机端沿用框架自带的半透明遮罩（--background-modifier-cover），观感只差没有糊，不丢层次。 */
 body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	backdrop-filter: blur(6px);
 }
 
-/* 真机反馈回退：DatePickerModal 恢复整屏弹窗后，同样收掉框架自带元素：
-   X 关闭钮 + 空头部占位（内容构建在 .modal-content 内，故不隐藏 .modal-content/.modal-title） */
 .modal.date-picker-modal > .modal-close-button,
 .modal.date-picker-modal .modal-header-button,
 .modal.date-picker-modal .modal-header {
@@ -828,13 +672,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	box-sizing: border-box;
 }
 
-/* ============================================================
-   日期跳转弹窗（DatePickerModal）
-   ------------------------------------------------------------
-   这一整套原先写在 JS 的内联样式里（158 处静态行内样式，过不了上架审核；
-   且亮暗两套 slate 配色硬编码在代码中，跟主题色脱钩）。现按类收敛：
-   颜色走 --dp-* 变量，暗色在 .theme-dark 里换一套，尺寸照抄原值。
-   ============================================================ */
 .modal.date-picker-modal {
 	--dp-text: #374151;
 	--dp-muted: #6b7280;
@@ -979,8 +816,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* 今天所在月（须同年）- 蓝色。写在选中态之前：两者同时命中时绿色优先，
-   与原来 JS 里 if(选中) else if(今天) 的分支顺序一致 */
 .date-picker-modal .month-btn.is-current {
 	color: white;
 	background: linear-gradient(135deg, #3b82f6, #2563eb);
@@ -989,7 +824,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	transform: scale(1.05);
 }
 
-/* 选中月份 - 绿色 */
 .date-picker-modal .month-btn.is-selected {
 	color: white;
 	background: linear-gradient(135deg, #10b981, #059669);
@@ -1011,7 +845,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	min-width: 100px;
 }
 
-/* 取消键的原配色就是 slate 两档，与 .btn-cancel 的通用值略有出入，这里按原值收紧 */
 .date-picker-modal .btn-cancel {
 	background: #f1f5f9;
 	color: #64748b;
@@ -1032,19 +865,14 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #e2e8f0;
 }
 
-/* 收掉框架自带元素：右上角关闭按钮、空的标题/内容占位（移动端会撑出弹窗顶部空白）。
-   用 !important 压过框架/移动端样式，且不依赖 JS 时序 */
 .modal-container:has(.create-task-modal) .modal-close-button {
 	display: none !important;
 }
 
-/* 不依赖 :has 的兜底：关闭按钮作为弹窗直接子元素的情况（main.js 侧已直接 remove 元素） */
 .modal.create-task-modal > .modal-close-button {
 	display: none !important;
 }
 
-/* 新版 Obsidian 弹窗结构（真机调试确认）：.modal > .modal-header-button(X) + .modal-header(>.modal-title) + .modal-content
-   本弹窗全部不用这些框架装饰；display:none 使 flex 布局中它们不占位，与 JS 移除互为双保险 */
 .modal.create-task-modal .modal-header-button,
 .modal.create-task-modal .modal-header,
 .modal.create-task-modal .modal-title,
@@ -1052,7 +880,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	display: none !important;
 }
 
-/* 兜底：极少数主题用伪元素绘制关闭符号——伪元素不在 DOM 里，JS 无法移除，只能 CSS 禁掉 */
 .modal.create-task-modal::before,
 .modal.create-task-modal::after {
 	content: none !important;
@@ -1064,15 +891,12 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	min-height: 0 !important;
 }
 
-/* Modal 挂在 body，继承不到 .monthly-tasks-container 内的插件变量。
-   变量挂在本插件自己的弹窗上，不挂 .modal-container——那是所有弹窗共用的容器。 */
 .modal.create-task-modal,
 .modal.date-picker-modal,
 .modal.category-filter-modal {
 	--primary-500: #3B82F6;
 }
 
-/* 弹窗容器 - 优化设计（宿主于 Obsidian Modal 容器内，居中/遮罩由框架负责） */
 .modal-container .create-task-modal {
 	position: relative;
 	top: auto;
@@ -1101,7 +925,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 }
 
-/* 日期信息 - 作为弹窗头部 */
 :where(.mt-scope) .modal-date-info {
 	font-size: 14px;
 	color: var(--text-normal);
@@ -1118,27 +941,15 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	letter-spacing: -0.5px;
 }
 
-/* 输入框容器：只负责与弹窗其余区块对齐的左右外边距。
-   原先这里的 padding: 4px + border-radius: 16px 是给"2px 描边 + 12px 大圆角"那版
-   任务框当外环用的，而那十条盒声明全被 Obsidian 的 input[type='text']（0-1-1）顶掉、
-   从来没有渲染出来过——于是这 4px 内边距只剩一个副作用：把任务框挤得比备注框窄 8px、
-   左边缘还差 4px（实测 362 vs 370）。v1.7.5 统一盒模型后必须一起删，两框才真等宽 */
 :where(.mt-scope) .task-input-wrapper {
 	margin: 12px 24px 12px;
 	position: relative;
 }
 
-/* 盒模型、字号、字体全部由上面那条统一规则给出（v1.7.5）。这里只留任务框独有的
-   弹性动效。原先的 padding:16px / border:2px / border-radius:12px / font-size:16px /
-   box-sizing / font-family / background / color / outline 十条从未赢过 Obsidian 的
-   input[type='text']（0-1-1），是看着扎眼、实际不生效的死声明，删。
-   注意不要在这里"留一条边框/背景"当差异：0-1-0 压不过 0-3-0，留了也是死代码。
-   要单独改任务框，就走下面 .modal-container .modal.create-task-modal 的 0-3-0/0-4-0 组 */
 :where(.mt-scope) .task-input {
 	transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* 0-4-0：压过上面统一组的 border 简写（0-3-0），聚焦描边才能真的出现 */
 .modal-container .modal.create-task-modal .task-input:focus:not(.mt-no-focus-fx) {
 	border-color: #3b82f6;
 	background: var(--background-primary);
@@ -1151,21 +962,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	font-weight: 400;
 }
 
-/* ---- v1.7.5：弹窗三个文字控件 = 同一个控件（一条规则钉整套盒模型） ----
-   v1.6.1 / v1.6.3 / v1.7.2 / v1.7.4 四轮都在"取齐"上打转，真机上备注始终显得比
-   待办大。病灶不在某个属性，在"两套胜出规则"：Obsidian app.css（桌面 1.13.7 的
-   asar 里核对）把 textarea 与 input[type='text'] 打包进一条 font-size / font-family /
-   padding / border / border-radius 的规则（权重 0-1-1）。它对任务框**压过**我们的
-   .task-input（0-1-0），对备注框却**被** .note-textarea（0-1-0 压元素选择器）顶掉。
-   实测坐实（1270px / 393px，焦点移开）：
-     任务框 4px 8px · 1px · 圆角 5px · 高 30px   ← Obsidian 赢，我们写的 16px / 2px / 12px 是死代码
-     备注框 9px 10px · 1px · 圆角 5px · 高 36px   ← 我们赢
-   于是两框高度天生差 6px，字号取齐也白取齐。加上手机端 .is-mobile 把
-   --font-ui-small 改成 calc(--font-text-size * 0.937)（跟用户"文本字号"设置漂移），
-   而手机那份 app.css 我们读不到——只有"同一条规则命中三个控件"才保证计算值相等。
-   字号与字体带 !important（要压过读不到的移动端样式）；盒模型不带 !important，
-   好让下面的 :focus 与 .theme-dark 用 0-4-0 选择器自然接管。
-   窄屏显式 16px：iOS WebKit 对 <16px 的输入框聚焦会强制放大整页。 */
 .modal-container .modal.create-task-modal .task-input,
 .modal-container .modal.create-task-modal .note-show-btn,
 .modal-container .modal.create-task-modal .note-textarea {
@@ -1191,7 +987,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 }
 
-/* 按钮组 */
 :where(.mt-scope) .modal-buttons {
 	display: flex;
 	gap: 12px;
@@ -1240,7 +1035,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	transform: translateY(0);
 }
 
-/* 时间选择器 */
 :where(.mt-scope) .modal-time-container {
 	margin: 0 24px 16px;
 	padding: 16px 20px;
@@ -1316,9 +1110,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	cursor: not-allowed;
 }
 
-/* 时间框外壳：桌面端不产生盒子，原生输入照旧自己显示时间与拾取器箭头；
-   触屏端才变成自绘框（见下方 @media (pointer: coarse)），值和箭头由插件画，
-   不再受系统 WebView 给原生时间框定多宽的摆布 */
 :where(.mt-scope) .time-field {
 	display: contents;
 }
@@ -1347,9 +1138,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border-color: #3b82f6;
 }
 
-/* 复选框自绘：Obsidian 自带的对勾按原始 16px 框绘制，手机端把框抬到 20px 后
-   图形仍贴在左上，看上去没居中。方框与对勾分开画，对勾按 viewBox 居中，
-   任何尺寸都不偏；未选中态保持主题的方框观感 */
 :where(.mt-scope) .all-day-toggle input[type="checkbox"],
 :where(.mt-scope) .multi-day-toggle input[type="checkbox"] {
 	-webkit-appearance: none;
@@ -1373,9 +1161,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5 8.2 14 15.5 5.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* Obsidian 主题的对勾画在 :checked::before（mask 着色）上：appearance:none
-   管不到它，不单独中和就会和上面自绘的 background-image 对勾叠成两个。
-   连 :after 一起压掉，content/display/background/mask 四路全断 */
 :where(.mt-scope) .all-day-toggle input[type="checkbox"]::before,
 :where(.mt-scope) .all-day-toggle input[type="checkbox"]::after,
 :where(.mt-scope) .all-day-toggle input[type="checkbox"]:checked::before,
@@ -1407,9 +1192,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	height: 16px;
 }
 
-/* v1.5.2 真机反馈：全天态时间区折叠——「+ 设置时间」按钮坐在「全天」勾选行右侧，
-   未展开时两个 <input type="time"> 整组 display:none（不进布局，手机上不再
-   "跳出时间选择器"） */
 :where(.mt-scope) .time-show-btn {
 	background: none;
 	border: 1px dashed #94a3b8;
@@ -1433,7 +1215,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #475569;
 }
 
-/* 深色模式 - 时间选择器 */
 .theme-dark :where(.mt-scope) .modal-time-container {
 	background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.4) 100%);
 	border-color: rgba(71, 85, 105, 0.4);
@@ -1485,17 +1266,12 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #cbd5e1;
 }
 
-/* 优先级选择 - 颜色块样式 */
-/* 已有任务列表 */
 :where(.mt-scope) .modal-existing-tasks {
 	margin: 16px 24px 16px;
 	padding: 12px 14px 10px;
 	background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
 	border-radius: 12px;
 	border: 1px solid #e2e8f0;
-	/* v1.5.2 真机反馈：原 max-height:200px + 内滚让 2 条以上的列表要在小盒子里
-	   滑动。取消内滚，列表整段展开，超长时由弹窗本体（.modal overflow hidden auto）
-	   统一滚动；>5 条的「查看全部」折叠逻辑保持不变 */
 }
 
 :where(.mt-scope) .existing-tasks-title-row {
@@ -1513,10 +1289,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #64748b;
 }
 
-/* v1.5.4 真机反馈：折叠开关由 11px 的 ▾ 角标升级为胶囊按钮（chevron 图标 + 文案）。
-   口径与 .category-chip 一致（同字号/同圆角/同边框），只是配色更淡一档——
-   它是「列表开合」的次级控件，不该抢任务条的视觉重心。
-   图标朝下=可展开，is-open 时整枚旋转 180°，比换字符更顺滑 */
 :where(.mt-scope) .existing-tasks-toggle {
 	display: inline-flex;
 	align-items: center;
@@ -1561,7 +1333,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	gap: 5px;
 }
 
-/* 标题行可点折叠：手型 + 无文本选中 */
 :where(.mt-scope) .existing-tasks-title-row {
 	cursor: pointer;
 	user-select: none;
@@ -1571,9 +1342,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	/* v1.6.0 手机端反馈版：列表默认展开后成了弹窗里最高的一块，纵向压缩
-	   主要靠这里——行高从约 34px 降到 26px，5 行省约 40px。字号 11.5px
-	   仍高于日历格子里的 10px，读起来不比格子吃力 */
+
 	font-size: 11.5px;
 	color: #334155;
 	padding: 4px 10px;
@@ -1593,8 +1362,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	opacity: 1;
 }
 
-/* 就地切换编辑目标后，"表单里预填的是哪一条"必须在列表里看得见：
-   左侧色带换成主色 + 浅蓝底，与 hover 的灰底区分开，选中态优先于 hover */
 :where(.mt-scope) .existing-task-item.editing {
 	background: #eff6ff;
 	border-left-color: #2563eb;
@@ -1611,7 +1378,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
 }
 
-/* 勾选框 */
 :where(.mt-scope) .task-check-icon {
 	flex-shrink: 0;
 	width: 14px;
@@ -1620,7 +1386,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	accent-color: #6366f1;
 }
 
-/* 任务文本 */
 :where(.mt-scope) .existing-task-item .task-text {
 	flex: 1;
 	overflow: hidden;
@@ -1629,7 +1394,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	line-height: 1.4;
 }
 
-/* 操作按钮组 */
 :where(.mt-scope) .task-item-actions {
 	display: flex;
 	align-items: center;
@@ -1639,7 +1403,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	transition: opacity 0.15s;
 }
 
-/* 通用操作按钮 */
 :where(.mt-scope) .task-action-btn {
 	display: flex;
 	align-items: center;
@@ -1655,19 +1418,16 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #94a3b8;
 }
 
-/* 批次三：编辑按钮（铅笔）。中性蓝灰，不与跳转蓝/删除红抢语义 */
 :where(.mt-scope) .task-edit-btn:hover {
 	background: #f1f5f9;
 	color: #475569;
 }
 
-/* 跳转按钮 */
 :where(.mt-scope) .task-goto-btn:hover {
 	background: #eff6ff;
 	color: #3b82f6;
 }
 
-/* 删除按钮 */
 :where(.mt-scope) .task-delete-btn:hover {
 	background: #fef2f2;
 	color: #ef4444;
@@ -1686,7 +1446,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	opacity: 0.5;
 }
 
-/* 删除动画 */
 :where(.mt-scope) .existing-task-item.task-deleting {
 	opacity: 0;
 	transform: translateX(8px);
@@ -1718,9 +1477,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #4f46e5;
 }
 
-
-
-/* 结束日期选择 */
 :where(.mt-scope) .modal-end-date {
 	margin: 0 24px 16px;
 	padding: 12px 20px;
@@ -1729,13 +1485,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border: 1px solid #e2e8f0;
 }
 
-/* v1.6.0 手机端反馈版：整块压成一行。原来「结束日期」标题 + 竖排的跨天勾选 +
-   日期触发器合计约 100px，只为一个可选字段；标题与勾选文案还互相拆台。
-   现在标题删掉，勾选框与触发器横排。v1.6.2 起触发器改为常驻（未勾选时置灰），
-   不再"勾上才长出来"——横排版式从打开弹窗起就不变，避免勾选瞬间整行跳动 */
-/* v1.6.3 真机反馈：勾选框 32px、结束日期框 40px，并排就是「大小眼」。两框改成
-   读同一个 --mt-end-h（桌面 32、窄屏 34），谁的自然高度矮了由 min-height 补齐，
-   高了由内边距压住——以后要调这行的高度只改这一个变量 */
 :where(.mt-scope) .end-date-wrapper {
 	--mt-end-h: 32px;
 	display: flex;
@@ -1778,12 +1527,10 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #475569;
 }
 
-/* 深色模式 - 结束日期 */
 .theme-dark :where(.mt-scope) .modal-end-date {
 	background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.4) 100%);
 	border-color: rgba(71, 85, 105, 0.4);
 }
-
 
 .theme-dark :where(.mt-scope) .multi-day-toggle {
 	background: rgba(30, 41, 59, 0.6);
@@ -1798,7 +1545,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #cbd5e1;
 }
 
-/* 自定义日期选择器触发按钮 */
 :where(.mt-scope) .end-date-trigger {
 	box-sizing: border-box;
 	min-height: var(--mt-end-h, 32px);
@@ -1828,10 +1574,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	margin-right: 6px;
 }
 
-/* v1.6.2 真机反馈：结束日期改成常驻控件后，未勾选「跨天任务」时它得看起来
-   就是"在这儿，但现在还不能用"——所以保留占位与尺寸（不跳动、不改版式），
-   只把整块压灰 + 换 cursor。用 opacity 而不是只改 color，📅 是 emoji 字符，
-   不吃 color。三条 :hover 规则靠 .is-disabled 的同权重后置覆盖回常态 */
 :where(.mt-scope) .end-date-trigger.is-disabled {
 	opacity: 0.45;
 	cursor: default;
@@ -1845,7 +1587,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background: transparent;
 }
 
-/* 点到置灰的触发器：抖一下旁边的勾选框，把视线引到"先做什么"上 */
 :where(.mt-scope) .multi-day-toggle.hint-shake {
 	animation: mt-hint-shake 0.45s ease;
 	border-color: #f59e0b;
@@ -1859,9 +1600,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	80% { transform: translateX(2px); }
 }
 
-/* 日期选择器弹出层 */
-/* 挂载在 document.body 下、由 JS 按触发器位置定位（避免 modal 的 transform
-   成为 fixed 后代的包含块、以及被 modal 的 overflow:hidden 裁切） */
 .date-picker-popup {
 	position: fixed;
 	z-index: 9999;
@@ -1876,7 +1614,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border: 1px solid #e2e8f0;
 }
 
-/* 导航行：年月切换 */
 :where(.mt-scope) .date-picker-nav {
 	display: flex;
 	align-items: center;
@@ -1917,10 +1654,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background: white;
 }
 
-/* 真机反馈：类别筛选面板由 body 浮层改挂 Obsidian Modal（系统返回键/Esc/遮罩可关）。
-   .modal 负责容器外观，行结构沿用 .category-filter-popup 一族；锚定位置由 JS 写死。
-   定位基线（fixed + top/left:auto）必须在类上：这几条要压过框架给 .modal 的居中定位，
-   而上方随锚点算出来的 top/left 是内联动态值，两者分工不能互换 */
 .modal.category-filter-modal {
 	position: fixed;
 	margin: 0;
@@ -1939,10 +1672,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 .theme-dark .modal.category-filter-modal {
 	border-color: rgba(71, 85, 105, 0.5);
 }
-/* ========== v1.5.3 类别筛选面板：外观与进出场动效 ========== */
-/* 进/出场动画由 JS 的 Web Animations API 驱动（见 main.js playEnter/playLeave），
-   这里只负责"动画绕哪个点展开"：默认顶边中线（面板长在漏斗下方），
-   当面板因贴底翻到按钮上方时 JS 加 .cf-flip-up，原点换到底边中线。 */
+
 .modal.category-filter-modal {
 	transform-origin: top center;
 }
@@ -1951,7 +1681,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	transform-origin: bottom center;
 }
 
-/* 面板内容：标题 + 分隔线 + 行 */
 :where(.mt-scope) .category-filter-title {
 	font-size: 11px;
 	font-weight: 600;
@@ -1984,15 +1713,11 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background: rgba(71, 85, 105, 0.45);
 }
 
-
-/* 批次二⑤：类别筛选面板 —— 行 = 色点 + 名称 + 勾选位，点击整行切换，多选即时生效 */
 .category-filter-popup {
 	min-width: 180px;
 	padding: 8px;
 }
 
-/* v1.5.3 行外观：position:relative 供选中态左侧细条定位；间距/内边距/热区加大
-   （min-height 32px，配 480 块的 9→10px 内边距即 ≥34px 触控高） */
 :where(.mt-scope) .category-filter-item {
 	display: flex;
 	position: relative;
@@ -2015,7 +1740,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background: #eff6ff;
 }
 
-/* v1.5.3 选中态：左侧 2px 类别色细条（无类别的行回落主色蓝），比整行蓝底更安静 */
 :where(.mt-scope) .category-filter-item.selected::before {
 	content: '';
 	position: absolute;
@@ -2035,14 +1759,11 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background: var(--mt-cat-color, #64748b);
 }
 
-/* 「全部」没有颜色真身：用空心圈与实色点区分，避免误读为某个类别 */
 :where(.mt-scope) .category-filter-item .category-dot.category-dot-all {
 	background: transparent;
 	border: 1.5px solid #94a3b8;
 }
 
-/* 「无标签」= 未带 #tag 的任务。用虚线圈与「全部」的实线圈区分：
-   前者是筛选目标（一类内容），后者是「不筛」（全集） */
 :where(.mt-scope) .category-filter-item .category-dot.category-dot-none {
 	background: transparent;
 	border: 1.5px dashed #94a3b8;
@@ -2056,7 +1777,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	white-space: nowrap;
 }
 
-/* 勾选位固定占宽：有无勾选都对齐，不抖动 */
 :where(.mt-scope) .category-filter-item .category-check {
 	flex-shrink: 0;
 	width: 16px;
@@ -2066,12 +1786,10 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	font-weight: 600;
 }
 
-/* v1.5.3：未选中行的 ✓ 占位透明（保留占宽，行不抖动） */
 :where(.mt-scope) .category-filter-item:not(.selected) .category-check {
 	color: transparent;
 }
 
-/* 星期标题行 */
 :where(.mt-scope) .date-picker-week {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
@@ -2087,7 +1805,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	letter-spacing: 0.5px;
 }
 
-/* 日期网格 */
 :where(.mt-scope) .date-picker-grid {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
@@ -2122,7 +1839,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: white;
 }
 
-/* 深色模式 - 日期选择器 */
 .theme-dark :where(.mt-scope) .end-date-trigger {
 	background: rgba(30, 41, 59, 0.9);
 	border-color: rgba(71, 85, 105, 0.5);
@@ -2133,8 +1849,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #60a5fa;
 	background: rgba(59, 130, 246, 0.1);
 }
-/* 深色置灰态：亮色版靠 background:transparent 就够，深色底要跟着压暗，
-   并把 :hover 的蓝边还原——置灰块在深色里 hover 变蓝更像"可点"，正好相反 */
+
 .theme-dark :where(.mt-scope) .end-date-trigger.is-disabled {
 	background: rgba(30, 41, 59, 0.4);
 	border-color: rgba(71, 85, 105, 0.5);
@@ -2166,16 +1881,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 
 .theme-dark :where(.mt-scope) .task-time { color: #94a3b8; }
 
-/* ===== v1.6.2 优先级：恢复大圆点，但横向单行 =====
-   v1.6.0 曾把圆点缩成胶囊里的 10px 色点，省了 60px 高度，代价是三个圆点
-   变成三个同色小圆斑——"优先级"本是一块要"看"的色板，缩到 10px 就只剩文字了。
-   这次两头都要：圆点回到 40px（渐变 + 选中白勾，视觉重量和原来一致），
-   布局不再用"标题在上 + 大圆点在下"的两段式（单块约 120px），而是把
-   「高 / 中 / 无」三组横排在左侧标签右边（单块约 66px），比原布局省 54px。
-   结构 .priority-btn-wrapper > .priority-btn（40px 圆）+ .priority-btn-text（下方 11px） */
-/* v1.6.4：卡片是整宽的，内容左对齐会在右边空出一大块（手机上尤其明显）。
-   改成「优先级 + 三组圆点」作为一个整体居中；.priority-group 不再 flex:1 吃满，
-   否则居中的是它、看起来仍是圆点靠左 */
 :where(.mt-scope) .modal-priority {
 	margin: 0 24px 16px;
 	padding: 10px 20px;
@@ -2205,7 +1910,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	align-items: flex-start;
 }
 
-/* 一组 = 圆点 + 下方文字，纵向居中 */
 :where(.mt-scope) .priority-btn-wrapper {
 	display: flex;
 	flex-direction: column;
@@ -2264,7 +1968,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	font-weight: 600;
 }
 
-/* 普通 = 浅绿渐变 + 绿描边（不是实色块，选中态才用深色描边和绿勾） */
 :where(.mt-scope) .priority-btn.priority-none {
 	background: linear-gradient(135deg, #dcfce7, #bbf7d0);
 	border: 2px solid #22c55e;
@@ -2301,11 +2004,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	box-shadow: 0 4px 16px rgba(217, 119, 6, 0.4);
 }
 
-/* 批次二③：创建弹窗类别行——优先级下方一排小号胶囊，首个「无标签」= 不加 #tag。
-   外观沿用 .modal-priority 的浅灰渐变卡片语汇，保持弹窗内区块一致；胶囊用圆角
-   999px 与优先级方块区分开，色点复用 --mt-cat-color（与日历/漏斗/设置同色） */
-/* v1.6.4：跨天行与优先级行居中后，类别行仍左对齐会在同一屏里出现两种对齐基线。
-   三张卡片统一居中；胶囊换行时每行各自居中，展开态读起来是一团而不是左倾的堆 */
 :where(.mt-scope) .modal-category {
 	margin: 0 24px 20px;
 	padding: 14px 20px;
@@ -2367,15 +2065,11 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	background: var(--mt-cat-color, #64748b);
 }
 
-/* 「无标签」没有颜色真身：空心圈，和漏斗面板的空心点同一语汇 */
 :where(.mt-scope) .category-chip .category-chip-dot.category-chip-dot-none {
 	background: transparent;
 	border: 1.5px solid #94a3b8;
 }
 
-/* v1.6.2：类别超过两行时挂在尾部的开合开关。复用 .category-chip 的尺寸与圆角
-   （它本来就是这排里的一个成员），但虚线边框 + 灰字表明"我不是一个类别"；
-   flex-shrink:0 保证窄屏换行时它不会被挤扁 */
 :where(.mt-scope) .category-more-btn {
 	flex-shrink: 0;
 	border-style: dashed;
@@ -2403,9 +2097,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #94a3b8;
 }
 
-/* v1.7.11 补：浅色 hover 把文字压到 #334155（近黑），深色块此前只覆写了常态与
-   .is-open 两态，漏了 hover——深色界面下鼠标一悬停，「更多 ▾」就变成
-   深底上的近黑字，等于点一下就消失 */
 .theme-dark :where(.mt-scope) .category-more-btn:hover {
 	border-color: #cbd5e1;
 	background: rgba(100, 116, 139, 0.18);
@@ -2418,128 +2109,124 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #93c5fd;
 }
 
-/* ========== 响应式设计 ========== */
-
-/* 平板端 */
 @media (min-width: 768px) {
 	.monthly-tasks-container {
 		padding: 16px;
 	}
-	
+
 	:where(.mt-scope) .monthly-header {
 		padding: 10px 12px;
 	}
-	
+
 	:where(.mt-scope) .nav-btn {
 		width: 36px;
 		height: 36px;
 	}
-	
+
 	:where(.mt-scope) .nav-btn svg {
 		width: 22px;
 		height: 22px;
 	}
-	
+
 	:where(.mt-scope) .month-title {
 		font-size: 18px;
 		padding: 8px 20px;
 	}
-	
+
 	:where(.mt-scope) .today-btn {
 		padding: 8px 14px;
 		font-size: 13px;
 	}
-	
+
 	:where(.mt-scope) .weekday-cell {
 		padding: 10px 6px;
 		font-size: 13px;
 	}
-	
+
 	:where(.mt-scope) .calendar-grid {
 		gap: 6px;
 	}
-	
+
 	:where(.mt-scope) .day-cell {
 		padding: 6px 8px;
 		min-height: 115px;
 	}
-	
+
 	:where(.mt-scope) .day-number,
 .day-number.mt-measure-probe {
 		font-size: 17px;
 	}
-	
+
 	:where(.mt-scope) .lunar-info {
 		font-size: 11px;
 	}
-	
+
 	:where(.mt-scope) .task-item {
 		padding: 3px 5px;
 		font-size: 11px;
 	}
 }
 
-/* 桌面端 */
 @media (min-width: 1024px) {
 	.monthly-tasks-container {
 		padding: 20px;
 	}
-	
+
 	:where(.mt-scope) .monthly-header {
 		padding: 12px 16px;
 		margin-bottom: 16px;
 	}
-	
+
 	:where(.mt-scope) .nav-btn {
 		width: 40px;
 		height: 40px;
 	}
-	
+
 	:where(.mt-scope) .nav-btn svg {
 		width: 24px;
 		height: 24px;
 	}
-	
+
 	:where(.mt-scope) .month-title {
 		font-size: 20px;
 		padding: 10px 24px;
 	}
-	
+
 	:where(.mt-scope) .today-btn {
 		padding: 8px 16px;
 		font-size: 13px;
 	}
-	
+
 	:where(.mt-scope) .weekday-cell {
 		padding: 12px 8px;
 		font-size: 14px;
 	}
-	
+
 	:where(.mt-scope) .calendar-grid {
 		gap: 8px;
 	}
-	
+
 	:where(.mt-scope) .day-cell {
 		min-height: 160px;
 		padding: 10px 12px;
 		border-radius: 14px;
 	}
-	
+
 	:where(.mt-scope) .day-number,
 .day-number.mt-measure-probe {
 		font-size: 19px;
 	}
-	
+
 	:where(.mt-scope) .lunar-info {
 		font-size: 12px;
 	}
-	
+
 	:where(.mt-scope) .task-item {
 		padding: 4px 6px;
 		font-size: 12px;
 		min-height: 20px;
 	}
-	
+
 	:where(.mt-scope) .task-content {
 		font-size: 12px;
 		line-height: 1.4;
@@ -2550,11 +2237,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 }
 
-/* ========== 侧栏窄面板适配 ========== */
-/* 视口宽 ≠ 面板宽：视图固定开在右侧栏（300~450px）时，上方按视口宽度生效的
-   平板/桌面级放大规则（min-height 115/160px、大 padding、大 gap）会把 7 列挤爆。
-   媒体查询以视口为键，无法感知面板宽度，这里用 Obsidian 侧栏容器的稳定类名
-   显式回落基础尺寸，保证窄面板下格子内容可见、网格可完整滚动。 */
 .workspace-split.mod-right-split .monthly-tasks-container,
 .workspace-split.mod-left-split .monthly-tasks-container {
 	padding: 12px;
@@ -2595,8 +2277,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	font-size: 12px;
 }
 
-/* ========== 动画 ========== */
-/* 网格切换动画 - 更柔和的淡入效果 */
 @keyframes mt-fade-in {
 	from {
 		opacity: 0;
@@ -2610,10 +2290,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	animation: mt-fade-in 0.2s ease-out;
 }
 
-/* 加载失败兜底态（main.js 在网格与明细区各建一个 .error-hint）。
-   v1.7.11 补：此前 CSS 里根本没有这条规则，而 .calendar-grid 是 7 列 grid，
-   裸 div 会掉进第 1 列——「任务加载失败」被压成 1/7 宽的左上角一小坨，
-   最需要被用户看见的状态反而最难读。跨整行居中后两种宿主（网格／明细）都成立。 */
 :where(.mt-scope) .error-hint {
 	grid-column: 1 / -1;
 	align-self: center;
@@ -2626,7 +2302,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border-radius: var(--radius);
 }
 
-/* ========== 深色模式适配 ========== */
 .theme-dark .monthly-tasks-container {
 	--bg-primary: #1e1e1e;
 	--bg-secondary: #141414;
@@ -2634,21 +2309,17 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	--gray-50: #2d2d2d;
 	--gray-100: #3d3d3d;
 	--gray-200: #4d4d4d;
-	/* v1.7.11 补：灰阶在 200→400、600→900 之间断档，而大周视图「本周」的日期区间行
-	   用的正是 --gray-700（浅色 #374151）。深色下它压在深底上几乎不可读，同一块里
-	   相邻的「本周任务数」用的 --gray-600 却有覆写，一深一浅——是遗漏不是设计 */
+
 	--gray-300: #666666;
 	--gray-400: #888888;
 	--gray-600: #b0b0b0;
 	--gray-700: #c8c8c8;
 	--gray-900: #ffffff;
-	
-	/* 深色模式 - 降低饱和度，更柔和 */
+
 	--weekend-bg: #1a2332;
 	--holiday-bg: #2d1f1f;
 	--workday-bg: #1e293b;
-	
-	/* 深色模式 - 日期格子边框降低对比度 */
+
 	--weekend-border: #334155;
 	--holiday-border: #5c3a3a;
 	--workday-border: #334155;
@@ -2666,7 +2337,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 }
 
-/* 深色模式 - 日期格子 */
 .theme-dark :where(.mt-scope) .day-cell {
 	background: var(--bg-primary);
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -2676,7 +2346,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-/* 深色同理：hover 不丢 today 的内描边 */
 .theme-dark :where(.mt-scope) .day-cell.today:hover {
 	box-shadow: inset 0 0 0 1px #3b82f6, 0 4px 12px rgba(0, 0, 0, 0.4);
 }
@@ -2712,7 +2381,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	opacity: 0.25;
 }
 
-/* 深色模式 - 今天高亮（同亮色：1px 边框 + inset 内描边，与其他格子外盒对齐） */
 .theme-dark :where(.mt-scope) .day-cell.today {
 	border: 1px solid #3b82f6;
 	box-shadow: inset 0 0 0 1px #3b82f6, 0 1px 4px rgba(59, 130, 246, 0.2);
@@ -2724,13 +2392,11 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	font-weight: 600;
 }
 
-/* 深色模式 - 当日高亮覆盖节假日 */
 .theme-dark :where(.mt-scope) .day-cell.today.holiday .day-number,
 .theme-dark :where(.mt-scope) .day-cell.today.weekend .day-number {
 	font-weight: 600;
 }
 
-/* 深色模式 - 星期标题 */
 .theme-dark :where(.mt-scope) .weekday-cell {
 	background: var(--bg-primary);
 	color: #9ca3af;
@@ -2741,7 +2407,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #f87171;
 }
 
-/* 深色模式 - 头部导航 */
 .theme-dark :where(.mt-scope) .monthly-header {
 	background: var(--bg-primary);
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -2790,7 +2455,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border-color: rgba(59, 130, 246, 0.3);
 }
 
-/* 深色模式 - 农历信息 */
 .theme-dark :where(.mt-scope) .lunar-info {
 	color: #9ca3af;
 }
@@ -2803,18 +2467,14 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #f87171;
 }
 
-/* 深色模式 - 任务内容 */
 .theme-dark :where(.mt-scope) .task-content {
 	color: #d1d5db;
 }
 
-/* 深色模式 - 更多任务 */
 .theme-dark :where(.mt-scope) .more-tasks {
 	color: #6b7280;
 }
 
-/* 深色模式 - 优先级大圆点（v1.6.2 恢复）：描边压暗、投影加深，
-   普通档改为半透明绿渐变——原浅绿块在暗底上发灰 */
 .theme-dark :where(.mt-scope) .priority-btn.priority-high {
 	background: linear-gradient(135deg, #dc2626, #b91c1c);
 	border-color: #fca5a5;
@@ -2846,7 +2506,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* 深色底上亮绿勾：沿用亮色的 #15803d 几乎不可见 */
 .theme-dark :where(.mt-scope) .priority-btn.priority-none.selected::after {
 	color: #4ade80;
 }
@@ -2863,7 +2522,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #e2e8f0;
 }
 
-/* 批次二③：深色模式类别行 */
 .theme-dark :where(.mt-scope) .modal-category {
 	background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.6) 100%);
 	border-color: rgba(71, 85, 105, 0.4);
@@ -2893,12 +2551,10 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border-color: #64748b;
 }
 
-/* 深色模式 - 日期头部（不设背景带，与亮色的干净头部保持一致） */
 .theme-dark :where(.mt-scope) .modal-date-info .date-main {
 	color: #e2e8f0;
 }
 
-/* 深色模式 - 输入框 */
 .theme-dark .modal-container .modal.create-task-modal .task-input {
 	background: rgba(30, 41, 59, 0.9);
 	border-color: transparent;
@@ -2915,7 +2571,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #64748b;
 }
 
-/* 深色模式 - 优先级 */
 .theme-dark :where(.mt-scope) .modal-existing-tasks {
 	background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.4) 100%);
 	border-color: rgba(71, 85, 105, 0.4);
@@ -2929,7 +2584,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #94a3b8;
 }
 
-/* v1.5.4：深色下胶囊用「面板底 + 半透明填充」，不用 #fff，避免在暗背景上炸成一块白斑 */
 .theme-dark :where(.mt-scope) .existing-tasks-toggle {
 	border-color: rgba(148, 163, 184, 0.32);
 	background: rgba(148, 163, 184, 0.12);
@@ -2993,8 +2647,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #a5b4fc;
 }
 
-
-
 .theme-dark :where(.mt-scope) .modal-priority {
 	background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.4) 100%);
 	border-color: rgba(71, 85, 105, 0.4);
@@ -3004,9 +2656,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #94a3b8;
 }
 
-/* 移动端适配 */
 @media (max-width: 600px) {
-	/* 弹窗内区块左右边距统一收窄（原 24px，与时间选择器的 12px 不一致） */
 	:where(.mt-scope) .modal-date-info {
 		padding: 24px 16px 4px;
 	}
@@ -3028,7 +2678,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 		padding: 12px 14px;
 		gap: 10px;
 	}
-	/* 大圆点自带 40px 命中区，比胶囊更不用补 padding；窄屏只收一点间距 */
+
 	:where(.mt-scope) .priority-group {
 		gap: 14px;
 	}
@@ -3040,13 +2690,13 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 		padding: 12px 14px;
 		gap: 10px;
 	}
-	/* 触屏点击区：5px 12px 的胶囊约 27px 高，拇指按不准，抬到 33px 以上 */
+
 	:where(.mt-scope) .category-chip {
 		padding: 8px 14px;
 		font-size: 13px;
 		line-height: 1.3;
 	}
-	/* 同上：折叠胶囊在窄屏是唯一的列表开关，抬到拇指可稳定命中 */
+
 	:where(.mt-scope) .existing-tasks-toggle {
 		padding: 6px 12px 6px 9px;
 		font-size: 12px;
@@ -3055,9 +2705,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 		padding: 0 16px 14px;
 	}
 
-	/* 两个时间框按内容取固有宽度，不再各占一半撑满整栏：
-	   定宽 108px 时时间码后面留一大截空白，原生拾取器的向下箭头被顶到框的
-	   最右边，看着离时间很远；取固有宽度后箭头就紧跟在时间码后面 */
 	:where(.mt-scope) .time-input-wrapper {
 		gap: 10px;
 		flex-wrap: nowrap;
@@ -3100,7 +2747,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 		margin-bottom: 10px;
 	}
 
-	/* 日期选择器弹出层适配 */
 	.date-picker-popup {
 		min-width: 260px;
 		padding: 12px;
@@ -3118,7 +2764,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 		padding: 6px 10px;
 	}
 
-	/* 批次二⑤：窄屏下类别行按拇指友好尺寸放大点击区 */
 	.category-filter-popup {
 		padding: 6px;
 	}
@@ -3135,21 +2780,14 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 		padding: 2px 0;
 	}
 
-	/* 结束日期行：--mt-end-h 抬到 34，两框同步。触发器内边距 10px 12px → 6px 10px、
-	   字号 14 → 13（改前这框自然高度 40px、勾选框 32px，正是「大小眼」）；
-	   日期同时改紧凑写法，393px 屏上勾选框 110 + 间距 8 + 日期框 109 = 227 ≤ 内容宽 288 */
 	:where(.mt-scope) .end-date-wrapper {
 		--mt-end-h: 34px;
 	}
 	:where(.mt-scope) .end-date-trigger {
 		padding: 6px 10px;
-		/* font-size 基准已 13px，窄屏不必重报 */
 	}
 }
 
-/* 触屏：时间框自绘。原生 <input type=time> 在手机上由系统 WebView 决定宽度，
-   时间码和拾取器箭头之间会空出一大截；这里把「时间 + 箭头」交给插件画，
-   原生输入透明铺满整个框，点哪都还是弹出系统时间选择器 */
 @media (pointer: coarse) {
 	:where(.mt-scope) .time-field {
 		position: relative;
@@ -3226,9 +2864,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 }
 
-/* 极窄屏（iPhone SE / 小屏安卓，≤380px）：卡片内容宽只剩 220px，两框加间距仍差一点
-   → 再挤一档（内边距与间距同步收）。实测 100 + 6 + 105 = 211 ≤ 220 → 一行放得下，
-   宁可紧凑也不让这行拆成两行 */
 @media (max-width: 380px) {
 	:where(.mt-scope) .end-date-wrapper {
 		--mt-end-h: 32px;
@@ -3243,7 +2878,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 }
 
-/* 深色模式 - 按钮 */
 .theme-dark :where(.mt-scope) .btn-cancel {
 	background: rgba(71, 85, 105, 0.4);
 	color: #94a3b8;
@@ -3254,159 +2888,100 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: #e2e8f0;
 }
 
-/* ========== 移动端优化 ========== */
 @media (max-width: 480px) {
-	/* 批次四①：容器内边距 8→4（左右共 8px 由 7 列分摊，实测 +1.14px/格） */
 	.monthly-tasks-container {
 		padding: 4px;
 	}
-	
+
 	:where(.mt-scope) .monthly-header {
 		padding: 6px 8px;
 		margin-bottom: 8px;
 	}
-	
+
 	:where(.mt-scope) .header-btn-group {
 		gap: 4px;
 	}
-	
+
 	:where(.mt-scope) .nav-btn {
 		width: 28px;
 		height: 28px;
 	}
-	
+
 	:where(.mt-scope) .nav-btn svg {
 		width: 16px;
 		height: 16px;
 	}
-	
+
 	:where(.mt-scope) .month-title {
 		font-size: 15px;
 		padding: 4px 4px;
 		margin: 0 2px;
 	}
-	
-	/* 真机反馈回退：「回到本月」恢复文本按钮（图标化并未省出标题区，flex:1 把省下的
-	   宽度全给了日期胶囊）；沿用 v1.4.2 手机端紧凑字号 */
+
 	:where(.mt-scope) .today-btn {
 		padding: 4px 8px;
 		font-size: 11px;
 	}
-	
+
 	:where(.mt-scope) .weekday-cell {
 		padding: 6px 2px;
 		font-size: 11px;
 	}
-	
-	/* 批次四②：网格间隙 2→1（+0.86px/格）。星期标题行必须同步降 gap，
-	   否则网格与标题列错位（实测只降网格时周六列偏 −2.57px，同步后 0.00px） */
+
 	:where(.mt-scope) .weekday-header {
 		gap: 1px;
 	}
-	
+
 	:where(.mt-scope) .calendar-grid {
 		gap: 1px;
-		/* 手机端行高（2026-10-10 第二稿，替代同日早先的 auto 方案）：等高 1fr＋截断。
-		   auto 方案（满格撑高本行）能保住每行 4 字，但行高参差、总高超出时整屏滚动，
-		   两样都不要。改回 1fr 恢复等高、网格铺满视口不滚；装不下的任务不再走
-		   .day-tasks 内滚（该 WebView <Chromium 121，经典滚动条必扣 5px 内容宽，
-		   一行 4 字变 3 字，scrollbar-width 与 ::-webkit-scrollbar 都压不住——这是
-		   「切走再回变 3 字」的根因，见全局 .day-tasks 段 2026-10-10 补丁注），改为
-		   overflow:hidden＋main.js _mtTrimMobileCells() 按实际高度截断、显示「+N」
-		   点击查看（与既有 tasksPerDayLimit 的 +N 同一交互）。首开时高度链未定、
-		   1fr 本就按内容解析；约束异步生效后 ResizeObserver 会再裁一次，两态一致。 */
+
 		grid-auto-rows: 1fr;
 	}
-	
-	/* 批次四③：格子内边距横向 4→2（实测精确 +4px/格；纵向 3px 不动，不碰 min-height） */
+
 	:where(.mt-scope) .day-cell {
 		padding: 3px 2px;
 		min-height: 80px;
 		border-radius: 8px;
 	}
-	
+
 	:where(.mt-scope) .day-number,
 .day-number.mt-measure-probe {
 		font-size: 13px;
 	}
-	
+
 	:where(.mt-scope) .lunar-info {
 		font-size: 9px;
 	}
-	
-	/* 批次四④：任务条内边距横向 2→1（实测精确 +2px/格） */
+
 	:where(.mt-scope) .task-item {
 		padding: 1px 1px;
 		font-size: 9px;
 	}
-	
-	/* 批次四⑤：手机端取消优先级/跨天左边框 —— v1.5.4 起该规则已上收为全局（两端一致），
-	   见「日历格子里的类别：左缘色带」段 */
-	
-	/* 批次四⑥（v1.7.6 起上收为全局，见「任务列表」段的 .day-tasks）：隐藏格子内滚动条。
-	   原注释那句「沙箱实测 +0px——styled scrollbar 本就不占位」不成立，已删：
-	   Chromium 121 起，元素上有非 auto 的 scrollbar-width 或任何 scrollbar-color 时，
-	   整套 ::-webkit-scrollbar* 直接失效、退回原生滚动条，桌面端因此是占位 10px 的
-	   原生 thin 条，每格少显示一个汉字（审计 M14）。规则本身没写错，只是当初只加在
-	   手机端媒体查询里，现在两端统一走全局那份。 */
 
-	/* 手机端禁用格子内滚动（2026-10-10 第二稿）：.day-tasks 用 overflow:hidden 后永不
-	   出现滚动条 → 老 WebView 的 5px 占位条无从生效，每行 4 字由此保证。
-	   2026-10-10 v1.7.9i 起，装不下的任务不再由 JS 按高度藏进「+N」，而是留在盒子里
-	   由 _mtEnableMobilePan 手动平移查看（hidden 元素脚本照样能滚、且不出条），
-	   底部那条渐隐（.mt-pan-hint）就是替代滚动条的「还能滑」提示。桌面端不进本媒体
-	   查询，维持 overflow-y:auto 内滚（scrollbar-width:none 在桌面 Chromium 上有效）。 */
 	:where(.mt-scope) .day-tasks {
 		overflow: hidden;
 	}
-	
-	/* 格子内无滚动条滑动的替代提示（2026-10-10 起，v1.7.11 改挂到滚动容器上）：
-	   既然不显示滚动条，就得给个「这里还能滑」的信号——本格内容总高超过可视高
-	   （main.js 用 scrollHeight − clientHeight 判，与滚动位置无关）时压一条 10px 渐隐，
-	   滑起来后由 .mt-pan-scrolled 撤掉。
-	   为什么不再挂 .day-cell：mask-image 是整元素遮罩，挂在日格上会把底部 10px 连
-	   最需要看清的末行文字、格子投影与调休斜纹一起压到 35% 不透明度；挂在 .day-tasks
-	   上只遮任务区自身。（旧注释说「::after 会被 overflow:hidden 裁掉所以只能挂日格」
-	   ——mask 不是子元素，不适用那条理由。） */
+
 	.day-tasks.mt-pan-hint:not(.mt-pan-scrolled) {
 		-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 10px), rgba(0, 0, 0, 0.35) 100%);
 		mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 10px), rgba(0, 0, 0, 0.35) 100%);
 	}
-	
-	/* 批次四⑦（v1.7.3 起布局上收全局，见「跨天/定时信息行统一置顶独占一行」段）：
-	   手机端只保留更小的字号与行高 */
+
 	:where(.mt-scope) .day-cell .task-item .task-time {
 		font-size: 8px;
 		line-height: 1.1;
 	}
-	
-	/* 批次四⑨：字号收口（bug 修复）。基处 .task-content 规则钉死 font-size: 10px，
-	   截胡了本块 .task-item 的 9px，手机端"9px"从未生效。这里用更高特异度把 9px 落到实处：
-	   同宽度字数 +11%（实测 3.9 → 4.3 字）。限 .day-cell 内，弹窗与桌面不动。
-	   纪律：只改 font-size，绝不顺手加 padding-left:0 —— 9px + padding-left:0 + ⑦ 的
-	   flex-wrap 三者同开时，带时间行的 .task-content 宽度实测坍缩为 0（保留那 1px，代价 0.1 字） */
+
 	:where(.mt-scope) .day-cell .task-item .task-content {
 		font-size: 9px;
 	}
-	
-	/* 批次四⑩：回收框架层左右留白（Obsidian 给 .view-content 的默认 padding: 12px，
-	   上一版纸面模型整层漏算）。实测 +3.43px/格（24px ÷ 7，4.3 → 4.7 字）。
-	   安全性：① 后容器自带 4px + 格子边框圆角，内容不会贴屏边。
-	   真机复核项：手机 Capacitor 端数值理论同源，装机时验证不一致则按实测改或放弃本条 */
+
 	.workspace-leaf-content[data-type="monthly-tasks-view"] .view-content {
 		padding-left: 0;
 		padding-right: 0;
 	}
-	/* 手机端类别色带 / 隐藏 #标签 / 跨天竖条 / 过期红条避让 —— v1.5.4 起这些规则已上收为
-	   全局（两端一致，见「日历格子里的类别：左缘色带」段），此处不再重复。
-	   历史备注保留：v1.5.1 手机端先改右缘色带、v1.5.3 挪到左缘；v1.5.3 起手机端不再单独
-	   画完成态灰竖条，左缘槽位让给类别色带。 */
 }
 
-/* ========== 设置页：类别管理（批次二⑦） ========== */
-/* 行/新增行/空态都带原生 setting-item 类：内边距、行间分隔线、上下节奏全部
-   跟宿主走（2026-11-07 真机：裸 div 没内边距，左右下顶到卡片边、上方空一块）。
-   因此这里不再自写 padding/margin，写了反而会盖掉原生值 */
 .mt-category-list {
 	margin: 0;
 }
@@ -3436,9 +3011,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 
 .mt-category-color {
 	flex-shrink: 0;
-	/* v1.5.2：原 max-width:92px 把 .dropdown 自带的 4px 左色边 + 31px 右侧箭头
-	   内边距算进了封顶值，系统字体放大后「色号 2」只剩 ~39px 文字区直接截字。
-	   去封顶，宽度按最长选项自适应；再补 2px 右侧余量，避免「色号 12」贴边截尾 */
+
 	border-left: 4px solid var(--mt-cat-color, #64748b);
 	padding-right: 33px;
 }
@@ -3449,21 +3022,12 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	font-size: var(--font-ui-small);
 }
 
-/* 三个操作按钮收成一组：桌面端仍与圆点/名称/色板同一行，间距与此前一致；
-   手机端整行放不下时整组随 flex-wrap 换行（见下面的窄屏规则） */
 .mt-category-actions {
 	display: flex;
 	flex-shrink: 0;
 	gap: 8px;
 }
 
-/* 窄屏按内容自然排布：所有元素紧挨着不拉伸，一行放不下时按钮组换到第二行。
-   起因（2026-11-07 真机反馈两轮）：
-   1. 旧布局一行塞五个控件，原生控件内边距一加就把「删除」顶出容器；
-   2. 第一版改成两行网格后，名称列 minmax(0,1fr) 把中间撑出大段空白。
-   这版改回 flex 自然流：名称不再伸展（flex 0 1 auto），圆点/名称/色板紧挨；
-   按钮组是最后一个元素，放不下才整体换行，换行后左对齐紧接排布，不造空白。
-   超长类别名仍在行内省略号截断（基类 min-width:0 + ellipsis 保留）。 */
 @media (max-width: 600px) {
 	.mt-category-row {
 		flex-wrap: wrap;
@@ -3472,10 +3036,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	.mt-category-name {
 		flex: 0 1 auto;
 	}
-	/* 手机端胶囊圆角等于半高，4px 左色边会被圆角切成一片悬空的「月牙」，
-	   和胶囊底色之间还留白缝（2026-11-07 真机截图 2× 放大确认）。窄屏去掉
-	   这条边：颜色由行首圆点表示，改色时圆点同步刷新。width:auto 是兜底——
-	   防止 .dropdown 在手机端带 width:100% 之类规则把胶囊拉满整行 */
+
 	body.is-mobile .mt-category-color {
 		width: auto;
 		max-width: 100%;
@@ -3484,7 +3045,7 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	.mt-category-actions {
 		flex-wrap: wrap;
 	}
-	/* 新增行（输入框 + 添加按钮）只有两个控件，不需要换行 */
+
 	.mt-category-row.mt-category-add {
 		flex-wrap: nowrap;
 	}
@@ -3494,19 +3055,6 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	color: var(--text-error);
 }
 
-/* 宿主把 setting-item 在手机端/窄容器端纵排（原生设置行节奏），真值取自
-   安装包 obsidian.asar 的 app.css（Obsidian 1.15.0，只读提取）：
-     .is-phone .modal .setting-item:not(:is(.mod-toggle,.mod-navigable,
-       .mod-action,.setting-item-heading)) { flex-direction:column;
-       align-items:flex-start }                        优先级 (0,4,0)
-     @container (max-width:400px){ .setting-item:not(:is(...,
-       .mod-list *)) { flex-direction:column } }       优先级 (0,2,0)
-   类别行是自定义横排行：上一轮为拿内边距加了 setting-item 类后连纵排一起
-   继承（14:10/14:18 真机四行）。宿主自己的 hotkeys 行也是靠逐条覆盖回 row
-   的，照此办理：选择器叠 body/.modal/.mod-settings 把优先级压过 (0,4,0)；
-   裸 .setting-item.mt-category-row 一条用于桌面窄容器与容器查询打平靠后赢。
-   宿主 hotkeys 行同款先例：.is-mobile .modal.mod-settings .setting-group
-   .mod-hotkeys .setting-item{flex-direction:row} */
 .setting-item.mt-category-row,
 body.is-mobile .modal.mod-settings .setting-item.mt-category-row,
 body.is-phone .modal .setting-item.mt-category-row {
@@ -3517,18 +3065,13 @@ body.is-phone .modal .setting-item.mt-category-row {
 	gap: 8px;
 	row-gap: 4px;
 }
-/* 新增行只有输入框 + 添加按钮，保持一行 */
+
 .setting-item.mt-category-row.mt-category-add,
 body.is-mobile .modal.mod-settings .setting-item.mt-category-row.mt-category-add,
 body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	flex-wrap: nowrap;
 }
 
-/* 宿主给每个 setting-item 的第一个直接子元素加 16px 尾随外边距
-   （app.css 真值：.setting-item>*:first-child{margin-inline-end:var(--size-4-4)}，
-   优先级 (0,2,0)），叠上我们自己的 gap:8px 后圆点→名称变成 24px
-   （2026-11-07 14:37 真机截图 3× 放大实测）。类别行内部间距统一由 gap 管，
-   这条把继承来的外边距清零；(0,3,0) 压过宿主 (0,2,0) */
 .setting-item.mt-category-row > *:first-child {
 	margin-inline-end: 0;
 }
@@ -3543,15 +3086,7 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	color: var(--text-muted);
 }
 
-/* ========== 触屏设备适配（无悬停能力） ========== */
-/* 触屏 tap 后 :hover 会保持到下一次点击：上浮/放大/变深的样式看起来像「按住没弹起」
-   （如「回到本月」按钮点按后一直停留在按下外观）。在无 hover 设备上还原这些效果，
-   桌面端不受影响；同时把原本仅 hover 可见的元素改为常显。 */
 @media (hover: none) {
-	/* 批次二③：胶囊 hover 只改边框；触屏 tap 后 :hover 会粘住，这里对未选中项还原。
-	   排除 .selected：否则本条（位置靠后、同特异度）会压掉选中态的蓝边框。
-	   v1.6.2 再排除 .category-more-btn：它是开合开关不是类别，is-open 的实线蓝边
-	   如果被这条还原成灰边，"展开着"和"收着"就看不出区别了 */
 	:where(.mt-scope) .category-chip:not(.selected):not(.category-more-btn):hover {
 		border-color: #e2e8f0;
 	}
@@ -3598,69 +3133,36 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 		color: #e5e7eb;
 	}
 
-	/* 已有任务列表的操作按钮（跳转/删除）触屏上常显：此前仅 hover 可见，手机上无法触及 */
 	:where(.mt-scope) .task-item-actions {
 		opacity: 1;
 	}
 }
 
-
-/* ============================================================
-   v1.6.0 批次一：日程视图（agenda view）
-   ------------------------------------------------------------
-   作用域纪律：本段所有选择器一律以 .monthly-tasks-container.view-agenda 开头，
-   条视图（默认）不命中任何一条，因此这一整段对现有观感是零影响。
-   视图形态由 root 上的 .view-agenda 类门控（main.js applyViewModeClass），
-   切换不重建视图、只改类名 + 重画网格。
-   ============================================================ */
-
-/* ---------- 布局：网格收成固定高度，剩余空间给明细区 ---------- */
-/* 条视图靠 .calendar-grid 的 flex:1 把剩余高度全吃掉撑满屏幕；日程视图必须反过来，
-   网格只占实际行高，明细区才能拿到可滚动的下半屏 */
 .monthly-tasks-container.view-agenda .calendar-grid {
 	flex: 0 0 auto;
-	/* 行高由格子内容决定（min-height 52px），不再 1fr 平摊容器高度 */
+
 	grid-auto-rows: auto;
 }
 
-/* ---------- 格子：压到 52px ---------- */
-/* min-height 在条视图里是五条规则（基础 95 / 平板 115 / 桌面 160 / 侧栏回落 95 /
-   手机端 80），日程视图要全部盖掉。前三条靠「.monthly-tasks-container.view-agenda
-   三个类 > .day-cell 一个类」的权重自然压制；侧栏那两条是 4 个类，权重更高，
-   必须在下面单独补一条带 .workspace-split 的规则，不能只靠这条。 */
 .monthly-tasks-container.view-agenda .day-cell {
 	min-height: 52px;
-	/* 手机端布局与 1.8.2 完全一致；桌面端选中圆标的修正收在下面 min-width:768px 断点里 */
+
 	padding: 3px 4px;
 	gap: 0;
 }
 
-/* 手机端再压扁一档（2026-11-07 真机反馈：小月视图网格整体偏高、挤明细区，
-   且非本轮引入）。52→44：六行省 48px；格子内容自然高约 28px（日号行 ~18 +
-   底部圆点 4 + 上下内边距 6），44 仍留得住「圆点沉底」的呼吸；选中圆直径
-   约 1.3em（≈17px）绝对定位在日号行上，不受行高压扁影响 */
 @media (max-width: 600px) {
 	.monthly-tasks-container.view-agenda .day-cell {
 		min-height: 44px;
 	}
 }
 
-/* ---------- 桌面端：选中圆标修正 ---------- */
 @media (min-width: 768px) {
 	.monthly-tasks-container.view-agenda .day-cell {
-		/* 上内边距 9px：数字字形的墨迹中心比行盒中心高 2.15px（19px 字号实测），
-		   上边多留 4px 才能让字形落在格子里的圆正中；左 12px 比上 9px 大 3px，
-		   正好补上数字宽度只有字高一半、横向墨迹中心偏右的差额 */
 		padding: 9px 4px 5px 12px;
 	}
 }
 
-/* ---------- 格子底色：三类统一去掉 ---------- */
-/* 新视图格子里唯一的硬信息是那枚蓝点，而淡蓝底上的蓝点对比度最差；只要留着任何
-   一类底色，点就会在那批格子上变淡。所以节假日淡红、周末淡蓝、今天淡蓝渐变一起
-   去掉，网格变成完全平的格子，日期信息全部交给日号字色（节假日红 / 周末蓝 /
-   今天深蓝加粗，这三条字色规则在上面的基础段里，不动）。
-   红色通道整幅让给逾期红点。今天仍保留整格描边（去掉渐变底后描边更清晰）。 */
 .monthly-tasks-container.view-agenda .day-cell.holiday,
 .monthly-tasks-container.view-agenda .day-cell.weekend,
 .monthly-tasks-container.view-agenda .day-cell.workday {
@@ -3670,14 +3172,10 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 .monthly-tasks-container.view-agenda .day-cell.today {
 	background: var(--bg-primary);
 	border: 1px solid var(--primary-500);
-	/* 去掉渐变底，只留描边 + 极轻投影；inset 内描边凑 2px 观感与其他格子盒模型对齐 */
+
 	box-shadow: inset 0 0 0 1px var(--primary-500);
 }
 
-/* ---------- 底部圆点 ---------- */
-/* 一枚点表示「这天记了待办」，不并排多点、不带任何数字（全月大部分格子只有 1、2，
-   一排「1111」既没信息量又难看）。margin-top: auto 沉底：格子是 flex column，
-   点作为末子元素自然贴底，行高变化不影响它的位置语义。 */
 .monthly-tasks-container.view-agenda .day-mark {
 	margin-top: auto;
 	align-self: center;
@@ -3688,15 +3186,10 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	flex-shrink: 0;
 }
 
-/* 逾期：同一枚点变红，与条视图逾期红条同源（--danger）。一天只显示一枚点，
-   有逾期即红，不做「蓝点 + 红点」两点并排 */
 .monthly-tasks-container.view-agenda .day-mark.overdue-mark {
 	background: var(--danger);
 }
 
-/* ---------- 选中日：只动日号 ---------- */
-/* 「今天」与「选中日」必须分开：今天是整格描边（格子级），选中日只给日号包一枚
-   实心蓝药丸（元素级）。两者若都用描边，用户分不清哪个是「今天」哪个是「正在看的那天」。 */
 .monthly-tasks-container.view-agenda .day-cell.sel .day-number {
 	position: relative;
 	z-index: 0;
@@ -3704,20 +3197,12 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	font-weight: 700;
 }
 
-/* 日号等宽：盒宽统一为双位数字形宽度（--mt-badge-w2，插件启动时用 canvas
-   实测当前字体），数字在盒内居中。这样单双数的圆心位置一致，圆才能
-   对所有日期都居中覆盖；所有日期的数字一起对齐，不会出现选中日偏移 */
 .monthly-tasks-container.view-agenda .day-cell .day-number {
 	display: inline-block;
 	min-width: var(--mt-badge-w2, 1.15em);
 	text-align: center;
 }
 
-/* 手机端：布局不动（数字位置只随等宽统一对齐），圆缩小到不顶边框——
-   直径 = max(字形墨迹高度, 双数字形宽度) + 0.15em，单双数都正好包住。
-   圆心取 --mt-badge-top（main.js 在选中日号本身上实测的 top，em）；该变量
-   不存在时按 50%（行盒中心）放——数字字形在多数字体里就落在行盒中心 ±0.1em 内，
-   比写死一个字体专属的偏移更稳 */
 .monthly-tasks-container.view-agenda .day-cell.sel .day-number::before {
 	content: "";
 	position: absolute;
@@ -3731,9 +3216,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	z-index: -1;
 }
 
-/* 桌面端：圆再放大些——直径 = max(字高, 双数宽) + 0.55em，配合上面放宽的
-   格子内边距，圆距左/上边框各约 6.5/7.5px。圆不参与布局（绝对定位），
-   日号位置与其它日期完全一致 */
 @media (min-width: 768px) {
 	.monthly-tasks-container.view-agenda .day-cell.sel .day-number::before {
 		width: calc(max(var(--mt-badge-ink, 0.72em), var(--mt-badge-w2, 1.1em)) + 0.55em);
@@ -3741,19 +3223,15 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* 圆形会比日号本身宽，单数字时左边会探出格子内边距；agenda 格子里
-   只有日期和底部圆点，放开裁切才不会切掉圆的左缘 */
 .monthly-tasks-container.view-agenda .day-cell {
 	overflow: visible;
 }
 
-/* 放开裁切后农历不能再撑宽行：窄格子里让它自己省略，否则会溢到隔壁格子 */
 .monthly-tasks-container.view-agenda .lunar-info {
 	flex-shrink: 1;
 	min-width: 0;
 }
 
-/* 选中格自身不加边框，只给一层极淡底色帮助定位（描边留给「今天」） */
 .monthly-tasks-container.view-agenda .day-cell.sel {
 	background: var(--primary-50);
 }
@@ -3763,17 +3241,12 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	border: 1px solid var(--primary-500);
 }
 
-/* ---------- 侧栏窄面板：权重高于上面那条，必须单独覆盖 ---------- */
-/* 基础段里的侧栏规则是 4 个类（.workspace-split.mod-*-split .monthly-tasks-container
-   .day-cell），比 .monthly-tasks-container.view-agenda .day-cell（3 个类）权重高，
-   不补这条的话「日程视图开在右侧栏」会退回 95px 行高，明细区被挤没。 */
 .workspace-split.mod-right-split .monthly-tasks-container.view-agenda .day-cell,
 .workspace-split.mod-left-split .monthly-tasks-container.view-agenda .day-cell {
 	min-height: 52px;
 	padding: 9px 4px 5px 12px;
 }
 
-/* ---------- 深色模式：底色跟随主题变量，点色不变 ---------- */
 .theme-dark .monthly-tasks-container.view-agenda .day-cell.holiday,
 .theme-dark .monthly-tasks-container.view-agenda .day-cell.weekend,
 .theme-dark .monthly-tasks-container.view-agenda .day-cell.workday,
@@ -3789,35 +3262,17 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	color: #fff;
 }
 
-/* ============================================================
-   v1.6.0 批次二：日程视图明细区（下半屏）
-   ------------------------------------------------------------
-   作用域纪律与批次一相同：本段所有选择器一律以
-   .monthly-tasks-container.view-agenda 开头，条视图不命中任何一条。
-   结构：.agenda-detail（滚动容器）
-           ├─ .agenda-day-head（吸顶：日期标题 + ＋ 添加）
-           ├─ .agenda-list → .agenda-entry → .agenda-item / .agenda-note
-           └─ .agenda-empty（空状态）
-   ============================================================ */
-
-/* ---------- 滚动容器：把条视图里网格吃掉的剩余高度接过来 ---------- */
-/* 批次一已把 .calendar-grid 改成 flex:0 0 auto，这里 flex:1 + overflow-y:auto
-   才拿得到「屏幕剩下的那一半」。min-height:0 不能省：flex 子项默认 min-height:auto，
-   不加的话内容一多就把容器撑高、滚动条永远不出现（吸顶也就无从吸起）。 */
 .monthly-tasks-container.view-agenda .agenda-detail {
 	flex: 1 1 auto;
 	min-height: 0;
 	overflow-y: auto;
 	display: flex;
 	flex-direction: column;
-	/* 与网格之间留出呼吸；滚动条槽位沿用容器上的 scrollbar-gutter 口径 */
+
 	margin-top: 8px;
 	scrollbar-gutter: stable;
 }
 
-/* ---------- 吸顶日期行 ---------- */
-/* 必须吸顶：5~6 周格子固定占掉屏幕一半左右，明细一滚就不知道自己在看哪天。
-   背景要不透明色，否则滚动内容会从底下透出来。 */
 .monthly-tasks-container.view-agenda .agenda-day-head {
 	position: sticky;
 	top: 0;
@@ -3841,7 +3296,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	white-space: nowrap;
 }
 
-/* ＋ 添加：文字按钮，不用实心块——它和顶栏那些控件抢注意力没意义 */
 .monthly-tasks-container.view-agenda .agenda-add-btn {
 	display: inline-flex;
 	align-items: center;
@@ -3875,7 +3329,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	flex-shrink: 0;
 }
 
-/* ---------- 条目列表 ---------- */
 .monthly-tasks-container.view-agenda .agenda-list {
 	display: flex;
 	flex-direction: column;
@@ -3883,8 +3336,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	padding: 6px 0 12px;
 }
 
-/* 一条 = 任务行 + 它自己的备注。备注挂在 entry 里而不是和任务平级，
-   桌面端双列时两者才不会被拆进两栏。 */
 .monthly-tasks-container.view-agenda .agenda-entry {
 	display: flex;
 	flex-direction: column;
@@ -3909,7 +3360,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	box-shadow: var(--shadow);
 }
 
-/* 勾选圈：明细区行高宽裕，比弹窗列表那颗 14px 的方框更好点 */
 .monthly-tasks-container.view-agenda .agenda-check {
 	flex-shrink: 0;
 	width: 16px;
@@ -3919,8 +3369,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	accent-color: var(--primary-500);
 }
 
-/* 任务原文：13px + 整行可用宽，正是新视图存在的理由——
-   393px 视口下格子里 9px 字号一行只塞得下两个汉字。允许折行，不截断。 */
 .monthly-tasks-container.view-agenda .agenda-text {
 	flex: 1;
 	min-width: 0;
@@ -3930,9 +3378,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	word-break: break-word;
 }
 
-/* 完成态两个通道与条视图同口径（v1.5.2 方案A）：.completed 恒加 = 整行退后一层；
-   删除线拆给 .completed-strike，只在「已完成隐藏删除线」关闭时由 _applyStrikeClasses
-   补挂。默认（开关打开）下已完成任务只是变暗，不划线。 */
 .monthly-tasks-container.view-agenda .agenda-item.completed {
 	opacity: 0.7;
 }
@@ -3946,10 +3391,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	text-decoration-thickness: 1px;
 }
 
-/* 类别 pill：明细区是整行宽，不需要格子里那条 3px 色带，直接写 #类别名。
-   新写一套而不是复用 .task-category——后者在色带段里被 display:none 掉了。
-   描边与字色取类别色；底色用 color-mix 压到 12% 透明度，不支持时退回
-   --bg-tertiary，pill 仍然可读（Obsidian 1.13 的 Chromium 支持 color-mix）。 */
 .monthly-tasks-container.view-agenda .agenda-cat {
 	flex-shrink: 0;
 	align-self: center;
@@ -3970,11 +3411,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* ---------- 备注卡片 ---------- */
-/* 左侧那条 2px 细竖线是「这不是任务」的唯一提示，不写「备注」二字。
-   底色用 gray-50 而不是 bg-tertiary：深色模式下 gray-50 已重映射成 #2d2d2d，
-   在 --bg-primary(#1e1e1e) 上刚好是「略亮一档」的卡片感。
-   左边距 24px ≈ 勾选圈 16 + gap 8，让竖线落在任务文字起笔处。 */
 .monthly-tasks-container.view-agenda .agenda-note {
 	margin: 0 0 0 24px;
 	padding: 5px 9px;
@@ -3988,7 +3424,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	word-break: break-word;
 }
 
-/* ---------- 空状态 ---------- */
 .monthly-tasks-container.view-agenda .agenda-empty {
 	display: flex;
 	flex-direction: column;
@@ -4005,7 +3440,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	font-size: 13px;
 }
 
-/* ---------- 桌面端双列 ---------- */
 @media (min-width: 768px) {
 	.monthly-tasks-container.view-agenda .agenda-list {
 		display: grid;
@@ -4015,10 +3449,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* ---------- 手机端触控尺寸 ---------- */
-/* 与弹窗折叠胶囊同一口径（@media max-width:600px）：勾选圈 16→20、
-   ＋ 添加内边距加大，避免 393px 视口上「点不中」。字号不动——
-   明细区 13px 本来就是为窄屏可读性定的。 */
 @media (max-width: 600px) {
 	.monthly-tasks-container.view-agenda .agenda-check {
 		width: 20px;
@@ -4032,22 +3462,18 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 		padding: 7px 13px;
 		font-size: 13px;
 	}
-	/* 备注缩进跟着勾选圈变宽同步（20 + 9 = 29） */
+
 	.monthly-tasks-container.view-agenda .agenda-note {
 		margin-left: 29px;
 	}
 }
 
-/* ---------- 侧栏窄面板：明细区不能被压成 0 高 ---------- */
-/* .workspace-split 里的面板高度常常只够网格，明细区 flex:1 会被压成 0。
-   给一个可点的最小高度，让「网格 + 明细」整体可滚。 */
 .workspace-split.mod-right-split .monthly-tasks-container.view-agenda .agenda-detail,
 .workspace-split.mod-left-split .monthly-tasks-container.view-agenda .agenda-detail {
 	flex: 1 1 auto;
 	min-height: 96px;
 }
 
-/* ---------- 深色模式 ---------- */
 .theme-dark .monthly-tasks-container.view-agenda .agenda-day-head {
 	border-bottom-color: var(--gray-200);
 }
@@ -4078,17 +3504,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* ---- 弹窗「备注」区（v1.6.1 真机反馈重做） ----
-   两处教训写在这儿，免得下次又走回头路：
-   1) 收起态原先是一枚 12px 小胶囊，孤零零浮在弹窗空白里 → 改成与任务输入框同宽同高
-      的整宽幽灵框（虚线 + 占位文案），一眼就知道"这格可以填"。
-   2) 展开态原先自己写了 padding:12px 14px / font-size:16px / line-height:1.5 / 2px 边框，
-      比任务输入框胖一圈 → 备注框和任务框本就该是同一个控件，这里直接复用 Obsidian 的
-      --input-* 变量（实测任务框渲染出来就是 4px 8px / 1px 边框 / 13px）。
-      v1.6.3 更正两条：Obsidian 1.14.4 的 --input-* 家族里**没有** --input-font-size，
-      窄屏也不会自动抬到 16px，任务框在手机上仍是 13px；而本文件原先写死的 var(...,13px)
-      恒走兜底值。字号真正与任务框同源的是 --font-ui-small（任务框就是被 Obsidian 的
-      input[type=text] 规则按它渲染），所以备注字号改用它，桌面/窄屏都自动跟任务框一致 */
 :where(.mt-scope) .modal-note-container {
 	margin: 0 24px 14px;
 	display: flex;
@@ -4104,13 +3519,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	display: block;
 }
 
-/* 收起态幽灵框：盒模型走统一组，这里只补它独有的差异——虚线边 + 占位灰。
-   选择器必须同样带 .modal-container .modal.create-task-modal（0-3-0）并排在统一组之后：
-   0-1-0 压不过统一组的 border / color 简写，写成 0-1-0 的话虚线和占位灰都会被顶掉，
-   变成"看着写了、实际不生效"的死声明（v1.7.5 就是靠实测这一步发现的）。
-   原先引的 --input-line-height / --input-border-color 在 Obsidian 里根本不存在
-   （实测 body 上取值为空），恒走兜底值，属于自欺欺人的写法，一并去掉。
-   剩下的 flex 排布与光标形态不和统一组抢，留在 0-1-0 */
 .modal-container .modal.create-task-modal .note-show-btn {
 	border-style: dashed;
 	color: var(--text-muted, #94a3b8);
@@ -4127,7 +3535,7 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 
 :where(.mt-scope) .note-ghost-text {
 	white-space: nowrap;
-	/* Obsidian 的 button 基样式会把 color 顶成 --text-normal，占位灰只能写在 span 上 */
+
 	color: var(--text-faint, #94a3b8);
 }
 
@@ -4151,9 +3559,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	color: #94a3b8;
 }
 
-/* 展开态：盒模型走统一组（与任务框同一个控件）。高度由 JS 按 scrollHeight
-   自动撑（配合 rows=1），禁止手动拖出第二个尺寸。
-   height:auto 是自适应前的基准值：JS 先清掉内联高度，再量 scrollHeight */
 :where(.mt-scope) .note-textarea {
 	resize: none;
 	overflow: hidden;
@@ -4174,8 +3579,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	font-weight: 400;
 }
 
-/* 备注框与任务框同一套深色取值（v1.7.5：两框在深色下也要同一颜色，
-   原先备注用 #e4e4e4 系亮灰边、任务用 transparent，深浅两套各差一档） */
 .theme-dark .modal-container .modal.create-task-modal .note-textarea {
 	background: rgba(30, 41, 59, 0.9);
 	color: #e2e8f0;
@@ -4195,18 +3598,12 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	:where(.mt-scope) .modal-note-container {
 		margin: 0 16px 14px;
 	}
-	/* 窄屏：统一组已给出 16px 字号 + 9px 12px 内边距 + 38px 命中高度，
-	   这里不再重复声明（v1.7.5 清掉的正是这类"看着像补丁、其实是覆盖"的重复） */
 }
 
-/* ---- v1.6.0 批次四：筛选联动观感 ---- */
-/* 未命中筛选但筛选前有内容 → 整格淡出。真·空格不加这个类，
-   否则整月一起变灰反而看不出谁被筛掉（判定在 main.js renderDayCell） */
 .monthly-tasks-container.view-agenda .day-cell.filter-miss {
 	opacity: 0.3;
 }
 
-/* 筛选中的类别 pill 挂在吸顶日期行右侧、＋ 添加左边：不新增横条、不占额外高度 */
 .monthly-tasks-container.view-agenda .agenda-filter-chips {
 	display: flex;
 	flex: 0 1 auto;
@@ -4253,14 +3650,12 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* 手机端：pill 与标题挤同一行，标题先收缩、pill 保持可点尺寸 */
 @media (max-width: 600px) {
 	.monthly-tasks-container.view-agenda .agenda-filter-chip {
 		font-size: 12px;
 		padding: 6px 10px;
 		max-width: 84px;
 	}
-	/* 这四条在 3160 行的基准规则里已经无条件给出，窄屏重复一遍不产生任何差异 */
 }
 
 .theme-dark .monthly-tasks-container.view-agenda .agenda-filter-chip {
@@ -4273,36 +3668,10 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* ============================================================
-   v1.7.0 小周视图 + 视图选择菜单
-   ------------------------------------------------------------
-   作用域纪律沿用 v1.6.0：小周视图的 root 同时带 .view-agenda 与 .view-week
-   （前者=「格子只出圆点 + 下方明细区」这一族，后者=这一族里的「只画一行」），
-   因此本段只写差异项，圆点、选中日、明细区样式全部继承小月，不再抄一遍。
-   ============================================================ */
-
-/* ---------- 只有一行，行高与小月同一口径 ---------- */
-/* v1.7.0 曾把这一行单独抬到 92px（手机 84px），理由是「只剩一行，52px 浪费」。
-   代价是四视图里出现第五种格子尺寸：同一列宽、同一批内容，小周比小月高一截，
-   切视图时格子像在跳。v1.7.3 起不再覆盖高度与内边距，直接继承上面
-   .view-agenda .day-cell 的 52px / 3px 4px —— 小周就是「只有一行的小月」，
-   宽度本来就同为 7 列 1fr，现在高度也对齐。侧栏那组同口径，一并删掉单独补齐。 */
-
-/* 跨月周（如 10/26–11/1）里的溢出日期：整月视图要淡掉，是因为它「不属于这一屏
-   的主题月」；小周只有一行，这一行本身就是主题，淡掉反而像 3 个坏掉的格子。
-   月份归属此时已由顶栏的周区间（10/26 – 11/1）说明，格子不再需要自证。 */
 .monthly-tasks-container.view-week .day-cell.other-month {
 	opacity: 1;
 }
 
-/* ============================================================
-   视图选择菜单（顶栏视图按钮唤出）
-   ------------------------------------------------------------
-   外壳沿用 .category-filter-modal（同一套圆角/描边/阴影/进出场），本段只加行内
-   结构：图标 + 两行文字（名称 / 一句「这里能看到什么」）+ 当前视图的勾选位。
-   图标不用色点：类别面板的点色是数据（类别真身），这里的图标是功能说明，
-   两者共用 .category-dot 会让「蓝点=工作」这种直觉串味。
-   ============================================================ */
 .modal.category-filter-modal.view-menu-modal {
 	min-width: 248px;
 }
@@ -4353,7 +3722,7 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	font-size: 11px;
 	line-height: 1.3;
 	color: var(--text-muted);
-	/* 说明文字两行封顶，长语言（en）不至于把面板撑到比屏幕还高 */
+
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
@@ -4370,12 +3739,6 @@ body.is-phone .modal .setting-item.mt-category-row.mt-category-add {
 	}
 }
 
-/* 手机端压制 Obsidian 的底部弹层：is-phone 下 Obsidian 强制 modal 贴底、
-   全宽并播放从底部滑入的动画，规则带 !important，JS 内联 top/left 打不赢。
-   这里用更高特异性 + !important 把位置交还给 JS 写入的 --vm-top/--vm-left，
-   并关掉系统滑入动画；插件自己的 WAAPI 进出场（playEnter/playLeave）走
-   合成器动画层，不受 CSS animation/transition 禁用影响。
-   作用于 .category-filter-modal 一族：类别筛选面板与视图菜单（它也带这个类）。 */
 body.is-phone .modal-container .modal.category-filter-modal {
 	position: fixed !important;
 	top: var(--vm-top) !important;
@@ -4390,24 +3753,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	transition: none !important;
 }
 
-/* ============================================================
-   v1.7.1 大周视图（.view-bigweek）
-   ------------------------------------------------------------
-   作用域纪律沿用前几版：root 上只有 .view-bigweek 一个类（不带 .view-agenda，
-   因为它既不是圆点格子、也没有明细区），本段每条规则都以它打头，
-   大月 / 小月 / 小周 一行样式都不受影响。
-   布局：8 格 = 左上「本周」标题块 + 7 个日子格。手机 2 列 × 4 行，
-   桌面（≥768px）4 列 × 2 行；整块随容器滚动（容器本来就 overflow-y:auto）。
-   ============================================================ */
-
-/* ---------- 网格：从 7 列改成 2 列，整块撑满剩余高度 ---------- */
-/* flex 口径与大月一致（大月 = .calendar-grid 基础段的 flex:1）：
-   v1.7.1~1.7.2 这里是 flex:0 0 auto「内容多高占多高」，于是手机上四行格子
-   合计 566px、可用 674px，屏幕底下空出 108px；桌面两行 286px、可用 552px，
-   空出 266px —— 同一套自适应在大周失效，就是用户说的「手机电脑都不铺满」。
-   改成 flex:1 1 auto + min-height:0 后：行高由 grid-auto-rows:1fr 平分可用高度
-   （手机 4 行各约 163px、桌面 2 行各约 271px），格子内容多于份额时按 min-content
-   顶开、容器照旧滚动 —— 与大月同一行为，任务多时不会被裁。 */
 .monthly-tasks-container.view-bigweek .calendar-grid {
 	grid-template-columns: repeat(2, 1fr);
 	grid-auto-rows: 1fr;
@@ -4416,23 +3761,15 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	gap: 7px;
 }
 
-/* 8 格等高：grid-auto-rows:1fr 只保证「行」等高，前提是网格有确定高度；
-   v1.7.3 起网格自己撑满（上面的 flex:1 1 auto），所以这里退化为「地板」：
-   窗口很矮、平分下来每行不足 118px 时由它兜底，容器照旧可滚。
-   （v1.7.2 曾靠这个 118 去消手机滚动条，现在撑满后不再需要收那一档，
-   但保留同值作地板：矮窗口下格子不会塌成一条缝。） */
 .monthly-tasks-container.view-bigweek .day-cell {
 	min-height: 118px;
 	padding: 7px 9px;
 }
 
-/* 大周只有 7 个日子格，跨月日不再是「别的月的杂讯」——这一周本身就是主题，
-   与小周同一口径（顶栏已写明周区间） */
 .monthly-tasks-container.view-bigweek .day-cell.other-month {
 	opacity: 1;
 }
 
-/* ---------- 格内文字：格子宽了，字号可以回到可读档位 ---------- */
 .monthly-tasks-container.view-bigweek .day-number {
 	font-size: 17px;
 }
@@ -4441,7 +3778,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	font-size: 11px;
 }
 
-/* 星期名（大周没有列头，星期写在格子里）：与日号并排，弱于日号 */
 .monthly-tasks-container.view-bigweek .bigweek-weekday {
 	font-size: 11px;
 	color: var(--gray-600);
@@ -4463,10 +3799,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	font-size: 10px;
 }
 
-/* ---------- 「本周」标题块 ---------- */
-/* 与日子格同构（标题行 + 内容行），但视觉上是「说明」不是「格子」：
-   无边框、无阴影、底色更浅、左对齐、不可点。刻意保留与格子同样的圆角与
-   内边距，这样它嵌在网格里读起来是同一族，只是少了那层壳。 */
 .monthly-tasks-container.view-bigweek .week-summary {
 	background: var(--bg-tertiary);
 	box-shadow: none;
@@ -4507,7 +3839,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	font-variant-numeric: tabular-nums;
 }
 
-/* 发丝进度线：2px 槽 + 同色填充，不喧宾夺主；0 项时整条隐去（见 JS 的 is-empty） */
 .monthly-tasks-container.view-bigweek .week-summary-bar {
 	height: 2px;
 	border-radius: 1px;
@@ -4526,8 +3857,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	background: var(--primary-500);
 }
 
-/* 年内第几周：挂在标题行右侧，与日子格那行的「农历」同位同量级，
-   读起来是「本周 · 第 41 周」而不是多出来的一行 */
 .monthly-tasks-container.view-bigweek .week-summary-num {
 	font-size: 11px;
 	font-weight: 500;
@@ -4538,7 +3867,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	margin-left: 6px;
 }
 
-/* ---------- 侧栏窄面板（4 个类权重更高，单独补齐） ---------- */
 .workspace-split.mod-right-split .monthly-tasks-container.view-bigweek .calendar-grid,
 .workspace-split.mod-left-split .monthly-tasks-container.view-bigweek .calendar-grid {
 	grid-template-columns: repeat(2, 1fr);
@@ -4555,7 +3883,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	border-radius: var(--radius);
 }
 
-/* ---------- 桌面：4 列 × 2 行 ---------- */
 @media (min-width: 768px) {
 	.monthly-tasks-container.view-bigweek .calendar-grid {
 		grid-template-columns: repeat(4, 1fr);
@@ -4605,7 +3932,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	}
 }
 
-/* ---------- 深色：本周块与格子底色拉开一档，不靠描边区分 ---------- */
 .theme-dark .monthly-tasks-container.view-bigweek .week-summary {
 	background: rgba(148, 163, 184, 0.09);
 }
@@ -4614,13 +3940,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	background: rgba(148, 163, 184, 0.24);
 }
 
-/* ============================================================
-   v1.8.0 三天视图（.view-timegrid）
-   ------------------------------------------------------------
-   三天 3 列 × 24 小时：列头吸顶，小时网格自己滚（root 不滚）。
-   小时高度、左侧时间轴宽度、列头高度三个量统一由 CSS 变量给，
-   块的 top/height 用百分比表达（JS 不量像素，只有拖拽时才量小时高度）。
-   ============================================================ */
 .monthly-tasks-container.view-timegrid {
 	--tg-hour: 52px;
 	--tg-gutter: 42px;
@@ -4628,8 +3947,7 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	--tg-line: var(--gray-200);
 	--tg-half-line: rgba(148, 163, 184, 0.18);
 	overflow: hidden;
-	/* 根容器在三天视图下永不滚动，取消基础样式为月网格预留的滚动条槽位，
-	   否则右缘会多出一条空白 */
+
 	scrollbar-gutter: auto;
 }
 
@@ -4652,7 +3970,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	box-shadow: var(--shadow-sm);
 }
 
-/* ---------- 列头 ---------- */
 :where(.mt-scope) .tg-head {
 	position: sticky;
 	top: 0;
@@ -4663,8 +3980,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	border-bottom: 1px solid var(--tg-line);
 }
 
-/* 日期行只放星期与日期，固定高度；全天任务另起一条附在下面，
-   不往这一行里塞东西，三列的日期就永远在同一条中线上 */
 :where(.mt-scope) .tg-head-row {
 	display: flex;
 	min-height: var(--tg-head-h);
@@ -4721,14 +4036,9 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	background: var(--primary-500);
 }
 
-/* ---------- 全天条 ----------
-   列头下方一条浅底带，当天的全天任务一条一行排出来，有几条列几条：
-   计数丸说明不了「是哪几件事」，所以不折、不截成 +N。
-   整条限高、内部可滚，某天堆多了也不会把时间轴压没；没有全天任务就不出现，
-   有/没有时日期行都是固定高度，列头不会因为多了几条任务忽然变挤 */
 :where(.mt-scope) .tg-allday-band {
 	display: flex;
-	/* 不拉伸成容器高：内容多时由条自己滚，列高按最长的一列算 */
+
 	align-items: flex-start;
 	box-sizing: border-box;
 	max-height: 90px;
@@ -4759,8 +4069,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	user-select: none;
 }
 
-/* 「全天」本身就是折叠开关：别让它长成 Obsidian 的默认按钮样，
-   外观和旁边的小时标签一致，右侧加一个小箭头指示收/展 */
 :where(.mt-scope) .tg-allday-toggle {
 	display: flex;
 	align-items: center;
@@ -4782,8 +4090,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	cursor: pointer;
 }
 
-/* 主题里的 button:hover / :active 背景和阴影特异性比裸类名高，
-   这里一并压掉，不然鼠标悬停时「全天」会突然长出一块按钮底色 */
 :where(.mt-scope) .tg-allday-toggle:hover,
 :where(.mt-scope) .tg-allday-toggle:active,
 :where(.mt-scope) .tg-allday-toggle:focus {
@@ -4817,7 +4123,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	transform: translateY(2px) rotate(225deg);
 }
 
-/* 收起态只显示每日条数；展开态整组隐藏，回到逐条列表 */
 :where(.mt-scope) .tg-allday-counts {
 	display: none;
 	flex-wrap: wrap;
@@ -4864,14 +4169,11 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	padding: 2px 4px;
 }
 
-/* 收起态条带只有一行，标签随行居中，不再按多行列表的顶端对齐 */
 :where(.mt-scope) .tg-allday-band.is-collapsed .tg-allday-gutter {
 	align-self: center;
 	padding-top: 0;
 }
 
-/* 手指点「全天」收回去时，别只让 30×17 的字面接住：上下各借 6px，
-   左右不外扩，免得抢走第一列条带的点击 */
 @media (pointer: coarse) {
 	:where(.mt-scope) .tg-allday-toggle {
 		position: relative;
@@ -4939,7 +4241,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	}
 }
 
-/* ---------- 小时网格 ---------- */
 :where(.mt-scope) .tg-canvas {
 	position: relative;
 	display: flex;
@@ -5015,16 +4316,14 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	background: var(--danger);
 }
 
-/* ---------- 时间块 ---------- */
 :where(.mt-scope) .tg-block {
 	position: absolute;
 	z-index: 2;
 	box-sizing: border-box;
 	min-height: 14px;
-	/* 左内边距要减去 3px 的类别色竖条，正文才在块内真正居中 */
+
 	padding: 2px 8px 2px 5px;
-	/* 内容整块居中：靠左上角会正好压在顶部拉伸手柄下面，
-	   用户想拖整块时抓到的永远是「改开始时间」 */
+
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -5041,8 +4340,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	user-select: none;
 }
 
-/* 没类别就没有类别色：默认蓝恰好是「生活」的色，会看着像被误分类。
-   灰色中性条既说明「未分类」，也和草稿的虚线蓝区分得开 */
 :where(.mt-scope) .tg-block.is-uncategorized,
 :where(.mt-scope) .tg-allday-item.is-uncategorized {
 	--tg-color: #94a3b8;
@@ -5061,8 +4358,7 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	cursor: grabbing;
 	box-shadow: var(--shadow-md);
 	opacity: 0.92;
-	/* 长按进入拖拽后关掉本元素的 touch-action，否则手机把纵向移动判成页面滚动。
-	   原先由 JS 写内联样式，挪到这里：同一个状态类本来就只管这一件事 */
+
 	touch-action: none;
 }
 
@@ -5076,7 +4372,7 @@ body.is-phone .modal-container .modal.category-filter-modal {
 
 :where(.mt-scope) .tg-block-time {
 	max-width: 100%;
-	/* 空间不够时只压标题，时间行必须整行可读 */
+
 	flex-shrink: 0;
 	font-size: 10px;
 	line-height: 1.25;
@@ -5089,8 +4385,7 @@ body.is-phone .modal-container .modal.category-filter-modal {
 
 :where(.mt-scope) .tg-block-title {
 	max-width: 100%;
-	/* 居中布局下内容超高时两边一起裁，会把上面那行时间切掉；
-	   允许标题这个 item 自己压缩，时间行就始终留在块里 */
+
 	min-height: 0;
 	font-size: 12px;
 	line-height: 1.3;
@@ -5115,21 +4410,17 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	-webkit-line-clamp: 1;
 }
 
-/* 短块只剩一行标题，35% 高的上下热区会把它整个夹住：
-   手指按在字上永远落在「改时间」，整块挪不动。短块热区收窄到边上 */
 :where(.mt-scope) .tg-block.is-short .tg-resize {
 	height: clamp(4px, 22%, 8px);
 }
 
-/* 上下两条边都能拉：热区按块高伸缩（短块不至于两边打架），横线只在悬停/拖拽时提示 */
 :where(.mt-scope) .tg-resize {
 	position: absolute;
 	left: 0;
 	right: 0;
 	height: clamp(5px, 35%, 14px);
 	cursor: ns-resize;
-	/* 没选中的块，触屏上把手不单独起作用（见 main.js _tgAttachBlockDrag）：手指落在边上
-	   也要能照常滚动时间轴。选中（.is-lifted）后才接管触摸，规则在下面「拖动统一观感」一节 */
+
 	touch-action: pan-y;
 }
 
@@ -5154,14 +4445,12 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	transition: opacity 0.12s ease;
 }
 
-/* 常态不露线：满屏都是块时几十根短横纯属噪点 */
 @media (hover: hover) and (pointer: fine) {
 	:where(.mt-scope) .tg-block:hover .tg-resize::after {
 		opacity: 0.45;
 	}
 }
 
-/* 触屏没有悬停，按住开始拖时再把两条边显出来，说明抓的是哪一头 */
 :where(.mt-scope) .tg-block.is-dragging .tg-resize::after {
 	opacity: 0.45;
 }
@@ -5174,30 +4463,27 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	bottom: 2px;
 }
 
-/* ---------- 草稿条：点空白格先出一根，不写盘 ---------- */
 :where(.mt-scope) .tg-draft {
 	left: 2px;
 	right: 2px;
 	z-index: 4;
-	/* 时段和 ＋ 整组居中，不再把 ＋ 钉死在右边缘；
-	   普通块改成纵向居中后，草稿这里要显式回到横排 */
+
 	flex-direction: row;
 	text-align: left;
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
-	/* 草稿还没类别，固定用主题蓝，和四周任何类别色的块都区分得开 */
+
 	border: 1px dashed var(--primary-500);
 	border-left-width: 3px;
 	border-radius: 6px;
 	background: rgba(59, 130, 246, 0.12);
 	padding: 2px 8px;
 	min-height: 26px;
-	/* 触屏上拖草稿不能顺带滚时间轴 */
+
 	touch-action: none;
 }
 
-/* 草稿的上下边就是主操作，热区比普通块大方些；两条边加起来也不吃掉中间的 ＋ */
 :where(.mt-scope) .tg-draft .tg-resize {
 	height: clamp(6px, 28%, 14px);
 }
@@ -5208,7 +4494,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	background: var(--primary-500);
 }
 
-/* 草稿的时间是唯一反馈，再矮也不能像普通短块那样省掉 */
 :where(.mt-scope) .tg-draft.is-short .tg-block-time {
 	display: block;
 }
@@ -5219,21 +4504,11 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	gap: 4px;
 }
 
-/* 压到十几分钟时条里只剩一行字：横线会压在文字上，干脆收掉（虚线边框本身就说明可拉） */
 :where(.mt-scope) .tg-block.is-short .tg-resize-top::after,
 :where(.mt-scope) .tg-block.is-short .tg-resize-bottom::after {
 	opacity: 0;
 }
 
-/* ---------- 拖动统一观感：手机、电脑同一套（把手 / 浮起 / 时间轴读数） ----------
-   设备之间只有「怎么开始」不同——触屏长按拎起，鼠标按住就拖——看到的东西完全一样：
-   · 把手：上边靠右、下边靠左各一个圆点（两头错开，短块上也不会叠在一起）。
-     鼠标悬停时显示；块被拎起/选中（.is-lifted）或正在拖（.is-dragging）时显示；草稿条常显。
-   · 浮起：.is-lifted 的块抬高一层、加阴影和描边，并允许把手伸出块外。
-   · 时间轴读数：拖动时左侧时间轴上标出起止时刻，两条细线横贯三列对齐到块的上下沿。
-   这一节放在把手旧规则之后，同特异性下后写的生效；旧的短横线提示在这里统一收掉。
-   原先触屏专用的一套（@media (pointer: coarse) 下常显的粗横线、加厚的边）已删：
-   两端现在是同一套圆点，触屏的大命中区改由选中态提供。 */
 :where(.mt-scope) .tg-block .tg-resize::after {
 	left: auto;
 	width: 10px;
@@ -5275,12 +4550,11 @@ body.is-phone .modal-container .modal.category-filter-modal {
 :where(.mt-scope) .tg-block.is-lifted,
 :where(.mt-scope) .tg-block.is-dragging {
 	z-index: 7;
-	/* 把手圆点和放大的命中区都要伸到块外面去 */
+
 	overflow: visible;
 	box-shadow: var(--shadow-md), 0 0 0 1px var(--tg-color, var(--primary-500));
 }
 
-/* 选中的块整块接管触摸：拖块体、拖把手都直接跟手，不再和滚动时间轴抢手势 */
 :where(.mt-scope) .tg-block.is-lifted,
 :where(.mt-scope) .tg-block.is-lifted .tg-resize {
 	touch-action: none;
@@ -5297,9 +4571,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	transform: scale(1.2);
 }
 
-/* 选中后的命中区：看到的是 10px 的圆点，能按的范围向块外再伸 26px（合计约 40px 高），
-   手指不必对准那条边。只向外伸、不向里占，块体中间仍留给「整块移动」。
-   没选中的块不放大：伸出去的命中区会盖住上下相邻的任务块和空白格 */
 :where(.mt-scope) .tg-block.is-lifted .tg-resize::before {
 	content: "";
 	position: absolute;
@@ -5316,7 +4587,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	top: 100%;
 }
 
-/* overflow 放开后，块内文字自己负责不溢出 */
 :where(.mt-scope) .tg-block > .tg-block-time,
 :where(.mt-scope) .tg-block > .tg-block-title {
 	max-width: 100%;
@@ -5324,13 +4594,10 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	overflow: hidden;
 }
 
-/* 时间轴自成一个层叠上下文：拎起的块、拖动读数的 z-index 只在轴内部比大小，
-   滚到吸顶的列头（.tg-head）底下时照样被列头盖住，不会浮到列头上面 */
 :where(.mt-scope) .tg-canvas {
 	isolation: isolate;
 }
 
-/* 时间轴上的实时读数：胶囊压在小时刻度之上，宽度不够时向右伸出、不换行 */
 :where(.mt-scope) .tg-drag-time {
 	position: absolute;
 	left: 0;
@@ -5367,14 +4634,13 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	display: none;
 }
 
-/* 拖动中小时刻度退后一档，读数才显眼 */
 :where(.mt-scope) .tg-canvas.is-drag-active .tg-hour-label {
 	opacity: 0.35;
 }
 
 :where(.mt-scope) .tg-draft-time {
 	min-width: 0;
-	/* 草稿里时间是横排长文，窄了要能省略号收尾 */
+
 	flex-shrink: 1;
 	font-size: 11px;
 	font-weight: 600;
@@ -5404,7 +4670,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	pointer-events: none;
 }
 
-/* ---------- 深色：线降一档、块底色提亮 ---------- */
 .theme-dark .monthly-tasks-container.view-timegrid {
 	--tg-line: rgba(255, 255, 255, 0.12);
 	--tg-half-line: rgba(255, 255, 255, 0.06);
@@ -5454,7 +4719,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	background: var(--bg-primary);
 }
 
-/* ---------- 手机：时间轴收窄、字再小一档 ---------- */
 @media (max-width: 480px) {
 	.monthly-tasks-container.view-timegrid {
 		--tg-hour: 56px;
@@ -5522,12 +4786,10 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	}
 
 	:where(.mt-scope) .tg-block {
-		/* 同上：2px 的竖条已经占了左边 */
 		padding: 1px 6px 1px 4px;
 		border-left-width: 2px;
 	}
 
-	/* 三列时单列只有百来像素，「11:00–12:00」加上草稿的 ＋ 就撑满了 */
 	:where(.mt-scope) .tg-block-time {
 		font-size: 10px;
 	}
@@ -5541,7 +4803,6 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	}
 
 	:where(.mt-scope) .tg-draft {
-		/* 三列一窄，草稿条往两边各再让 1px 出来，时段才不会被 ＋ 挤成省略号 */
 		left: 1px;
 		right: 1px;
 		gap: 2px;
@@ -5562,7 +4823,7 @@ body.is-phone .modal-container .modal.category-filter-modal {
 		height: 10px;
 	}
 }
-/* 删除后的撤销浮层：Notice 放不了按钮，自绘一枚 6 秒小条（新删除顶掉旧的，只保最新一笔） */
+
 .mt-undo-toast {
 	position: fixed;
 	left: 50%;
@@ -5604,8 +4865,37 @@ body.is-phone .modal-container .modal.category-filter-modal {
 		bottom: 24px;
 	}
 }
-/* 三天视图：结束不晚于开始的时间段压成 15 分钟示意并加红色虚线描边，提示去改 */
+
 :where(.mt-scope) .tg-block.is-badtime {
 	outline: 1.5px dashed var(--danger);
 	outline-offset: -1.5px;
+}
+
+/* 键盘可能同时压缩 visualViewport 和更新宿主变量，取较大遮挡量。 */
+.modal-container.mt-editor-host {
+	box-sizing: border-box;
+	padding-top: 8px;
+	padding-bottom: var(--keyboard-height, 0px);
+	padding-top: calc(8px + max(var(--safe-area-inset-top, 0px), var(--mt-view-top, 0px)));
+	padding-bottom: calc(8px + max(var(--safe-area-inset-bottom, 0px), var(--keyboard-height, 0px), var(--mt-view-bottom, 0px)));
+}
+
+.modal-container.mt-editor-host .modal.create-task-modal {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	max-height: 100%;
+	overflow: hidden;
+}
+
+.mt-editor-host .mt-editor-body {
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.mt-editor-host .modal-buttons {
+	flex: none;
+	padding-top: 8px;
 }
