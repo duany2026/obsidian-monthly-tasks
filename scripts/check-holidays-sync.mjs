@@ -1,10 +1,3 @@
-// CI 关卡：独立校验 main.js 里的 BUILTIN_HOLIDAYS 块与 holidays.json 是否一致。
-//
-// 不复用 sync-holidays.mjs 的生成逻辑 —— 那样生成器自己写错了也会「校验通过」。
-// 这里直接从 main.js 抠出块、JSON.parse、逐条深比，并顺带检查数据本身的合法性
-// （与运行时 loadBuiltinHolidays / isUsableHolidayData 同一口径）。
-//
-// 用法: node scripts/check-holidays-sync.mjs
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
