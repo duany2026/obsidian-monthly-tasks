@@ -447,6 +447,14 @@
 	display: none;
 }
 
+:where(.mt-scope) .day-tasks-inner {
+	display: flex;
+	flex-direction: column;
+	gap: inherit;
+	flex: none;
+	width: 100%;
+}
+
 :where(.mt-scope) .task-item {
 	display: flex;
 	align-items: center;
@@ -2969,11 +2977,22 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 
 	:where(.mt-scope) .day-tasks {
 		overflow: hidden;
+		position: relative;
 	}
 
-	.day-tasks.mt-pan-hint:not(.mt-pan-scrolled) {
-		-webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 10px), rgba(0, 0, 0, 0.35) 100%);
-		mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 10px), rgba(0, 0, 0, 0.35) 100%);
+	:where(.mt-scope) .day-tasks.mt-pan-hint .day-tasks-inner {
+		will-change: transform;
+	}
+
+	:where(.mt-scope) .day-tasks.mt-pan-hint:not(.mt-pan-scrolled)::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 12px;
+		pointer-events: none;
+		background: linear-gradient(to bottom, transparent, var(--bg-primary));
 	}
 
 	:where(.mt-scope) .day-cell .task-item .task-time {

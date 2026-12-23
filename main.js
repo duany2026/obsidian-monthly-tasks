@@ -3917,6 +3917,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       return;
     }
     const tasksEl = cellEl.createDiv("day-tasks");
+    const tasksInner = tasksEl.createDiv("day-tasks-inner");
     let displayTasksList = tasks;
     if (!this.plugin.settings.showCompletedTasks) {
       displayTasksList = tasks.filter((t) => !t.completed);
@@ -3930,14 +3931,14 @@ var MonthlyView = class extends import_obsidian.ItemView {
     let remainingCount = 0;
     for (const task of displayTasksList) {
       if (shownCount < limit) {
-        this.renderTaskItem(tasksEl, task, day.date);
+        this.renderTaskItem(tasksInner, task, day.date);
         shownCount++;
       } else {
         remainingCount++;
       }
     }
     if (remainingCount > 0) {
-      const moreEl = tasksEl.createDiv("more-tasks");
+      const moreEl = tasksInner.createDiv("more-tasks");
       moreEl.textContent = `+${remainingCount}`;
       moreEl.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -4771,7 +4772,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
     }
   }
   _mtEnsureMoreChip(tasksEl) {
-    const chip = tasksEl.createDiv("more-tasks");
+    const inner = tasksEl.querySelector(".day-tasks-inner") || tasksEl;
+    const chip = inner.createDiv("more-tasks");
     chip.addEventListener("click", (e) => {
       e.stopPropagation();
       this.openCreateTaskModal(tasksEl.mtDayDate, tasksEl.mtTaskList || []);
@@ -4796,9 +4798,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
       this._mtWatchGridSize();
       const reads = [];
       for (const tasksEl of Array.from(this.gridEl.querySelectorAll(".day-tasks"))) {
+        const inner = tasksEl.querySelector(".day-tasks-inner") || tasksEl;
         const items = [];
         let chip = null;
-        for (const child of Array.from(tasksEl.children)) {
+        for (const child of Array.from(inner.children)) {
           if (child.classList.contains("task-item")) {
             if (child.style.display === "none") child.style.display = "";
             items.push(child);
@@ -4810,7 +4813,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
         const box = tasksEl.getBoundingClientRect();
         if (box.height <= 0) continue;
         const total = parseInt(tasksEl.dataset.mtTotal || "", 10) || items.length;
-        const clipped = tasksEl.scrollHeight - tasksEl.clientHeight > 1;
+        const clipped = inner.scrollHeight - tasksEl.clientHeight > 1;
         reads.push({ tasksEl, chip, remainingByLimit: total - items.length, clipped });
       }
       const pannable = "ontouchstart" in win;
@@ -4833,15 +4836,29 @@ var MonthlyView = class extends import_obsidian.ItemView {
     const win = el.ownerDocument.defaultView || window;
     if (!("ontouchstart" in win) || !win.matchMedia) return;
     if (el._mtPan) return;
-    const m = { sy: 0, sx: 0, top0: 0, max: 0, want: 0, armed: false, panning: false };
+    el._mtPan = true;
+    const inner = el.querySelector(".day-tasks-inner");
+    if (!inner) return;
+    const m = { sy: 0, sx: 0, top0: 0, max: 0, want: 0, top: 0, armed: false, panning: false, scrolled: false };
     let raf = null;
     let momentum = null;
     let expireTimer = null;
     let lastY = 0;
     let lastT = 0;
     let v = 0;
-    const hint = () => {
-      el.classList.toggle("mt-pan-scrolled", el.scrollTop > 0);
+    // 用内层 translate3d 走合成层，不写 scrollTop、不读回布局；提示类名只在状态变化时切换。
+    const paint = (y) => {
+      const t = Math.max(0, Math.min(m.max, y));
+      if (t !== m.top) {
+        m.top = t;
+        inner.style.transform = t > 0 ? `translate3d(0, ${-t}px, 0)` : "";
+      }
+      const scrolled = t > 0.5;
+      if (scrolled !== m.scrolled) {
+        m.scrolled = scrolled;
+        el.classList.toggle("mt-pan-scrolled", scrolled);
+      }
+      return t;
     };
     const stopAll = () => {
       if (raf != null) { win.cancelAnimationFrame(raf); raf = null; }
@@ -4851,11 +4868,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
       m.panning = false;
     };
     const commit = () => {
-      if (raf != null) { win.cancelAnimationFrame(raf); raf = null; }
+      raf = null;
       if (!m.armed) return;
-      const target = Math.max(0, Math.min(m.max, m.want));
-      if (el.scrollTop !== target) el.scrollTop = target;
-      hint();
+      paint(m.want);
     };
     el.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) { stopAll(); return; }
@@ -4863,19 +4878,18 @@ var MonthlyView = class extends import_obsidian.ItemView {
       stopAll();
       if (this._mtPanStop && this._mtPanStop !== stopAll) this._mtPanStop();
       this._mtPanStop = stopAll;
-      m.max = el.scrollHeight - el.clientHeight;
+      m.max = inner.scrollHeight - el.clientHeight;
       if (m.max <= 1) return;
       const t = e.touches[0];
       m.armed = true;
       m.sy = t.clientY;
       m.sx = t.clientX;
-      m.top0 = el.scrollTop;
+      m.top0 = paint(m.top);
       m.want = m.top0;
       v = 0;
       lastY = t.clientY;
       lastT = t.timeStamp || Date.now();
       el._mtPanMoved = false;
-      hint();
     }, { passive: true });
     el.addEventListener("touchmove", (e) => {
       if (!m.armed) return;
@@ -4889,8 +4903,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
       const nextWant = m.top0 + dy;
       if (nextWant < 0 || nextWant > m.max) {
         if (m.panning) {
-          m.want = Math.max(0, Math.min(m.max, nextWant));
-          commit();
+          if (raf != null) { win.cancelAnimationFrame(raf); raf = null; }
+          paint(nextWant);
         }
         stopAll();
         if (this._mtPanStop === stopAll) this._mtPanStop = null;
@@ -4909,23 +4923,22 @@ var MonthlyView = class extends import_obsidian.ItemView {
     }, { passive: false });
     const end = () => {
       if (!m.armed) return;
-      commit();
+      if (raf != null) { win.cancelAnimationFrame(raf); raf = null; }
+      paint(m.want);
       if (m.panning && Math.abs(v) > 0.05) {
-        let prev = Date.now();
-        const step = () => {
-          const now = Date.now();
+        let prev = 0;
+        const step = (now) => {
+          if (!prev) prev = now;
           const dt = Math.min(48, now - prev) || 16;
           prev = now;
           v *= Math.pow(0.94, dt / 16);
-          const next = el.scrollTop + v * dt;
+          const next = m.top + v * dt;
           if (next <= 0 || next >= m.max || Math.abs(v) < 0.02) {
-            el.scrollTop = Math.max(0, Math.min(m.max, next));
-            hint();
+            paint(next);
             momentum = null;
             return;
           }
-          el.scrollTop = next;
-          hint();
+          paint(next);
           momentum = win.requestAnimationFrame(step);
         };
         momentum = win.requestAnimationFrame(step);
