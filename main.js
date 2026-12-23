@@ -4771,6 +4771,27 @@ var MonthlyView = class extends import_obsidian.ItemView {
       console.error("[monthly-tasks] grid observer failed:", err);
     }
   }
+  _mtScrollbarTakesWidth() {
+    let width = 0;
+    try {
+      const doc = (this.rootEl && this.rootEl.ownerDocument) || document;
+      const probe = doc.createElement("div");
+      probe.style.cssText = "position:absolute;top:-9999px;left:-9999px;width:100px;height:100px;overflow:scroll;visibility:hidden;pointer-events:none;";
+      doc.body.appendChild(probe);
+      width = probe.offsetWidth - probe.clientWidth;
+      probe.remove();
+    } catch (err) {
+      width = 0;
+    }
+    return width > 1;
+  }
+  _mtUseJsPan() {
+    if (this._mtJsPan === void 0) {
+      this._mtJsPan = this._mtScrollbarTakesWidth();
+      if (this.rootEl) this.rootEl.classList.toggle("mt-js-pan", this._mtJsPan);
+    }
+    return this._mtJsPan;
+  }
   _mtEnsureMoreChip(tasksEl) {
     const inner = tasksEl.querySelector(".day-tasks-inner") || tasksEl;
     const chip = inner.createDiv("more-tasks");
@@ -4796,6 +4817,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
         return;
       }
       this._mtWatchGridSize();
+      this._mtUseJsPan();
       const reads = [];
       for (const tasksEl of Array.from(this.gridEl.querySelectorAll(".day-tasks"))) {
         const inner = tasksEl.querySelector(".day-tasks-inner") || tasksEl;
@@ -4813,7 +4835,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
         const box = tasksEl.getBoundingClientRect();
         if (box.height <= 0) continue;
         const total = parseInt(tasksEl.dataset.mtTotal || "", 10) || items.length;
-        const clipped = inner.scrollHeight - tasksEl.clientHeight > 1;
+        const viewH = tasksEl.clientHeight;
+        const contentH = inner.scrollHeight;
+        const clipped = contentH - viewH > 1;
+        tasksEl._mtPanMax = Math.max(0, contentH - viewH);
         reads.push({ tasksEl, chip, remainingByLimit: total - items.length, clipped });
       }
       const pannable = "ontouchstart" in win;
@@ -4831,7 +4856,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       console.error("[monthly-tasks] mobile cell measure failed:", pass, err);
     }
   }
-  // touchmove 需要同步取消，只有滚动位置写入可以推迟到下一帧。
+  // 原生滚动优先；仅当滚动条会占布局宽（旧 WebView）时回退到 JS 拖动。
   _mtEnableMobilePan(el) {
     const win = el.ownerDocument.defaultView || window;
     if (!("ontouchstart" in win) || !win.matchMedia) return;
@@ -4839,6 +4864,17 @@ var MonthlyView = class extends import_obsidian.ItemView {
     el._mtPan = true;
     const inner = el.querySelector(".day-tasks-inner");
     if (!inner) return;
+    if (!this._mtUseJsPan()) {
+      // 原生滚动分支：触摸交给浏览器，这里只在滚动时同步底部渐隐提示状态。
+      el.addEventListener("scroll", () => {
+        const scrolled = el.scrollTop > 0.5;
+        if (scrolled !== el._mtPanScrolled) {
+          el._mtPanScrolled = scrolled;
+          el.classList.toggle("mt-pan-scrolled", scrolled);
+        }
+      }, { passive: true });
+      return;
+    }
     const m = { sy: 0, sx: 0, top0: 0, max: 0, want: 0, top: 0, armed: false, panning: false, scrolled: false };
     let raf = null;
     let momentum = null;
@@ -4864,6 +4900,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       if (raf != null) { win.cancelAnimationFrame(raf); raf = null; }
       if (momentum != null) { win.cancelAnimationFrame(momentum); momentum = null; }
       if (expireTimer != null) { win.clearTimeout(expireTimer); expireTimer = null; }
+      inner.style.willChange = "";
       m.armed = false;
       m.panning = false;
     };
@@ -4878,7 +4915,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       stopAll();
       if (this._mtPanStop && this._mtPanStop !== stopAll) this._mtPanStop();
       this._mtPanStop = stopAll;
-      m.max = inner.scrollHeight - el.clientHeight;
+      m.max = typeof el._mtPanMax === "number" ? el._mtPanMax : inner.scrollHeight - el.clientHeight;
       if (m.max <= 1) return;
       const t = e.touches[0];
       m.armed = true;
@@ -4888,8 +4925,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
       m.want = m.top0;
       v = 0;
       lastY = t.clientY;
-      lastT = t.timeStamp || Date.now();
+      lastT = e.timeStamp || Date.now();
       el._mtPanMoved = false;
+      inner.style.willChange = "transform";
     }, { passive: true });
     el.addEventListener("touchmove", (e) => {
       if (!m.armed) return;
@@ -4911,7 +4949,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
         return;
       }
       m.panning = true;
-      const now = t.timeStamp || Date.now();
+      const now = e.timeStamp || Date.now();
       const dt = now - lastT;
       if (dt > 0) v = (lastY - t.clientY) / dt;
       lastY = t.clientY;
@@ -4936,6 +4974,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
           if (next <= 0 || next >= m.max || Math.abs(v) < 0.02) {
             paint(next);
             momentum = null;
+            inner.style.willChange = "";
             return;
           }
           paint(next);
@@ -4945,6 +4984,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       }
       m.panning = false;
       m.armed = false;
+      if (momentum == null) inner.style.willChange = "";
       if (this._mtPanStop === stopAll) this._mtPanStop = null;
       if (el._mtPanMoved) {
         if (expireTimer != null) win.clearTimeout(expireTimer);

@@ -2976,12 +2976,14 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	}
 
 	:where(.mt-scope) .day-tasks {
-		overflow: hidden;
 		position: relative;
+		touch-action: pan-y;
+		-webkit-overflow-scrolling: touch;
 	}
 
-	:where(.mt-scope) .day-tasks.mt-pan-hint .day-tasks-inner {
-		will-change: transform;
+	:where(.mt-scope.mt-js-pan) .day-tasks {
+		overflow: hidden;
+		touch-action: auto;
 	}
 
 	:where(.mt-scope) .day-tasks.mt-pan-hint:not(.mt-pan-scrolled)::after {
