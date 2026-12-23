@@ -294,7 +294,7 @@ var I18N = {
     "view.cell.category": "类别：{category}",
     "view.cell.duration": "{days}天",
     "view.cell.loadError": "任务加载失败，请查看控制台",
-    "view.cell.longPressHint": "长按格子可添加任务",
+    "view.cell.longPressHint": "长按格子约半秒可添加任务，单击空白处不会新建",
     "view.cell.timeDuration": "{time} · {days}天",
     "view.header.nextMonth": "下月",
     "view.header.nextThreeDay": "下三天",
@@ -617,7 +617,7 @@ var I18N = {
     "view.cell.category": "類別：{category}",
     "view.cell.duration": "{days}天",
     "view.cell.loadError": "任務載入失敗，請查看主控台",
-    "view.cell.longPressHint": "長按格子可新增任務",
+    "view.cell.longPressHint": "長按格子約半秒可新增任務，單擊空白處不會新增",
     "view.cell.timeDuration": "{time} · {days}天",
     "view.header.nextMonth": "下月",
     "view.header.nextThreeDay": "下三天",
@@ -940,7 +940,7 @@ var I18N = {
     "view.cell.category": "Category: {category}",
     "view.cell.duration": "{days}d",
     "view.cell.loadError": "Couldn't load tasks — see console",
-    "view.cell.longPressHint": "Long-press the cell to add a task",
+    "view.cell.longPressHint": "Long-press a cell for about half a second to add a task; tapping empty space won't create one",
     "view.cell.timeDuration": "{time} · {days}d",
     "view.header.nextMonth": "Next Month",
     "view.header.nextThreeDay": "Next 3 days",
@@ -3951,10 +3951,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
         if (e.target.closest(".task-item") || e.target.closest(".more-tasks")) {
           return;
         }
-        const now = Date.now();
-        if (!this._mtLpHintAt || now - this._mtLpHintAt > 4000) {
-          this._mtLpHintAt = now;
-          new import_obsidian.Notice(tr("view.cell.longPressHint"), 2500);
+        if (!this.plugin.settings.longPressHintShown) {
+          this.plugin.settings.longPressHintShown = true;
+          this.plugin.saveSettings();
+          new import_obsidian.Notice(tr("view.cell.longPressHint"), 3500);
         }
       });
     } else {
@@ -6934,6 +6934,7 @@ var DEFAULT_SETTINGS = {
   showHoliday: true,
   tasksPerDayLimit: 5,
   longPressToAdd: true,
+  longPressHintShown: false,
   customTaskFolder: "",
   autoUpdateHolidays: false,
   holidaysData: {},
@@ -7172,7 +7173,7 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
       this.settingsLoadFailed = true;
     }
     this.settings = Object.assign({}, DEFAULT_SETTINGS, loadedData);
-    for (const key of ["showCompletedTasks", "showCompletedStrike", "defaultAllDayTask", "showLunar", "showHoliday", "autoUpdateHolidays", "longPressToAdd"]) {
+    for (const key of ["showCompletedTasks", "showCompletedStrike", "defaultAllDayTask", "showLunar", "showHoliday", "autoUpdateHolidays", "longPressToAdd", "longPressHintShown"]) {
       if (typeof this.settings[key] !== "boolean") {
         this.settings[key] = DEFAULT_SETTINGS[key];
       }
@@ -7445,6 +7446,9 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     }));
     new import_obsidian.Setting(displayEl).setName(tr("settings.longPressToAdd.name")).setDesc(tr("settings.longPressToAdd.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.longPressToAdd).onChange(async (value) => {
       this.plugin.settings.longPressToAdd = value;
+      if (value) {
+        this.plugin.settings.longPressHintShown = false;
+      }
       await this.plugin.saveSettings();
       this.plugin.refreshView();
     }));
