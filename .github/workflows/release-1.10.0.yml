@@ -1,0 +1,120 @@
+name: Release 1.10.0 (bootstrap)
+
+# 一次性引导发布：由豆包通过 GitHub 连接器推送。
+# 触发后下载并应用 1.10.0 补丁，跑完与 release.yml 相同的校验，
+# 推送 main 与标签、发布 Release，最后删除本工作流自身。
+on:
+  push:
+    paths:
+      - '.github/workflows/release-1.10.0.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: release-1.10.0-bootstrap
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 应用 1.10.0 补丁
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          curl -fsSL "https://aka.doubaocdn.com/s/1z34ZU6Q3m" -o /tmp/mt-1.10.0.patch
+          git am /tmp/mt-1.10.0.patch
+          git log --oneline -2
+
+      - name: 校验 tag / manifest / versions.json 一致
+        run: |
+          set -euo pipefail
+          VER="$(node -p "require('./manifest.json').version")"
+          if [ "$VER" != "1.10.0" ]; then echo "::error::manifest 版本不是 1.10.0"; exit 1; fi
+          printf '%s' "$VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+          node -e "const v=require('./manifest.json').version;const m=require('./versions.json');if(!Object.prototype.hasOwnProperty.call(m,v)){console.error('versions.json 缺 '+v);process.exit(1)}"
+          echo "版本一致：${VER}"
+
+      - name: 校验语法 / 节假日数据 / i18n / 手势
+        run: |
+          set -euo pipefail
+          node --check main.js
+          node scripts/check-holidays-sync.mjs
+          node scripts/check-i18n.mjs
+          node scripts/check-gestures.mjs
+
+      - name: 推送 main 与标签
+        run: |
+          set -euo pipefail
+          git push origin HEAD:main
+          git tag 1.10.0
+          git push origin 1.10.0
+
+      - name: 生成资产证明
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: 打包手动安装用的 ZIP
+        run: |
+          set -euo pipefail
+          VER="1.10.0"
+          rm -rf dist
+          mkdir -p dist/monthly-tasks
+          cp main.js manifest.json styles.css holidays.json versions.json README.md LICENSE dist/monthly-tasks/
+          cd dist
+          zip -r "monthly-tasks-${VER}.zip" monthly-tasks
+
+      - name: 从 CHANGELOG 提取发行说明
+        run: |
+          set -euo pipefail
+          VER="1.10.0"
+          awk -v ver="$VER" '$0 ~ "^## \\[" ver "\\]" { f=1; next } f && /^## \[/ { exit } f { print }' CHANGELOG.md > RELEASE_NOTES.md
+          if [ ! -s RELEASE_NOTES.md ]; then printf '月历任务 %s\n' "$VER" > RELEASE_NOTES.md; fi
+          head -20 RELEASE_NOTES.md
+
+      - name: 创建 / 更新 Release
+        env:
+          PERSONAL_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          RUNNER_TOKEN: ${{ github.token }}
+          TAG: "1.10.0"
+        run: |
+          set -uo pipefail
+          ASSETS=(main.js manifest.json styles.css dist/monthly-tasks-*.zip)
+          publish() {
+            export GH_TOKEN="$1"
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" "${ASSETS[@]}" --clobber || return 1
+              gh release edit "$TAG" --title "月历任务 ${TAG}" --notes-file RELEASE_NOTES.md || return 1
+            else
+              gh release create "$TAG" "${ASSETS[@]}" --title "月历任务 ${TAG}" --notes-file RELEASE_NOTES.md || return 1
+            fi
+          }
+          if [ -n "${PERSONAL_TOKEN:-}" ] && publish "$PERSONAL_TOKEN"; then
+            echo "已用个人令牌发布（发布人＝令牌属主）"
+          elif publish "$RUNNER_TOKEN"; then
+            echo "已退回内置令牌发布（发布人＝github-actions[bot]）"
+          else
+            echo "::error::无法创建 Release"
+            exit 1
+          fi
+
+      - name: 清理引导工作流
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/release-1.10.0.yml
+          git commit -m "chore: 移除 1.10.0 引导发布工作流"
+          git push origin HEAD:main
