@@ -167,6 +167,7 @@ var I18N = {
     "task.undoFail": "撤销失败，请手动补回",
     "modal.create.deleteFail": "删除失败，该任务可能已被修改，将刷新列表",
     "modal.create.displayDate": "{y}/{m}/{d}",
+    "modal.create.dragToClose": "下滑关闭",
     "modal.create.edit": "编辑任务",
     "modal.create.empty": "任务内容不能为空（元数据标记已被自动剥离）",
     "modal.create.endBeforeStart": "结束日期不能早于开始日期",
@@ -265,6 +266,8 @@ var I18N = {
     "settings.section.category": "类别管理",
     "settings.section.display": "显示",
     "settings.section.folder": "记录位置",
+    "settings.longPressToAdd.desc": "移动端在月/大周视图长按日期格子约半秒，弹出添加任务窗口；开启后移动端单击格子空白处不再触发添加，避免误点已有任务。桌面端单击空白处添加不受影响",
+    "settings.longPressToAdd.name": "长按格子添加任务",
     "settings.section.holiday": "节假日数据",
     "settings.section.storage": "任务",
     "settings.showCompleted.desc": "在月历中显示已完成的任务",
@@ -291,6 +294,7 @@ var I18N = {
     "view.cell.category": "类别：{category}",
     "view.cell.duration": "{days}天",
     "view.cell.loadError": "任务加载失败，请查看控制台",
+    "view.cell.longPressHint": "长按格子可添加任务",
     "view.cell.timeDuration": "{time} · {days}天",
     "view.header.nextMonth": "下月",
     "view.header.nextThreeDay": "下三天",
@@ -486,6 +490,7 @@ var I18N = {
     "task.undoFail": "撤銷失敗，請手動補回",
     "modal.create.deleteFail": "刪除失敗，該任務可能已被修改，將重新整理列表",
     "modal.create.displayDate": "{y}/{m}/{d}",
+    "modal.create.dragToClose": "下滑關閉",
     "modal.create.edit": "編輯任務",
     "modal.create.empty": "任務內容不能為空（元數據標記已被自動剝離）",
     "modal.create.endBeforeStart": "結束日期不能早於開始日期",
@@ -584,6 +589,8 @@ var I18N = {
     "settings.section.category": "類別管理",
     "settings.section.display": "顯示",
     "settings.section.folder": "記錄位置",
+    "settings.longPressToAdd.desc": "行動端在月/大週視圖長按日期格位約半秒，彈出新增任務視窗；開啟後行動端單擊格位空白處不再觸發新增，避免誤點已有任務。桌面端單擊空白處新增不受影響",
+    "settings.longPressToAdd.name": "長按格子新增任務",
     "settings.section.holiday": "節假日數據",
     "settings.section.storage": "任務",
     "settings.showCompleted.desc": "在月曆中顯示已完成的任務",
@@ -610,6 +617,7 @@ var I18N = {
     "view.cell.category": "類別：{category}",
     "view.cell.duration": "{days}天",
     "view.cell.loadError": "任務載入失敗，請查看主控台",
+    "view.cell.longPressHint": "長按格子可新增任務",
     "view.cell.timeDuration": "{time} · {days}天",
     "view.header.nextMonth": "下月",
     "view.header.nextThreeDay": "下三天",
@@ -805,6 +813,7 @@ var I18N = {
     "task.undoFail": "Undo failed — re-add it manually",
     "modal.create.deleteFail": "Delete failed — the task may have changed; refreshing",
     "modal.create.displayDate": "{m}/{d}/{y}",
+    "modal.create.dragToClose": "Swipe down to close",
     "modal.create.edit": "Edit Task",
     "modal.create.empty": "Task text can't be empty (date markers don't count)",
     "modal.create.endBeforeStart": "End date can't be earlier than start date",
@@ -903,6 +912,8 @@ var I18N = {
     "settings.section.category": "Category Management",
     "settings.section.display": "Display",
     "settings.section.folder": "Location",
+    "settings.longPressToAdd.desc": "On mobile, long-press a day cell in month/big-week view for about half a second to open the add-task modal. While enabled, tapping empty cell space no longer adds a task, so you won't accidentally toggle existing tasks. Desktop click-to-add is unchanged",
+    "settings.longPressToAdd.name": "Long-press cell to add task",
     "settings.section.holiday": "Holiday Data",
     "settings.section.storage": "Tasks",
     "settings.showCompleted.desc": "Show completed tasks in calendar",
@@ -929,6 +940,7 @@ var I18N = {
     "view.cell.category": "Category: {category}",
     "view.cell.duration": "{days}d",
     "view.cell.loadError": "Couldn't load tasks — see console",
+    "view.cell.longPressHint": "Long-press the cell to add a task",
     "view.cell.timeDuration": "{time} · {days}d",
     "view.header.nextMonth": "Next Month",
     "view.header.nextThreeDay": "Next 3 days",
@@ -3932,12 +3944,80 @@ var MonthlyView = class extends import_obsidian.ItemView {
         this.openCreateTaskModal(day.date, displayTasksList);
       });
     }
+    const touchAdd = this.plugin.settings.longPressToAdd && "ontouchstart" in (cellEl.ownerDocument.defaultView || window);
+    if (touchAdd) {
+      this._mtEnableLongPressAdd(cellEl, day.date, displayTasksList);
+      cellEl.addEventListener("click", (e) => {
+        if (e.target.closest(".task-item") || e.target.closest(".more-tasks")) {
+          return;
+        }
+        const now = Date.now();
+        if (!this._mtLpHintAt || now - this._mtLpHintAt > 4000) {
+          this._mtLpHintAt = now;
+          new import_obsidian.Notice(tr("view.cell.longPressHint"), 2500);
+        }
+      });
+    } else {
+      cellEl.addEventListener("click", (e) => {
+        if (e.target.closest(".task-item") || e.target.closest(".more-tasks")) {
+          return;
+        }
+        this.openCreateTaskModal(day.date, displayTasksList);
+      });
+    }
+  }
+  // 长按格子约半秒弹出添加窗口；移动超过阈值、多指、抬手或格内滑动均取消，触发后拦截随后的 click 防误勾选。
+  _mtEnableLongPressAdd(cellEl, dayDate, tasks) {
+    if (cellEl._mtLongPress) return;
+    cellEl._mtLongPress = true;
+    const win = cellEl.ownerDocument.defaultView || window;
+    const DELAY = 450;
+    const MOVE_TOL = 10;
+    let timer = null;
+    let resetTimer = null;
+    let sx = 0;
+    let sy = 0;
+    let fired = false;
+    const clear = () => {
+      if (timer != null) { win.clearTimeout(timer); timer = null; }
+      cellEl.removeClass("mt-longpress-arming");
+    };
+    cellEl.addEventListener("touchstart", (e) => {
+      clear();
+      fired = false;
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      sx = t.clientX;
+      sy = t.clientY;
+      cellEl.addClass("mt-longpress-arming");
+      timer = win.setTimeout(() => {
+        timer = null;
+        fired = true;
+        cellEl.removeClass("mt-longpress-arming");
+        cellEl.addClass("mt-longpress-fired");
+        win.setTimeout(() => cellEl.removeClass("mt-longpress-fired"), 300);
+        if (resetTimer != null) win.clearTimeout(resetTimer);
+        resetTimer = win.setTimeout(() => { fired = false; resetTimer = null; }, 700);
+        if (win.navigator && win.navigator.vibrate) {
+          try { win.navigator.vibrate(10); } catch (err) {}
+        }
+        this.openCreateTaskModal(dayDate, tasks);
+      }, DELAY);
+    }, { passive: true });
+    cellEl.addEventListener("touchmove", (e) => {
+      if (timer == null) return;
+      if (e.defaultPrevented) { clear(); return; }
+      const t = e.touches[0];
+      if (Math.abs(t.clientX - sx) > MOVE_TOL || Math.abs(t.clientY - sy) > MOVE_TOL) clear();
+    }, { passive: true });
+    cellEl.addEventListener("touchend", clear, { passive: true });
+    cellEl.addEventListener("touchcancel", clear, { passive: true });
     cellEl.addEventListener("click", (e) => {
-      if (e.target.closest(".task-item") || e.target.closest(".more-tasks")) {
-        return;
-      }
-      this.openCreateTaskModal(day.date, displayTasksList);
-    });
+      if (!fired) return;
+      fired = false;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
   }
   renderTimeGrid(calendar, taskMap) {
     const gridEl = this.gridEl;
@@ -5974,6 +6054,11 @@ var CreateTaskModal = class extends import_obsidian.Modal {
     let noteOpen = noteHasContent;
     let noteText = null;
     let applyNoteOpen = null;
+    if (import_obsidian.Platform.isMobile) {
+      const grabber = this.modalEl.createDiv("mt-modal-grabber");
+      grabber.setAttribute("aria-label", tr("modal.create.dragToClose"));
+      grabber.setAttribute("title", tr("modal.create.dragToClose"));
+    }
     const body = import_obsidian.Platform.isMobile ? this.modalEl.createDiv("mt-editor-body") : this.modalEl;
     const dateInfoEl = body.createDiv("modal-date-info");
     const weekday = [tr("modal.create.weekday.sun"), tr("modal.create.weekday.mon"), tr("modal.create.weekday.tue"), tr("modal.create.weekday.wed"), tr("modal.create.weekday.thu"), tr("modal.create.weekday.fri"), tr("modal.create.weekday.sat")][this.date.getDay()];
@@ -6701,6 +6786,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
     };
     if (import_obsidian.Platform.isMobile) {
       this.stopViewport = watchEditorViewport(this.containerEl, body);
+      this._mtEnableSheetDrag(body);
     } else {
       win.setTimeout(() => inputEl.focus(), 100);
     }
@@ -6712,6 +6798,76 @@ var CreateTaskModal = class extends import_obsidian.Modal {
     });
   }
 
+  // 移动端下滑关闭：只从顶部把手或日期标题区起拖，跟手位移并淡化遮罩，超过阈值或快速轻扫松手即关闭，否则回弹；不与正文滚动冲突。
+  _mtEnableSheetDrag(body) {
+    const modalEl = this.modalEl;
+    const win = modalEl.ownerDocument.defaultView || window;
+    const handle = modalEl.querySelector(".mt-modal-grabber");
+    const dateInfo = body.querySelector(".modal-date-info");
+    const zones = [handle, dateInfo].filter(Boolean);
+    if (!zones.length) return;
+    modalEl.style.removeProperty("transform");
+    modalEl.style.removeProperty("transition");
+    modalEl.style.removeProperty("opacity");
+    const bg = this.bgEl || (this.containerEl ? this.containerEl.querySelector(".modal-bg") : null);
+    let sy = 0;
+    let st = 0;
+    let dy = 0;
+    let dragging = false;
+    let closing = false;
+    const setY = (y, animate) => {
+      modalEl.style.transition = animate ? "transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease-out" : "none";
+      modalEl.style.transform = y ? `translateY(${y}px)` : "";
+      if (bg) {
+        bg.style.transition = animate ? "opacity 0.22s ease-out" : "none";
+        bg.style.opacity = y ? String(Math.max(0.35, 1 - y / 400)) : "";
+      }
+    };
+    const onStart = (e) => {
+      if (closing || e.touches.length !== 1) return;
+      dragging = true;
+      dy = 0;
+      sy = e.touches[0].clientY;
+      st = e.timeStamp || Date.now();
+      modalEl.style.transition = "none";
+      if (bg) bg.style.transition = "none";
+    };
+    const onMove = (e) => {
+      if (!dragging || closing) return;
+      dy = Math.max(0, e.touches[0].clientY - sy);
+      setY(dy, false);
+      if (e.cancelable) e.preventDefault();
+    };
+    const springBack = () => {
+      if (!dragging || closing) return;
+      dragging = false;
+      dy = 0;
+      setY(0, true);
+    };
+    const onEnd = (e) => {
+      if (!dragging || closing) return;
+      dragging = false;
+      const dt = Math.max(1, (e.timeStamp || Date.now()) - st);
+      const v = dy / dt;
+      const threshold = Math.min(160, modalEl.offsetHeight * 0.25);
+      if (dy > threshold || (v > 0.5 && dy > 40)) {
+        closing = true;
+        setY((modalEl.offsetHeight || win.innerHeight) + 40, true);
+        modalEl.style.opacity = "0";
+        if (bg) bg.style.opacity = "0";
+        win.setTimeout(() => this.close(), 200);
+      } else {
+        setY(0, true);
+      }
+      dy = 0;
+    };
+    for (const z of zones) {
+      z.addEventListener("touchstart", onStart, { passive: true });
+      z.addEventListener("touchmove", onMove, { passive: false });
+      z.addEventListener("touchend", onEnd, { passive: true });
+      z.addEventListener("touchcancel", springBack, { passive: true });
+    }
+  }
   switchToTask(task, anchorStr) {
     closeInlineDatePicker(this);
     if (this.stopViewport) this.stopViewport();
@@ -6777,6 +6933,7 @@ var DEFAULT_SETTINGS = {
   showLunar: true,
   showHoliday: true,
   tasksPerDayLimit: 5,
+  longPressToAdd: true,
   customTaskFolder: "",
   autoUpdateHolidays: false,
   holidaysData: {},
@@ -7015,7 +7172,7 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
       this.settingsLoadFailed = true;
     }
     this.settings = Object.assign({}, DEFAULT_SETTINGS, loadedData);
-    for (const key of ["showCompletedTasks", "showCompletedStrike", "defaultAllDayTask", "showLunar", "showHoliday", "autoUpdateHolidays"]) {
+    for (const key of ["showCompletedTasks", "showCompletedStrike", "defaultAllDayTask", "showLunar", "showHoliday", "autoUpdateHolidays", "longPressToAdd"]) {
       if (typeof this.settings[key] !== "boolean") {
         this.settings[key] = DEFAULT_SETTINGS[key];
       }
@@ -7283,6 +7440,11 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     }));
     new import_obsidian.Setting(displayEl).setName(tr("settings.tasksLimit.name")).setDesc(tr("settings.tasksLimit.desc")).addDropdown((dropdown) => dropdown.addOption("3", "3").addOption("4", "4").addOption("5", "5").addOption("6", "6").addOption("7", "7").addOption("8", "8").addOption("9", "9").addOption("10", "10").setValue(String(this.plugin.settings.tasksPerDayLimit)).onChange(async (value) => {
       this.plugin.settings.tasksPerDayLimit = parseInt(value, 10);
+      await this.plugin.saveSettings();
+      this.plugin.refreshView();
+    }));
+    new import_obsidian.Setting(displayEl).setName(tr("settings.longPressToAdd.name")).setDesc(tr("settings.longPressToAdd.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.longPressToAdd).onChange(async (value) => {
+      this.plugin.settings.longPressToAdd = value;
       await this.plugin.saveSettings();
       this.plugin.refreshView();
     }));

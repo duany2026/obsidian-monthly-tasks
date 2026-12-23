@@ -265,6 +265,15 @@
 	transform: scale(0.98);
 }
 
+:where(.mt-scope) .day-cell.mt-longpress-arming {
+	box-shadow: inset 0 0 0 2px var(--interactive-accent);
+	transition: box-shadow 0.15s ease-out;
+}
+
+:where(.mt-scope) .day-cell.mt-longpress-fired {
+	box-shadow: inset 0 0 0 2px var(--interactive-accent), var(--shadow-md);
+}
+
 :where(.mt-scope) .day-cell.other-month {
 	opacity: 0.4;
 }
@@ -4897,5 +4906,27 @@ body.is-phone .modal-container .modal.category-filter-modal {
 
 .mt-editor-host .modal-buttons {
 	flex: none;
+	padding-top: 8px;
+}
+
+.modal.create-task-modal .mt-modal-grabber {
+	flex: none;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 10px 0 2px;
+	touch-action: none;
+}
+
+.modal.create-task-modal .mt-modal-grabber::before {
+	content: "";
+	width: 36px;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--text-faint);
+}
+
+.mt-editor-host .modal-date-info {
+	touch-action: none;
 	padding-top: 8px;
 }
