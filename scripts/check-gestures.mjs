@@ -58,6 +58,7 @@ const touch = (x, y, n = 1) => ({
   timeStamp: Date.now(),
   defaultPrevented: false,
   cancelable: true,
+  target: null,
   preventDefault() { this.defaultPrevented = true; },
 });
 
@@ -70,6 +71,7 @@ function ok(cond, label) {
 
 // ---------- 长按格子添加 ----------
 console.log("长按格子添加：");
+const lpStart = passed;
 {
   const ctx = { opened: [], openCreateTaskModal(d, t) { this.opened.push([d, t]); } };
   const bind = (cell) => longPress.call(ctx, cell, "2026-12-24", []);
@@ -139,10 +141,37 @@ console.log("长按格子添加：");
   c.fire("touchstart", touch(100, 100, 2));
   await sleep(520);
   ok(ctx.opened.length === 0, "L7 多指触摸不触发");
+
+  // L8 起手点在任务项 / 「+N」上：不进入长按、不加高亮、不拦截随后的 click
+  //    （长按已有任务不能误开「新建」窗口，也不能吞掉勾选 / 展开）
+  for (const sel of [".task-item", ".more-tasks"]) {
+    c = makeEl(); ctx.opened = [];
+    bind(c);
+    const ev = touch(100, 100);
+    ev.target = { closest: (s) => (s.split(",").some((p) => p.trim() === sel) ? {} : null) };
+    c.fire("touchstart", ev);
+    ok(!c.classes.has("mt-longpress-arming"), `L8a 起点在 ${sel} 上不加按住高亮`);
+    await sleep(520);
+    ok(ctx.opened.length === 0, `L8b 起点在 ${sel} 上长按不弹新建窗口`);
+    let blocked2 = false;
+    c.fire("click", { stopPropagation: () => { blocked2 = true; }, preventDefault: () => {} }, true);
+    ok(!blocked2, `L8c 起点在 ${sel} 上不拦截 click`);
+  }
+
+  // L9 起手点没有 closest 方法（异常节点）时不抛错，长按照常触发
+  c = makeEl(); ctx.opened = [];
+  bind(c);
+  const ev2 = touch(100, 100);
+  ev2.target = {};
+  c.fire("touchstart", ev2);
+  await sleep(520);
+  ok(ctx.opened.length === 1, "L9 target 无 closest 时长按照常触发");
 }
+const lpCount = passed - lpStart;
 
 // ---------- 弹窗下滑关闭 ----------
 console.log("弹窗下滑关闭：");
+const sheetStart = passed;
 {
   function makeModal() {
     const grabber = makeEl();
@@ -223,5 +252,6 @@ console.log("弹窗下滑关闭：");
   await sleep(260);
   ok(m.ctx.closed === 1, "S7 关闭过程防重复触发");
 }
+const sheetCount = passed - sheetStart;
 
-console.log(`手势检查通过：${passed} 项（长按添加 10 项 + 下滑关闭 9 项）`);
+console.log(`手势检查通过：${passed} 项（长按添加 ${lpCount} 项 + 下滑关闭 ${sheetCount} 项）`);

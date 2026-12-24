@@ -3945,7 +3945,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
         this.openCreateTaskModal(day.date, displayTasksList);
       });
     }
-    const touchAdd = this.plugin.settings.longPressToAdd && "ontouchstart" in (cellEl.ownerDocument.defaultView || window);
+    // 口径与弹窗下滑关闭保持一致：一律按 Platform.isMobile 判定「移动端」。
+    // 不用 "ontouchstart" in window —— 触屏笔记本/二合一也有触摸能力，
+    // 那样会让桌面端单击空白处不再新建任务，与设置文案「桌面端不受影响」矛盾。
+    const touchAdd = this.plugin.settings.longPressToAdd && import_obsidian.Platform.isMobile;
     if (touchAdd) {
       this._mtEnableLongPressAdd(cellEl, day.date, displayTasksList);
       cellEl.addEventListener("click", (e) => {
@@ -3987,6 +3990,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
       clear();
       fired = false;
       if (e.touches.length !== 1) return;
+      // 起手点在任务项或「+N」上：交给它们自己的 click（勾选 / 展开），
+      // 不进入长按。否则长按已有任务会误开「新建」窗口，并吞掉随后的 click。
+      const tgt = e.target;
+      if (tgt && typeof tgt.closest === "function" && tgt.closest(".task-item, .more-tasks")) return;
       const t = e.touches[0];
       sx = t.clientX;
       sy = t.clientY;
