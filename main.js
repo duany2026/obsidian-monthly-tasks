@@ -3971,6 +3971,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     }
   }
   // 长按格子约半秒弹出添加窗口；移动超过阈值、多指、抬手或格内滑动均取消，触发后拦截随后的 click 防误勾选。
+  // 不加任何按住高亮：短按不该看到边框闪一下，是否触发由震动与弹窗本身反馈。
   _mtEnableLongPressAdd(cellEl, dayDate, tasks) {
     if (cellEl._mtLongPress) return;
     cellEl._mtLongPress = true;
@@ -3984,7 +3985,6 @@ var MonthlyView = class extends import_obsidian.ItemView {
     let fired = false;
     const clear = () => {
       if (timer != null) { win.clearTimeout(timer); timer = null; }
-      cellEl.removeClass("mt-longpress-arming");
     };
     cellEl.addEventListener("touchstart", (e) => {
       clear();
@@ -3997,13 +3997,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
       const t = e.touches[0];
       sx = t.clientX;
       sy = t.clientY;
-      cellEl.addClass("mt-longpress-arming");
       timer = win.setTimeout(() => {
         timer = null;
         fired = true;
-        cellEl.removeClass("mt-longpress-arming");
-        cellEl.addClass("mt-longpress-fired");
-        win.setTimeout(() => cellEl.removeClass("mt-longpress-fired"), 300);
         if (resetTimer != null) win.clearTimeout(resetTimer);
         resetTimer = win.setTimeout(() => { fired = false; resetTimer = null; }, 700);
         if (win.navigator && win.navigator.vibrate) {
@@ -7241,7 +7237,7 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     this.settings.language = "auto";
     applyLanguage(this.settings.language);
     {
-      const allowed = [3, 4, 5, 6, 7, 8, 9, 10];
+      const allowed = [3, 4, 5, 6, 7, 8, 9, 10, 15];
       const n = this.settings.tasksPerDayLimit;
       if (typeof n !== "number" || !Number.isInteger(n) || !allowed.includes(n)) {
         const d = DEFAULT_SETTINGS.tasksPerDayLimit;
@@ -7499,7 +7495,7 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
       await this.plugin.saveSettings();
       this.plugin.refreshView();
     }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.tasksLimit.name")).setDesc(tr("settings.tasksLimit.desc")).addDropdown((dropdown) => dropdown.addOption("3", "3").addOption("4", "4").addOption("5", "5").addOption("6", "6").addOption("7", "7").addOption("8", "8").addOption("9", "9").addOption("10", "10").setValue(String(this.plugin.settings.tasksPerDayLimit)).onChange(async (value) => {
+    new import_obsidian.Setting(displayEl).setName(tr("settings.tasksLimit.name")).setDesc(tr("settings.tasksLimit.desc")).addDropdown((dropdown) => dropdown.addOption("3", "3").addOption("4", "4").addOption("5", "5").addOption("6", "6").addOption("7", "7").addOption("8", "8").addOption("9", "9").addOption("10", "10").addOption("15", "15").setValue(String(this.plugin.settings.tasksPerDayLimit)).onChange(async (value) => {
       this.plugin.settings.tasksPerDayLimit = parseInt(value, 10);
       await this.plugin.saveSettings();
       this.plugin.refreshView();

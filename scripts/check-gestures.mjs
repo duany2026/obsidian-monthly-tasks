@@ -76,14 +76,14 @@ const lpStart = passed;
   const ctx = { opened: [], openCreateTaskModal(d, t) { this.opened.push([d, t]); } };
   const bind = (cell) => longPress.call(ctx, cell, "2026-12-24", []);
 
-  // L1 长按触发：按住超过阈值弹出添加窗口，按住期间有高亮，触发后拦截误勾选
+  // L1 长按触发：按住超过阈值弹出添加窗口，全程不出现高亮边框，触发后拦截误勾选
   let c = makeEl();
   bind(c);
   c.fire("touchstart", touch(100, 100));
-  ok(c.classes.has("mt-longpress-arming"), "L1a 按住期间高亮");
+  ok(!c.classes.has("mt-longpress-arming") && !c.classes.has("mt-longpress-fired"), "L1a 按下不出现高亮边框");
   await sleep(520);
   ok(ctx.opened.length === 1, "L1b 长按弹出添加窗口");
-  ok(!c.classes.has("mt-longpress-arming"), "L1c 触发后移除按住高亮");
+  ok(!c.classes.has("mt-longpress-arming") && !c.classes.has("mt-longpress-fired"), "L1c 触发后也不出现高亮边框");
   c.fire("touchend");
   let suppressed = false;
   c.fire("click", { stopPropagation: () => { suppressed = true; }, preventDefault: () => {} }, true);
@@ -95,7 +95,7 @@ const lpStart = passed;
   c.fire("touchstart", touch(100, 100));
   c.fire("touchmove", touch(100, 130));
   await sleep(520);
-  ok(ctx.opened.length === 0 && !c.classes.has("mt-longpress-arming"), "L2 移动超阈值取消");
+  ok(ctx.opened.length === 0, "L2 移动超阈值取消");
 
   // L3 提前抬手取消
   c = makeEl(); ctx.opened = [];
@@ -150,7 +150,7 @@ const lpStart = passed;
     const ev = touch(100, 100);
     ev.target = { closest: (s) => (s.split(",").some((p) => p.trim() === sel) ? {} : null) };
     c.fire("touchstart", ev);
-    ok(!c.classes.has("mt-longpress-arming"), `L8a 起点在 ${sel} 上不加按住高亮`);
+    ok(!c.classes.has("mt-longpress-arming") && !c.classes.has("mt-longpress-fired"), `L8a 起点在 ${sel} 上不出现高亮边框`);
     await sleep(520);
     ok(ctx.opened.length === 0, `L8b 起点在 ${sel} 上长按不弹新建窗口`);
     let blocked2 = false;
