@@ -272,6 +272,10 @@ var I18N = {
     "settings.longPressToAdd.desc": "移动端在月/大周视图长按日期格子约半秒，弹出添加任务窗口；开启后移动端单击格子空白处不再触发添加，避免误点已有任务。桌面端单击空白处添加不受影响",
     "settings.longPressToAdd.name": "长按格子添加任务",
     "settings.section.holiday": "节假日数据",
+    "settings.confirmStorage": "确认应用",
+    "settings.pendingPath": "待应用",
+    "settings.storageTitle": "数据与存储",
+    "settings.discard": "放弃更改",
     "settings.section.storage": "任务",
     "settings.showCompleted.desc": "在月历中显示已完成的任务",
     "settings.showCompleted.name": "显示已完成任务",
@@ -598,6 +602,10 @@ var I18N = {
     "settings.longPressToAdd.desc": "行動端在月/大週視圖長按日期格位約半秒，彈出新增任務視窗；開啟後行動端單擊格位空白處不再觸發新增，避免誤點已有任務。桌面端單擊空白處新增不受影響",
     "settings.longPressToAdd.name": "長按格子新增任務",
     "settings.section.holiday": "節假日數據",
+    "settings.confirmStorage": "確認套用",
+    "settings.pendingPath": "待套用",
+    "settings.storageTitle": "資料與儲存",
+    "settings.discard": "放棄變更",
     "settings.section.storage": "任務",
     "settings.showCompleted.desc": "在月曆中顯示已完成的任務",
     "settings.showCompleted.name": "顯示已完成任務",
@@ -924,6 +932,10 @@ var I18N = {
     "settings.longPressToAdd.desc": "On mobile, long-press a day cell in month/big-week view for about half a second to open the add-task modal. While enabled, tapping empty cell space no longer adds a task, so you won't accidentally toggle existing tasks. Desktop click-to-add is unchanged",
     "settings.longPressToAdd.name": "Long-press cell to add task",
     "settings.section.holiday": "Holiday Data",
+    "settings.confirmStorage": "Apply changes",
+    "settings.pendingPath": "Preview",
+    "settings.storageTitle": "Data and storage",
+    "settings.discard": "Discard changes",
     "settings.section.storage": "Tasks",
     "settings.showCompleted.desc": "Show completed tasks in calendar",
     "settings.showCompleted.name": "Show Completed Tasks",
@@ -7369,11 +7381,11 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
       }
     }
   }
-  async saveSettings() {
-    this._saveChain = (this._saveChain || Promise.resolve()).then(() => this._saveSettingsNow());
+  async saveSettings(storage) {
+    this._saveChain = (this._saveChain || Promise.resolve()).then(() => this._saveSettingsNow(storage));
     return this._saveChain;
   }
-  async _saveSettingsNow() {
+  async _saveSettingsNow(storage) {
     try {
       if (this.settingsLoadFailed) {
         const preserved = await this._preserveUnreadableDataFile();
@@ -7383,7 +7395,9 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
         }
         this.settingsLoadFailed = false;
       }
-      await this.saveData(this.settings);
+      await this.saveData(storage ? {...this.settings, ...storage} : this.settings);
+      if (storage) Object.assign(this.settings, storage);
+      return true;
     } catch (e) {
       console.error(tr("error.settingsSave"), e);
       new import_obsidian.Notice(tr("notice.settingsSaveFail"), 5e3);
@@ -7529,7 +7543,8 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    const displayEl = settingsSection(containerEl, tr("settings.section.display"));
+    const page = containerEl.createDiv("mt-preferences");
+    const displayEl = settingsSection(page, tr("settings.section.display"));
     new import_obsidian.Setting(displayEl).setName(tr("settings.view.name")).setDesc(tr("settings.view.desc")).addDropdown((dropdown) => {
       for (const m of VIEW_MODES) {
         dropdown.addOption(m, viewModeLabel(m));
@@ -7588,47 +7603,13 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
       this.plugin.refreshView();
     }));
 
-    const taskEl = settingsSection(containerEl, tr("settings.section.storage"));
-    new import_obsidian.Setting(taskEl).setName(tr("settings.defaultAllDay.name")).setDesc(tr("settings.defaultAllDay.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.defaultAllDayTask).onChange(async (value) => {
+    new import_obsidian.Setting(displayEl).setName(tr("settings.defaultAllDay.name")).setDesc(tr("settings.defaultAllDay.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.defaultAllDayTask).onChange(async (value) => {
       this.plugin.settings.defaultAllDayTask = value;
       await this.plugin.saveSettings();
       this.plugin.refreshView();
     }));
-    const egNow = new Date();
-    const egYear = taskListFileName(getPeriodId(egNow, "year"), "year", I18N_LANG);
-    const egMonth = taskListFileName(getPeriodId(egNow, "month"), "month", I18N_LANG);
-    new import_obsidian.Setting(taskEl).setName(tr("settings.taskSource.name")).setDesc(tr("settings.taskSource.desc")).addDropdown((dropdown) => dropdown.addOption("files", tr("settings.taskSource.files")).addOption("vault", tr("settings.taskSource.vault")).setValue(this.plugin.settings.taskSource).onChange(async (value) => {
-      this.plugin.settings.taskSource = value === "vault" ? "vault" : "files";
-      await this.plugin.saveSettings();
-      this.plugin.taskParser.invalidateCache();
-      this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(taskEl).setName(tr("settings.section.archive")).setDesc(tr("settings.archive.desc")).addDropdown((dropdown) => dropdown.addOption("year", tr("settings.archive.year", { file: egYear })).addOption("month", tr("settings.archive.month", { file: egMonth })).setValue(this.plugin.settings.taskFilePeriod).onChange(async (value) => {
-      this.plugin.settings.taskFilePeriod = value === "month" ? "month" : "year";
-      await this.plugin.saveSettings();
-      this.plugin.taskParser.taskFileCache.clear();
-      this.plugin.taskParser.invalidateCache();
-      this.plugin.refreshView();
-    }));
-    const folderOptions = this.getFolderOptions();
-    new import_obsidian.Setting(taskEl).setName(tr("settings.section.folder")).setDesc(tr("settings.folder.desc")).addDropdown((dropdown) => {
-      dropdown.addOption("", tr("settings.folder.default"));
-      for (const [path, name] of Object.entries(folderOptions)) {
-        dropdown.addOption(path, name);
-      }
-      const savedFolder = this.plugin.settings.customTaskFolder;
-      if (savedFolder && !(savedFolder in folderOptions)) {
-        dropdown.addOption(savedFolder, tr("settings.folder.dead", { folder: savedFolder }));
-      }
-      dropdown.setValue(savedFolder);
-      dropdown.onChange(async (value) => {
-        this.plugin.settings.customTaskFolder = value;
-        await this.plugin.saveSettings();
-        this.plugin.taskParser.invalidateCache();
-      });
-    });
-
-    const catEl = settingsSection(containerEl, tr("settings.section.category"));
+    const catEl = page.createEl("details");
+    catEl.createEl("summary", {text:tr("settings.section.category")});
     new import_obsidian.Setting(catEl).setName(tr("settings.catKnown.name")).setDesc(tr("settings.catKnown.desc"));
     const categoryListEl = catEl.createDiv("mt-category-list");
     const renderCategoryList = () => {
@@ -7715,7 +7696,8 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     };
     renderCategoryList();
 
-    const holidayEl = settingsSection(containerEl, tr("settings.section.holiday"));
+    const holidayEl = page.createEl("details");
+    holidayEl.createEl("summary", {text:tr("settings.section.holiday")});
     new import_obsidian.Setting(holidayEl).setName(tr("settings.autoHoliday.name")).setDesc(tr("settings.autoHoliday.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.autoUpdateHolidays).onChange(async (value) => {
       this.plugin.settings.autoUpdateHolidays = value;
       await this.plugin.saveSettings();
@@ -7770,6 +7752,64 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
         }
       });
     });
+    const taskEl = page.createEl("details");
+    const summary = taskEl.createEl("summary", {text:tr("settings.storageTitle")});
+    const {taskSource,taskFilePeriod,customTaskFolder} = this.plugin.settings;
+    const draft = {taskSource,taskFilePeriod,customTaskFolder};
+    const valid = dir => !dir || !!this.app.vault.getAbstractFileByPath(dir)?.children;
+    taskEl.open = !valid(customTaskFolder);
+    const egNow = new Date();
+    const egYear = taskListFileName(getPeriodId(egNow, "year"), "year", I18N_LANG);
+    const egMonth = taskListFileName(getPeriodId(egNow, "month"), "month", I18N_LANG);
+    new import_obsidian.Setting(taskEl).setName(tr("settings.taskSource.name")).setDesc(tr("settings.taskSource.desc")).addDropdown((dropdown) => dropdown.addOption("files", tr("settings.taskSource.files")).addOption("vault", tr("settings.taskSource.vault")).setValue(this.plugin.settings.taskSource).onChange(async (value) => {
+      draft.taskSource = value; preview();
+    }));
+    new import_obsidian.Setting(taskEl).setName(tr("settings.section.archive")).setDesc(tr("settings.archive.desc")).addDropdown((dropdown) => dropdown.addOption("year", tr("settings.archive.year", { file: egYear })).addOption("month", tr("settings.archive.month", { file: egMonth })).setValue(this.plugin.settings.taskFilePeriod).onChange(async (value) => {
+      draft.taskFilePeriod = value; preview();
+    }));
+    const folderOptions = this.getFolderOptions();
+    new import_obsidian.Setting(taskEl).setName(tr("settings.section.folder")).setDesc(tr("settings.folder.desc")).addDropdown((dropdown) => {
+      dropdown.addOption("", tr("settings.folder.default"));
+      for (const [path, name] of Object.entries(folderOptions)) {
+        dropdown.addOption(path, name);
+      }
+      const savedFolder = this.plugin.settings.customTaskFolder;
+      if (savedFolder && !(savedFolder in folderOptions)) {
+        dropdown.addOption(savedFolder, tr("settings.folder.dead", { folder: savedFolder }));
+      }
+      dropdown.setValue(savedFolder);
+      dropdown.onChange(async (value) => {
+        draft.customTaskFolder = value; preview();
+      });
+    });
+
+    const describe = () => [tr(draft.taskSource === "vault" ? "settings.taskSource.vault" : "settings.taskSource.files"),
+      (draft.customTaskFolder || tr("settings.folder.default")) + "/" + (draft.taskFilePeriod === "month" ? egMonth : egYear)].join(" · ");
+    const current = summary.createDiv({cls:"pref-path",text:describe()});
+    const pending = taskEl.createDiv("pref-path");
+    const preview = () => pending.setText(tr("settings.pendingPath") + ": " + describe());
+    preview();
+    const actions = new import_obsidian.Setting(taskEl);
+    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => this.display()));
+    actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
+      if (taskEl.inert) return;
+      taskEl.inert = true;
+      const next = {...draft};
+      const parser = this.plugin.taskParser;
+      try {
+        await parser.enqueue(async () => {
+          if (!valid(next.customTaskFolder)) {
+            new import_obsidian.Notice(tr("settings.folder.dead", {folder: next.customTaskFolder})); return;
+          }
+          if (!await this.plugin.saveSettings(next)) return;
+          parser.taskFileCache.clear();
+          parser.invalidateCache();
+          current.setText(describe());
+          taskEl.open = false;
+          this.plugin.refreshView();
+        });
+      } finally { taskEl.inert = false; }
+    }));
   }
 
   getFolderOptions() {
@@ -7784,6 +7824,7 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     const isHiddenPath = (p) => p.split("/").some((seg) => seg.startsWith("."));
     const files = this.app.vault.getAllLoadedFiles();
     for (const file of files) {
+      if (file.children && file.path !== "/" && !isHiddenPath(file.path)) folders.add(file.path);
       if (file.parent) {
         let current = file.parent;
         while (current && current.path !== "/" && !isHiddenPath(current.path)) {
