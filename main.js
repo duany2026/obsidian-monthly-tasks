@@ -239,7 +239,7 @@ var I18N = {
     "settings.archive.desc": "决定新任务写入哪个文件。切换后不影响已有文件，历史任务仍会全部显示。",
     "settings.archive.month": "按月（{file}）",
     "settings.archive.year": "按年（{file}）",
-    "settings.autoHoliday.desc": "启动时预取今年前后三年的节假日数据（数据源：holiday-cn → timor.tech），不弹提示；浏览其他年份时也会按需获取缺失年份的数据",
+    "settings.autoHoliday.desc": "启动时预取节假日，浏览其他年份时按需获取。",
     "settings.autoHoliday.name": "启动时自动刷新节假日",
     "settings.catAdd": "添加",
     "settings.catColor": "颜色 {name}",
@@ -259,7 +259,7 @@ var I18N = {
     "settings.folder.dead": "{folder}（已失效）",
     "settings.folder.default": "默认（任务）",
     "settings.folder.desc": "新建任务列表文件时优先使用此文件夹。如果这里没有对应年份或月份的文件，插件会先查找并使用其他文件夹中已有的对应文件。更改位置不会移动旧文件。",
-    "settings.hideStrike.desc": "打开后已完成任务隐藏删除线（同时隐藏过期任务的红色竖线；完成态本身仍有反馈：手机端左缘灰竖条 + 变暗）",
+    "settings.hideStrike.desc": "同时隐藏已完成任务的过期标记。",
     "settings.hideStrike.name": "已完成隐藏删除线",
     "settings.loading": "加载中...",
     "settings.refreshBtn": "刷新",
@@ -269,13 +269,15 @@ var I18N = {
     "settings.section.category": "类别管理",
     "settings.section.display": "显示",
     "settings.section.folder": "记录位置",
-    "settings.longPressToAdd.desc": "移动端在月/大周视图长按日期格子约半秒，弹出添加任务窗口；开启后移动端单击格子空白处不再触发添加，避免误点已有任务。桌面端单击空白处添加不受影响",
+    "settings.longPressToAdd.desc": "手机月视图和大周视图中，长按空白处代替轻点添加。",
     "settings.longPressToAdd.name": "长按格子添加任务",
     "settings.section.holiday": "节假日数据",
-    "settings.confirmStorage": "确认应用",
+    "settings.confirmStorage": "保存",
     "settings.pendingPath": "待应用",
+    "settings.changeNative": "更改",
+    "settings.manageNative": "管理",
     "settings.storageTitle": "数据与存储",
-    "settings.discard": "放弃更改",
+    "settings.discard": "取消",
     "settings.section.storage": "任务",
     "settings.showCompleted.desc": "在月历中显示已完成的任务",
     "settings.showCompleted.name": "显示已完成任务",
@@ -287,9 +289,9 @@ var I18N = {
     "settings.taskSource.files": "仅任务列表文件",
     "settings.taskSource.name": "任务来源",
     "settings.taskSource.vault": "读取全库",
-    "settings.tasksLimit.desc": "每个日期格子最多显示的任务数量；当天面板的任务列表超过这个数就默认收起，「查看全部」也按它出现",
+    "settings.tasksLimit.desc": "控制日期格和当天面板默认显示的任务数。",
     "settings.tasksLimit.name": "每日任务显示数量",
-    "settings.view.desc": "打开月历时默认使用哪一档视图。顶栏切换视图后这里会跟着变成你最后用的那一档，下次打开就停在那儿。",
+    "settings.view.desc": "下次打开时使用上次选择的视图。",
     "settings.view.name": "默认视图",
     "view.agenda.addOne": "添加",
     "view.agenda.clearFilterAria": "清除当前类别筛选",
@@ -569,7 +571,7 @@ var I18N = {
     "settings.archive.desc": "決定新任務寫入哪個檔案。切換後不影響已有檔案，歷史任務仍會全部顯示。",
     "settings.archive.month": "按月（{file}）",
     "settings.archive.year": "按年（{file}）",
-    "settings.autoHoliday.desc": "啟動時預取今年前後三年的節假日數據（數據源：holiday-cn → timor.tech），不彈提示；瀏覽其他年份時也會按需取得缺失年份的數據",
+    "settings.autoHoliday.desc": "啟動時預取節假日，瀏覽其他年份時按需取得。",
     "settings.autoHoliday.name": "啟動時自動重新整理節假日",
     "settings.catAdd": "新增",
     "settings.catColor": "顏色 {name}",
@@ -589,7 +591,7 @@ var I18N = {
     "settings.folder.dead": "{folder}（已失效）",
     "settings.folder.default": "預設（任務）",
     "settings.folder.desc": "新增任務列表檔案時優先使用此資料夾。如果這裡沒有對應年份或月份的檔案，外掛會先尋找並使用其他資料夾中已有的對應檔案。變更位置不會移動舊檔案。",
-    "settings.hideStrike.desc": "開啟後已完成任務隱藏刪除線（同時隱藏過期任務的紅色豎線；完成態本身仍有回饋：手機端左緣灰豎條 + 變暗）",
+    "settings.hideStrike.desc": "同時隱藏已完成任務的逾期標記。",
     "settings.hideStrike.name": "已完成隱藏刪除線",
     "settings.loading": "載入中…",
     "settings.refreshBtn": "重新整理",
@@ -599,13 +601,15 @@ var I18N = {
     "settings.section.category": "類別管理",
     "settings.section.display": "顯示",
     "settings.section.folder": "記錄位置",
-    "settings.longPressToAdd.desc": "行動端在月/大週視圖長按日期格位約半秒，彈出新增任務視窗；開啟後行動端單擊格位空白處不再觸發新增，避免誤點已有任務。桌面端單擊空白處新增不受影響",
+    "settings.longPressToAdd.desc": "手機月檢視和大週檢視中，長按空白處代替輕點新增。",
     "settings.longPressToAdd.name": "長按格子新增任務",
     "settings.section.holiday": "節假日數據",
-    "settings.confirmStorage": "確認套用",
+    "settings.confirmStorage": "儲存",
     "settings.pendingPath": "待套用",
+    "settings.changeNative": "變更",
+    "settings.manageNative": "管理",
     "settings.storageTitle": "資料與儲存",
-    "settings.discard": "放棄變更",
+    "settings.discard": "取消",
     "settings.section.storage": "任務",
     "settings.showCompleted.desc": "在月曆中顯示已完成的任務",
     "settings.showCompleted.name": "顯示已完成任務",
@@ -617,9 +621,9 @@ var I18N = {
     "settings.taskSource.files": "僅任務列表檔案",
     "settings.taskSource.name": "任務來源",
     "settings.taskSource.vault": "讀取全庫",
-    "settings.tasksLimit.desc": "每個日期格位最多顯示的任務數量；當天面板的任務清單超過這個數就預設收起，「查看全部」也依它出現",
+    "settings.tasksLimit.desc": "控制日期格和當天面板預設顯示的任務數。",
     "settings.tasksLimit.name": "每日任務顯示數量",
-    "settings.view.desc": "開啟月曆時預設使用哪一檔檢視。頂欄切換檢視後這裡會跟著變成你最後使用的那一檔，下次開啟就停在那裡。",
+    "settings.view.desc": "下次開啟時使用上次選擇的檢視。",
     "settings.view.name": "預設檢視",
     "view.agenda.addOne": "添加",
     "view.agenda.clearFilterAria": "清除目前類別篩選",
@@ -899,7 +903,7 @@ var I18N = {
     "settings.archive.desc": "Which file new tasks are written to. Switching doesn't affect existing files; history still shows.",
     "settings.archive.month": "By Month ({file})",
     "settings.archive.year": "By Year ({file})",
-    "settings.autoHoliday.desc": "Prefetch this year's holiday data plus one year either side on startup (holiday-cn → timor.tech), silently; other years are fetched on demand while browsing",
+    "settings.autoHoliday.desc": "Fetch holidays at startup and load other years as needed.",
     "settings.autoHoliday.name": "Auto-refresh Holidays on Startup",
     "settings.catAdd": "Add",
     "settings.catColor": "Color {name}",
@@ -919,7 +923,7 @@ var I18N = {
     "settings.folder.dead": "{folder} (missing)",
     "settings.folder.default": "Default (Tasks)",
     "settings.folder.desc": "Preferred folder for new task lists. If no file here matches the year or month, an existing match elsewhere is used before creating a file. Changing this setting does not move files.",
-    "settings.hideStrike.desc": "Hides the strikethrough on completed tasks (and the red overdue bar); completion still shows via a gray bar on the left and dimming on mobile",
+    "settings.hideStrike.desc": "Also hide overdue markers on completed tasks.",
     "settings.hideStrike.name": "Hide Strikethrough for Completed",
     "settings.loading": "Loading…",
     "settings.refreshBtn": "Refresh",
@@ -929,13 +933,15 @@ var I18N = {
     "settings.section.category": "Category Management",
     "settings.section.display": "Display",
     "settings.section.folder": "Location",
-    "settings.longPressToAdd.desc": "On mobile, long-press a day cell in month/big-week view for about half a second to open the add-task modal. While enabled, tapping empty cell space no longer adds a task, so you won't accidentally toggle existing tasks. Desktop click-to-add is unchanged",
+    "settings.longPressToAdd.desc": "On mobile, long-press instead of tapping empty space in month and large week views.",
     "settings.longPressToAdd.name": "Long-press cell to add task",
     "settings.section.holiday": "Holiday Data",
-    "settings.confirmStorage": "Apply changes",
+    "settings.confirmStorage": "Save",
     "settings.pendingPath": "Preview",
+    "settings.changeNative": "Change",
+    "settings.manageNative": "Manage",
     "settings.storageTitle": "Data and storage",
-    "settings.discard": "Discard changes",
+    "settings.discard": "Cancel",
     "settings.section.storage": "Tasks",
     "settings.showCompleted.desc": "Show completed tasks in calendar",
     "settings.showCompleted.name": "Show Completed Tasks",
@@ -947,9 +953,9 @@ var I18N = {
     "settings.taskSource.files": "Task-list files only",
     "settings.taskSource.name": "Task source",
     "settings.taskSource.vault": "Entire vault",
-    "settings.tasksLimit.desc": "Max tasks shown per day cell; lists beyond this number collapse behind \"View all\"",
+    "settings.tasksLimit.desc": "Limit tasks initially shown in each day cell and the daily panel.",
     "settings.tasksLimit.name": "Tasks per day",
-    "settings.view.desc": "Which view opens first. Picking a view in the header updates this.",
+    "settings.view.desc": "Reopen the last selected view.",
     "settings.view.name": "Default view",
     "view.agenda.addOne": "Add",
     "view.agenda.clearFilterAria": "Clear current category filter",
@@ -7263,7 +7269,8 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     });
     this.refreshView();
     if (this.settingTab && this.settingTab.containerEl && this.settingTab.containerEl.childElementCount > 0) {
-      this.settingTab.display();
+      if (typeof this.settingTab.update === "function") this.settingTab.update();
+      else this.settingTab.display();
     }
   }
   async loadSettings() {
@@ -7519,18 +7526,6 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
   }
 };
 
-function settingsSection(containerEl, title) {
-  const Group = import_obsidian.SettingGroup;
-  if (typeof Group === "function") {
-    const group = new Group(containerEl);
-    group.setHeading(title);
-    return group.listEl;
-  }
-  const heading = new import_obsidian.Setting(containerEl).setName(title);
-  if (typeof heading.setHeading === "function") heading.setHeading();
-  return containerEl;
-}
-
 var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
@@ -7539,77 +7534,204 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     this.folderOptionsCacheTime = 0;
     this.folderOptionsCacheTTL = 3e4;
   }
+  // Share the row definitions with Obsidian versions before 1.13.
   display() {
-    const { containerEl } = this;
-    containerEl.empty();
-
-    const page = containerEl.createDiv("mt-preferences");
-    const displayEl = settingsSection(page, tr("settings.section.display"));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.view.name")).setDesc(tr("settings.view.desc")).addDropdown((dropdown) => {
-      for (const m of VIEW_MODES) {
-        dropdown.addOption(m, viewModeLabel(m));
+    this.containerEl.empty();
+    const render = (def) => {
+      if (def.type === "group") {
+        const heading = new import_obsidian.Setting(this.containerEl).setName(def.heading);
+        if (typeof heading.setHeading === "function") heading.setHeading();
+        def.items.forEach(render);
+        return;
       }
-      dropdown.setValue(this.plugin.settings.viewMode).onChange(async (value) => {
-        const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_MONTHLY);
-        if (!leaves.length) {
-          this.plugin.settings.viewMode = VIEW_MODES.includes(value) ? value : DEFAULT_SETTINGS.viewMode;
-          await this.plugin.saveSettings();
-          return;
-        }
-        for (const leaf of leaves) {
-          if (leaf.view instanceof MonthlyView) {
-            await leaf.view.setViewMode(value);
-          }
-        }
-      });
+      const row = new import_obsidian.Setting(this.containerEl).setName(def.name);
+      if (def.desc) row.setDesc(def.desc);
+      def.render(row);
+    };
+    this.getSettingDefinitions().forEach(render);
+  }
+  openDialog(title, build) {
+    const modal = new (class extends import_obsidian.Modal {
+      close() { if (!this.contentEl.inert) super.close(); }
+      onClose() { this.contentEl.empty(); }
+    })(this.app);
+    modal.titleEl.setText(title);
+    modal.contentEl.addClass("mt-config");
+    modal.onOpen = () => build(modal.contentEl, () => {
+      modal.contentEl.inert = false;
+      modal.close();
     });
-    new import_obsidian.Setting(displayEl).setName(tr("settings.showCompleted.name")).setDesc(tr("settings.showCompleted.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.showCompletedTasks).onChange(async (value) => {
-      this.plugin.settings.showCompletedTasks = value;
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.hideStrike.name")).setDesc(tr("settings.hideStrike.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.showCompletedStrike).onChange(async (value) => {
-      this.plugin.settings.showCompletedStrike = value;
-      await this.plugin.saveSettings();
-      this.plugin._applyStrikeToViews();
-      await this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.showLunar.name")).setDesc(tr("settings.showLunar.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.showLunar).onChange(async (value) => {
-      this.plugin.settings.showLunar = value;
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.showHoliday.name")).setDesc(tr("settings.showHoliday.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.showHoliday).onChange(async (value) => {
-      this.plugin.settings.showHoliday = value;
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.firstDow.name")).setDesc(tr("settings.firstDow.desc")).addDropdown((dropdown) => dropdown.addOption("0", tr("modal.create.weekday.sun")).addOption("1", tr("modal.create.weekday.mon")).addOption("6", tr("modal.create.weekday.sat")).setValue(String(this.plugin.settings.firstDayOfWeek)).onChange(async (value) => {
-      this.plugin.settings.firstDayOfWeek = parseInt(value, 10);
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.tasksLimit.name")).setDesc(tr("settings.tasksLimit.desc")).addDropdown((dropdown) => dropdown.addOption("3", "3").addOption("4", "4").addOption("5", "5").addOption("6", "6").addOption("7", "7").addOption("8", "8").addOption("9", "9").addOption("10", "10").addOption("15", "15").setValue(String(this.plugin.settings.tasksPerDayLimit)).onChange(async (value) => {
-      this.plugin.settings.tasksPerDayLimit = parseInt(value, 10);
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-    new import_obsidian.Setting(displayEl).setName(tr("settings.longPressToAdd.name")).setDesc(tr("settings.longPressToAdd.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.longPressToAdd).onChange(async (value) => {
-      this.plugin.settings.longPressToAdd = value;
-      if (value) {
-        this.plugin.settings.longPressHintShown = false;
-      }
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-
-    new import_obsidian.Setting(displayEl).setName(tr("settings.defaultAllDay.name")).setDesc(tr("settings.defaultAllDay.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.defaultAllDayTask).onChange(async (value) => {
-      this.plugin.settings.defaultAllDayTask = value;
-      await this.plugin.saveSettings();
-      this.plugin.refreshView();
-    }));
-    const catEl = page.createEl("details");
-    catEl.createEl("summary", {text:tr("settings.section.category")});
+    modal.open();
+  }
+  getSettingDefinitions() {
+    const plugin = this.plugin;
+    const rows = [];
+    rows.push({ name: tr("settings.view.name"), desc: tr("settings.view.desc"), render: row => {
+        row.addDropdown((dropdown) => {
+          for (const m of VIEW_MODES) {
+            dropdown.addOption(m, viewModeLabel(m));
+          }
+          dropdown.setValue(this.plugin.settings.viewMode).onChange(async (value) => {
+            const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_MONTHLY);
+            if (!leaves.length) {
+              this.plugin.settings.viewMode = VIEW_MODES.includes(value) ? value : DEFAULT_SETTINGS.viewMode;
+              await this.plugin.saveSettings();
+              return;
+            }
+            for (const leaf of leaves) {
+              if (leaf.view instanceof MonthlyView) {
+                await leaf.view.setViewMode(value);
+              }
+            }
+          });
+        });
+    }});
+    rows.push({ name: tr("settings.showCompleted.name"), desc: tr("settings.showCompleted.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.showCompletedTasks).onChange(async (value) => {
+          this.plugin.settings.showCompletedTasks = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.hideStrike.name"), desc: tr("settings.hideStrike.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.showCompletedStrike).onChange(async (value) => {
+          this.plugin.settings.showCompletedStrike = value;
+          await this.plugin.saveSettings();
+          this.plugin._applyStrikeToViews();
+          await this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.showLunar.name"), desc: tr("settings.showLunar.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.showLunar).onChange(async (value) => {
+          this.plugin.settings.showLunar = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.showHoliday.name"), desc: tr("settings.showHoliday.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.showHoliday).onChange(async (value) => {
+          this.plugin.settings.showHoliday = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.firstDow.name"), desc: tr("settings.firstDow.desc"), render: row => {
+        row.addDropdown((dropdown) => dropdown.addOption("0", tr("modal.create.weekday.sun")).addOption("1", tr("modal.create.weekday.mon")).addOption("6", tr("modal.create.weekday.sat")).setValue(String(this.plugin.settings.firstDayOfWeek)).onChange(async (value) => {
+          this.plugin.settings.firstDayOfWeek = parseInt(value, 10);
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.tasksLimit.name"), desc: tr("settings.tasksLimit.desc"), render: row => {
+        row.addDropdown((dropdown) => dropdown.addOption("3", "3").addOption("4", "4").addOption("5", "5").addOption("6", "6").addOption("7", "7").addOption("8", "8").addOption("9", "9").addOption("10", "10").addOption("15", "15").setValue(String(this.plugin.settings.tasksPerDayLimit)).onChange(async (value) => {
+          this.plugin.settings.tasksPerDayLimit = parseInt(value, 10);
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.longPressToAdd.name"), desc: tr("settings.longPressToAdd.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.longPressToAdd).onChange(async (value) => {
+          this.plugin.settings.longPressToAdd = value;
+          if (value) {
+            this.plugin.settings.longPressHintShown = false;
+          }
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    rows.push({ name: tr("settings.defaultAllDay.name"), desc: tr("settings.defaultAllDay.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.defaultAllDayTask).onChange(async (value) => {
+          this.plugin.settings.defaultAllDayTask = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshView();
+        }));
+    }});
+    const holidays = [];
+    holidays.push({ name: tr("settings.autoHoliday.name"), desc: tr("settings.autoHoliday.desc"), render: row => {
+        row.addToggle((toggle) => toggle.setValue(this.plugin.settings.autoUpdateHolidays).onChange(async (value) => {
+          this.plugin.settings.autoUpdateHolidays = value;
+          await this.plugin.saveSettings();
+        }));
+    }});
+    holidays.push({ name: tr("settings.refreshHoliday.name"), desc: tr("settings.refreshHoliday.desc"), render: row => {
+        row.addButton((button) => {
+          button.setButtonText(tr("settings.refreshBtn"));
+          button.buttonEl.addEventListener("click", async () => {
+            const currentYear = new Date().getFullYear();
+            const years = [currentYear - 1, currentYear, currentYear + 1];
+            button.setDisabled(true);
+            button.setButtonText(tr("settings.loading"));
+            try {
+              const results = await Promise.all(years.map((y) => this.plugin.holidayManager.updateFromNetwork(y)));
+              if (results.some((r) => r === true)) {
+                const newHolidaysData = { ...this.plugin.settings.holidaysData };
+                for (let i = 0; i < years.length; i++) {
+                  if (results[i] !== true) continue;
+                  const holidays = this.plugin.holidayManager.cache.get(years[i]);
+                  if (holidays) {
+                    newHolidaysData[years[i]] = holidays;
+                  }
+                }
+                this.plugin.settings.holidaysData = newHolidaysData;
+                await this.plugin.saveSettings();
+                this.plugin.refreshView();
+                const failedCount = results.filter((r) => r !== true).length;
+                const hm = this.plugin.holidayManager;
+                const noData = years.filter((y, i) => results[i] !== true && hm.emptyYears.has(y));
+                const failed = years.filter((y, i) => results[i] !== true && !hm.emptyYears.has(y));
+                if (failed.length === 0 && noData.length > 0) {
+                  new import_obsidian.Notice(tr("notice.holidayNoData", { years: noData.join("、") }), 4e3);
+                } else if (failedCount > 0) {
+                  new import_obsidian.Notice(tr("notice.holidayPartial", { ok: results.length - failedCount, total: results.length }), 3e3);
+                } else {
+                  new import_obsidian.Notice(tr("notice.holidayRefreshed"), 3e3);
+                }
+              } else {
+                const hm = this.plugin.holidayManager;
+                const noData = years.filter((y) => hm.emptyYears.has(y));
+                if (noData.length === years.length) {
+                  new import_obsidian.Notice(tr("notice.holidayNoData", { years: noData.join("、") }), 4e3);
+                } else {
+                  new import_obsidian.Notice(tr("notice.holidayRefreshFail"), 5e3);
+                }
+              }
+            } catch (e) {
+              console.warn(tr("error.refreshHoliday"), e);
+              new import_obsidian.Notice(tr("notice.holidayRefreshFail"), 5e3);
+            } finally {
+              button.setDisabled(false);
+              button.setButtonText(tr("settings.refreshBtn"));
+            }
+          });
+        });
+    }});
+    rows.push({type:"group", heading:tr("settings.section.holiday"), items:holidays});
+    const data = [];
+    data.push({name:tr("settings.section.category"), render: row => {
+      row.addButton(btn => btn.setButtonText(tr("settings.manageNative")).onClick(() =>
+        this.openDialog(tr("settings.section.category"), el => this.categories(el))));
+    }});
+    data.push({name:tr("settings.storageTitle"), render: row => {
+      row.settingEl.addClass("mt-destination");
+      const refresh = () => row.setDesc(this.destination());
+      refresh();
+      row.addButton(btn => btn.setButtonText(tr("settings.changeNative")).onClick(() => {
+        this.openDialog(tr("settings.storageTitle"), (el,close) => this.storage(el,close,() => {
+          close();
+          refresh();
+        }));
+      }));
+    }});
+    rows.push({type:"group", heading:tr("settings.section.storage"), items:data});
+    return rows;
+  }
+  destination() {
+    const s = this.plugin.settings;
+    const period = s.taskFilePeriod;
+    const file = taskListFileName(getPeriodId(new Date(), period), period, I18N_LANG);
+    return tr(s.taskSource === "vault" ? "settings.taskSource.vault" : "settings.taskSource.files") + " · " + (s.customTaskFolder || tr("settings.folder.default")) + "/" + file;
+  }
+  categories(catEl) {
     new import_obsidian.Setting(catEl).setName(tr("settings.catKnown.name")).setDesc(tr("settings.catKnown.desc"));
     const categoryListEl = catEl.createDiv("mt-category-list");
     const renderCategoryList = () => {
@@ -7696,68 +7818,13 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     };
     renderCategoryList();
 
-    const holidayEl = page.createEl("details");
-    holidayEl.createEl("summary", {text:tr("settings.section.holiday")});
-    new import_obsidian.Setting(holidayEl).setName(tr("settings.autoHoliday.name")).setDesc(tr("settings.autoHoliday.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.autoUpdateHolidays).onChange(async (value) => {
-      this.plugin.settings.autoUpdateHolidays = value;
-      await this.plugin.saveSettings();
-    }));
-    new import_obsidian.Setting(holidayEl).setName(tr("settings.refreshHoliday.name")).setDesc(tr("settings.refreshHoliday.desc")).addButton((button) => {
-      button.setButtonText(tr("settings.refreshBtn"));
-      button.buttonEl.addEventListener("click", async () => {
-        const currentYear = new Date().getFullYear();
-        const years = [currentYear - 1, currentYear, currentYear + 1];
-        button.setDisabled(true);
-        button.setButtonText(tr("settings.loading"));
-        try {
-          const results = await Promise.all(years.map((y) => this.plugin.holidayManager.updateFromNetwork(y)));
-          if (results.some((r) => r === true)) {
-            const newHolidaysData = { ...this.plugin.settings.holidaysData };
-            for (let i = 0; i < years.length; i++) {
-              if (results[i] !== true) continue;
-              const holidays = this.plugin.holidayManager.cache.get(years[i]);
-              if (holidays) {
-                newHolidaysData[years[i]] = holidays;
-              }
-            }
-            this.plugin.settings.holidaysData = newHolidaysData;
-            await this.plugin.saveSettings();
-            this.plugin.refreshView();
-            const failedCount = results.filter((r) => r !== true).length;
-            const hm = this.plugin.holidayManager;
-            const noData = years.filter((y, i) => results[i] !== true && hm.emptyYears.has(y));
-            const failed = years.filter((y, i) => results[i] !== true && !hm.emptyYears.has(y));
-            if (failed.length === 0 && noData.length > 0) {
-              new import_obsidian.Notice(tr("notice.holidayNoData", { years: noData.join("、") }), 4e3);
-            } else if (failedCount > 0) {
-              new import_obsidian.Notice(tr("notice.holidayPartial", { ok: results.length - failedCount, total: results.length }), 3e3);
-            } else {
-              new import_obsidian.Notice(tr("notice.holidayRefreshed"), 3e3);
-            }
-          } else {
-            const hm = this.plugin.holidayManager;
-            const noData = years.filter((y) => hm.emptyYears.has(y));
-            if (noData.length === years.length) {
-              new import_obsidian.Notice(tr("notice.holidayNoData", { years: noData.join("、") }), 4e3);
-            } else {
-              new import_obsidian.Notice(tr("notice.holidayRefreshFail"), 5e3);
-            }
-          }
-        } catch (e) {
-          console.warn(tr("error.refreshHoliday"), e);
-          new import_obsidian.Notice(tr("notice.holidayRefreshFail"), 5e3);
-        } finally {
-          button.setDisabled(false);
-          button.setButtonText(tr("settings.refreshBtn"));
-        }
-      });
-    });
-    const taskEl = page.createEl("details");
-    const summary = taskEl.createEl("summary", {text:tr("settings.storageTitle")});
+  }
+  storage(fold, close, done) {
+    const taskEl = fold;
+    this.folderOptionsCache = null;
     const {taskSource,taskFilePeriod,customTaskFolder} = this.plugin.settings;
     const draft = {taskSource,taskFilePeriod,customTaskFolder};
     const valid = dir => !dir || !!this.app.vault.getAbstractFileByPath(dir)?.children;
-    taskEl.open = !valid(customTaskFolder);
     const egNow = new Date();
     const egYear = taskListFileName(getPeriodId(egNow, "year"), "year", I18N_LANG);
     const egMonth = taskListFileName(getPeriodId(egNow, "month"), "month", I18N_LANG);
@@ -7785,12 +7852,11 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
 
     const describe = () => [tr(draft.taskSource === "vault" ? "settings.taskSource.vault" : "settings.taskSource.files"),
       (draft.customTaskFolder || tr("settings.folder.default")) + "/" + (draft.taskFilePeriod === "month" ? egMonth : egYear)].join(" · ");
-    const current = summary.createDiv({cls:"pref-path",text:describe()});
     const pending = taskEl.createDiv("pref-path");
     const preview = () => pending.setText(tr("settings.pendingPath") + ": " + describe());
     preview();
     const actions = new import_obsidian.Setting(taskEl);
-    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(() => this.display()));
+    actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(close));
     actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
       if (taskEl.inert) return;
       taskEl.inert = true;
@@ -7804,14 +7870,12 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
           if (!await this.plugin.saveSettings(next)) return;
           parser.taskFileCache.clear();
           parser.invalidateCache();
-          current.setText(describe());
-          taskEl.open = false;
+          done();
           this.plugin.refreshView();
         });
       } finally { taskEl.inert = false; }
     }));
   }
-
   getFolderOptions() {
     const now = Date.now();
     if (this.folderOptionsCache && now - this.folderOptionsCacheTime < this.folderOptionsCacheTTL) {
