@@ -164,6 +164,9 @@ var I18N = {
     "modal.create.delete": "删除任务",
     "task.deletedToast": "已删除",
     "task.undo": "撤销",
+    "task.conflict": "笔记已变化或无法安全写入，请刷新后重试",
+    "task.yaml": "请先补全笔记顶部的 YAML 属性区结束标记 ---",
+    "task.movePartial": "移动状态未确认，请核对源文件与目标文件后再操作",
     "task.undoFail": "撤销失败，请手动补回",
     "modal.create.deleteFail": "删除失败，该任务可能已被修改，将刷新列表",
     "modal.create.displayDate": "{y}/{m}/{d}",
@@ -255,7 +258,7 @@ var I18N = {
     "settings.firstDow.name": "每周第一天",
     "settings.folder.dead": "{folder}（已失效）",
     "settings.folder.default": "默认（任务）",
-    "settings.folder.desc": "选择任务文件的存储位置。如果已有年度任务文件，插件会优先使用它。",
+    "settings.folder.desc": "新建任务列表文件时优先使用此文件夹。如果这里没有对应年份或月份的文件，插件会先查找并使用其他文件夹中已有的对应文件。更改位置不会移动旧文件。",
     "settings.hideStrike.desc": "打开后已完成任务隐藏删除线（同时隐藏过期任务的红色竖线；完成态本身仍有反馈：手机端左缘灰竖条 + 变暗）",
     "settings.hideStrike.name": "已完成隐藏删除线",
     "settings.loading": "加载中...",
@@ -276,8 +279,8 @@ var I18N = {
     "settings.showHoliday.name": "显示节假日",
     "settings.showLunar.desc": "在日期下方显示农历日期和节气",
     "settings.showLunar.name": "显示农历",
-    "settings.taskSource.desc": "「只读任务列表文件」只管「YYYY年任务列表.md / YYYY年MM月任务列表.md」；「读取全库」会把所有笔记里带 📅/🛫 的清单行上月历——此时月历里的编辑和删除会直接改动原笔记",
-    "settings.taskSource.files": "只读任务列表文件",
+    "settings.taskSource.desc": "选择月历从哪些文件读取任务。两种模式下，勾选、编辑或删除都会修改任务所在的文件。选择「读取全库」后，普通笔记中的带日期任务也会显示。",
+    "settings.taskSource.files": "仅任务列表文件",
     "settings.taskSource.name": "任务来源",
     "settings.taskSource.vault": "读取全库",
     "settings.tasksLimit.desc": "每个日期格子最多显示的任务数量；当天面板的任务列表超过这个数就默认收起，「查看全部」也按它出现",
@@ -487,6 +490,9 @@ var I18N = {
     "modal.create.delete": "刪除任務",
     "task.deletedToast": "已刪除",
     "task.undo": "撤銷",
+    "task.conflict": "筆記已變更或無法安全寫入，請重新整理後再試",
+    "task.yaml": "請先補全筆記頂部的 YAML 屬性區結束標記 ---",
+    "task.movePartial": "移動狀態未確認，請核對來源與目標檔案後再操作",
     "task.undoFail": "撤銷失敗，請手動補回",
     "modal.create.deleteFail": "刪除失敗，該任務可能已被修改，將重新整理列表",
     "modal.create.displayDate": "{y}/{m}/{d}",
@@ -578,7 +584,7 @@ var I18N = {
     "settings.firstDow.name": "每週第一天",
     "settings.folder.dead": "{folder}（已失效）",
     "settings.folder.default": "預設（任務）",
-    "settings.folder.desc": "選擇任務檔案的儲存位置。如果已有年度任務檔案，外掛會優先使用它。",
+    "settings.folder.desc": "新增任務列表檔案時優先使用此資料夾。如果這裡沒有對應年份或月份的檔案，外掛會先尋找並使用其他資料夾中已有的對應檔案。變更位置不會移動舊檔案。",
     "settings.hideStrike.desc": "開啟後已完成任務隱藏刪除線（同時隱藏過期任務的紅色豎線；完成態本身仍有回饋：手機端左緣灰豎條 + 變暗）",
     "settings.hideStrike.name": "已完成隱藏刪除線",
     "settings.loading": "載入中…",
@@ -599,8 +605,8 @@ var I18N = {
     "settings.showHoliday.name": "顯示節假日",
     "settings.showLunar.desc": "在日期下方顯示農曆日期和節氣",
     "settings.showLunar.name": "顯示農曆",
-    "settings.taskSource.desc": "「唯讀任務列表檔案」只管「YYYY年任務列表.md / YYYY年MM月任務列表.md」；「讀取全庫」會把所有筆記裡帶 📅/🛫 的清單行上月曆——此時月曆裡的編輯和刪除會直接改動原筆記",
-    "settings.taskSource.files": "唯讀任務列表檔案",
+    "settings.taskSource.desc": "選擇月曆從哪些檔案讀取任務。兩種模式下，勾選、編輯或刪除都會修改任務所在的檔案。選擇「讀取全庫」後，一般筆記中有日期的任務也會顯示。",
+    "settings.taskSource.files": "僅任務列表檔案",
     "settings.taskSource.name": "任務來源",
     "settings.taskSource.vault": "讀取全庫",
     "settings.tasksLimit.desc": "每個日期格位最多顯示的任務數量；當天面板的任務清單超過這個數就預設收起，「查看全部」也依它出現",
@@ -810,6 +816,9 @@ var I18N = {
     "modal.create.delete": "Delete Task",
     "task.deletedToast": "Deleted",
     "task.undo": "Undo",
+    "task.conflict": "Note changed or cannot be written safely. Refresh and retry.",
+    "task.yaml": "Close the YAML frontmatter with --- first.",
+    "task.movePartial": "Move status unknown. Check both files before retrying.",
     "task.undoFail": "Undo failed — re-add it manually",
     "modal.create.deleteFail": "Delete failed — the task may have changed; refreshing",
     "modal.create.displayDate": "{m}/{d}/{y}",
@@ -901,7 +910,7 @@ var I18N = {
     "settings.firstDow.name": "First Day of Week",
     "settings.folder.dead": "{folder} (missing)",
     "settings.folder.default": "Default (Tasks)",
-    "settings.folder.desc": "Where task files live. If a task file already exists somewhere else, it's used first.",
+    "settings.folder.desc": "Preferred folder for new task lists. If no file here matches the year or month, an existing match elsewhere is used before creating a file. Changing this setting does not move files.",
     "settings.hideStrike.desc": "Hides the strikethrough on completed tasks (and the red overdue bar); completion still shows via a gray bar on the left and dimming on mobile",
     "settings.hideStrike.name": "Hide Strikethrough for Completed",
     "settings.loading": "Loading…",
@@ -922,7 +931,7 @@ var I18N = {
     "settings.showHoliday.name": "Show Holidays",
     "settings.showLunar.desc": "Show lunar dates and solar terms under each date",
     "settings.showLunar.name": "Show Lunar Calendar",
-    "settings.taskSource.desc": "\"Task list files only\" manages only Tasks YYYY.md / Tasks YYYY-MM.md (the plugin also recognizes the Chinese 任务列表/任務列表 file names it may already have created); \"Entire vault\" puts every note's dated 📅/🛫 lines on the calendar — edits and deletions in the calendar then modify the original notes directly",
+    "settings.taskSource.desc": "Choose which files to scan. In both modes, checking, editing or deleting a task changes its original file. Entire vault also includes dated tasks from other notes.",
     "settings.taskSource.files": "Task-list files only",
     "settings.taskSource.name": "Task source",
     "settings.taskSource.vault": "Entire vault",
@@ -1095,6 +1104,7 @@ function normalizeDateStr(s) {
   return `${parts[0]}-${parts[1].padStart(2, "0")}-${parts[2].padStart(2, "0")}`;
 }
 function isValidDateStr(s) {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
   const [y, m, d] = s.split("-").map(Number);
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
@@ -1229,19 +1239,18 @@ function isValidTimeValue(value) {
 
 // 与 Obsidian 的判定一致：首行恰好是 --- 才算属性区开始，结束于下一行行首的 ---。
 // Obsidian 不校验 YAML 内容是否合法（无效属性同样整块隐藏），... 也不是结束标记。
+const FM_BOUNDARY = /^---[ \t]*\r?$/;
 function frontmatterEnd(lines) {
-  if (!/^\uFEFF?---\r?$/.test(lines[0] || "")) return -1;
-  for (let i = 1; i < lines.length; i++) {
-    if (/^---/.test(lines[i])) return i;
-  }
-  return -1;
+  if (!FM_BOUNDARY.test((lines[0] || "").replace(/^\uFEFF/, ""))) return -1;
+  for (let i = 1; i < lines.length; i++) if (FM_BOUNDARY.test(lines[i])) return i;
+  return lines.length; // 不完整的属性区只读，禁止将其当作任务正文。
 }
 
 // 遮罩与原文的 UTF-16 长度和换行一致，便于按匹配位置原位写回。
 function maskFrontmatter(content) {
   const lines = content.split("\n");
   const end = frontmatterEnd(lines);
-  for (let i = 0; i <= end; i++) {
+  for (let i = 0; i <= end && i < lines.length; i++) {
     const cr = lines[i].endsWith("\r") ? "\r" : "";
     lines[i] = "\u2588".repeat(lines[i].length - cr.length) + cr;
   }
@@ -1303,6 +1312,29 @@ function scanTaskMarkdown(content) {
   return { masked, end };
 }
 
+// 拖动只改日期与时间标记，不能经过标题清洗再拼装，否则会改变第三方字段及列表符号。
+function scheduledLine(raw, dateKey, time) {
+  const { body, blockId } = splitBlockId(raw);
+  let line = body;
+  if (dateKey) {
+    const dates = /(🛫|📅)\s*\d{4}-\d{1,2}-\d{1,2}/gu;
+    if (!line.match(dates)) return null;
+    line = line.replace(dates, (_, mark) => `${mark} ${dateKey}`);
+  }
+  const clock = /⏰\s*\d{1,2}:\d{1,2}(?:\s*[~～]\s*\d{1,2}:\d{1,2})?\s*/u;
+  if (clock.test(line)) line = line.replace(clock, time ? `⏰ ${time} ` : "");
+  else if (time) {
+    const at = line.search(/\s*📅\s*\d{4}-\d{1,2}-\d{1,2}|(?:\s#[^\s#]+)+\s*$/u);
+    line = at < 0 ? `${line.trimEnd()} ⏰ ${time}` : `${line.slice(0, at)} ⏰ ${time} ${line.slice(at).trimStart()}`;
+  } else if (!dateKey) return null;
+  return line.trimEnd() + (blockId ? ` ${blockId}` : "");
+}
+function validScheduleTime(time) {
+  if (!time) return true;
+  if (!isValidTimeValue(time)) return false;
+  const [start, end] = normalizeTimeStr(time).split("~");
+  return !end || start < end;
+}
 function buildTaskBody(f) {
   const priorityMarker = f.priority === 3 ? "\u{1F534} " : f.priority === 2 ? "\u{1F7E1} " : "";
   const dateMarker = f.startDate && f.startDate !== f.dueDate ? `\u{1F6EB} ${f.startDate} ` : "";
@@ -1369,12 +1401,59 @@ function noteTextToLines(text) {
   while (parts.length && parts[parts.length - 1].trim() === "") parts.pop();
   return parts;
 }
-function findTaskLineIdx(lines, task) {
-  const norm = (s) => s.replace(/\s+$/, "");
-  const want = norm(task.rawLine == null ? "" : task.rawLine);
-  const n = task.lineNumber;
-  return n >= 0 && n < lines.length && isTaskLine(lines[n]) && norm(lines[n]) === want ? n : -1;
+function noteBlock(lines, n) {
+  let end = n + 1;
+  while (end < lines.length && /^[ \t]*>/.test(lines[end])) end++;
+  return lines.slice(n + 1, end);
 }
+// 只识别顶层任务后连续、明确缩进的子列表；混合正文不猜测归属。
+function taskChildren(lines, start) {
+  let end = start;
+  for (let i = start; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+    if (!/^[ \t]/.test(line)) break;
+    if (!/^(?: {2,}|\t)(?:[-*+]\s+|\d+[.)]\s+|>)/.test(line) || (end === start && i !== start)) return null;
+    end = i + 1;
+  }
+  return lines.slice(start, end);
+}
+function rememberTaskRows(tasks, lines) {
+  const counts = new Map();
+  for (const t of tasks) {
+    const key = t.rawLine.trimEnd();
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  for (const t of tasks) {
+    const n = t.lineNumber;
+    const notes = noteBlock(lines, n);
+    t.noteRaw = notes.join("\n");
+    if (!/^[ \t]/.test(t.rawLine)) t.childRaw = taskChildren(lines, n + 1 + notes.length)?.join("\n");
+    if (counts.get(t.rawLine.trimEnd()) > 1) {
+      t.neighbors = [lines[n - 1], lines[n + 1 + notes.length]];
+      t.twins = counts.get(t.rawLine.trimEnd());
+    }
+  }
+  return tasks;
+}
+// 不根据标题猜测任务位置。移动过的行即使同名，也必须重新打开。
+function findTaskLineIdx(lines, task, allowNewNote = false) {
+  const n = task.lineNumber;
+  if (!task.rawLine || !isTaskLine(lines[n] || "") || lines[n].trimEnd() !== task.rawLine.trimEnd()) return -1;
+  const block = noteBlock(lines, n);
+  const id = splitBlockId(task.rawLine).blockId;
+  if (id && lines.filter(l => l.trimEnd().endsWith(id) && splitBlockId(l).blockId === id).length !== 1) return -1;
+  const visible = scanTaskMarkdown(lines.join("\n")).masked.split("\n");
+  if (!isTaskLine(visible[n] || "")) return -1;
+  const raw = task.rawLine.trimEnd();
+  if (visible.filter(l => l.trimEnd() === raw).length !== (task.twins || 1)) return -1;
+  if (task.twins && (lines[n - 1] !== task.neighbors[0] || lines[n + 1 + block.length] !== task.neighbors[1])) return -1;
+  if (!allowNewNote || task.twins) {
+    if (task.noteRaw !== undefined ? task.noteRaw !== block.join("\n") : (task.note || "") !== collectNoteAfter(lines, n + 1)) return -1;
+  }
+  return n;
+}
+
 function writeNoteAfter(lines, taskIdx, noteText, crlf) {
   let end = taskIdx + 1;
   while (end < lines.length && /^\s*>/.test(lines[end])) end++;
@@ -1399,9 +1478,10 @@ function isTaskCompleted(line) {
 const MULTI_DAY_MOUNT_LIMIT = 366;
 const oversizedNoticed = /* @__PURE__ */ new Set();
 
-function groupTasksByDate(tasks) {
+function groupTasksByDate(tasks, first, last) {
   const map = /* @__PURE__ */ new Map();
   const mountTask = (ds, task) => {
+    if (first && (ds < first || ds > last)) return;
     const arr = map.get(ds) || [];
     arr.push(task);
     map.set(ds, arr);
@@ -1427,18 +1507,18 @@ function groupTasksByDate(tasks) {
           console.warn(tr("error.oversizedConsole", { start: task.startDate, due: task.dueDate, limit: MULTI_DAY_MOUNT_LIMIT, path: task.filePath, line: task.lineNumber + 1, content: task.content }));
           continue;
         }
-        const cur = new Date(start);
-        while (cur <= end) {
+        if (first && (task.dueDate < first || task.startDate > last)) continue;
+        const cur = first && task.startDate < first ? dateFromStr(first) : start;
+        const stop = last && task.dueDate > last ? dateFromStr(last) : end;
+        while (cur <= stop) {
           mountTask(formatDate(cur), task);
           cur.setDate(cur.getDate() + 1);
         }
+
         continue;
       }
     }
-    const displayDate = task.startDate || task.dueDate;
-    const existing = map.get(displayDate) || [];
-    existing.push(task);
-    map.set(displayDate, existing);
+    mountTask(task.startDate || task.dueDate, task);
   }
   for (const [date, dateTasks] of map) {
     dateTasks.sort((a, b) => {
@@ -1496,12 +1576,14 @@ var TaskParser = class {
     this.CACHE_DURATION = 5e3;
     this.app = app;
     this.taskFileCache = /* @__PURE__ */ new Map();
+    this.directReads = new Set();
     this.fileTaskCache = /* @__PURE__ */ new Map();
     this.writeQueue = Promise.resolve();
-    this.lastCreatedInfo = null;
+
     this.parsingPromise = null;
   }
   async parseAllTasks(forceRefresh = false) {
+    if (forceRefresh) { this.invalidateCache(); this.fileTaskCache.clear(); }
     if (!forceRefresh && this.cache && Date.now() - this.lastParseTime < this.CACHE_DURATION) {
       return this.cache;
     }
@@ -1526,7 +1608,8 @@ var TaskParser = class {
             if (hit && hit.mtime === mtime) {
               fileTasks = hit.tasks;
             } else {
-              fileTasks = await this.parseFile(file);
+              fileTasks = await this.parseFile(file, forceRefresh || this.directReads?.has(file.path));
+              if (mySeq === this.parseSeq) this.directReads?.delete(file.path);
               if (mtime && mySeq === this.parseSeq) this.fileTaskCache.set(file.path, { mtime, tasks: fileTasks });
             }
             tasks.push(...fileTasks);
@@ -1538,13 +1621,13 @@ var TaskParser = class {
           if (!seenPaths.has(cachedPath)) this.fileTaskCache.delete(cachedPath);
         }
         if (mySeq !== this.parseSeq) {
-          return this.parsingPromise ?? this.cache ?? this.parseAllTasks(true);
+          return this.parsingPromise ?? this.cache ?? this.parseAllTasks(false);
         }
-        const taskMap = groupTasksByDate(tasks);
+
         const now = Date.now();
         this.cache = {
           tasks,
-          taskMap,
+
           parseTime: now
         };
         this.lastParseTime = now;
@@ -1554,27 +1637,31 @@ var TaskParser = class {
       }
     })();
     this.parsingPromise = mine;
+    // 全部文件命中缓存时，异步体可能在赋值之前完成。
+    const release = () => { if (this.parsingPromise === mine) this.parsingPromise = null; };
+    mine.then(release, release);
     return mine;
   }
-  async parseFile(file) {
+  async parseFile(file, direct = false) {
     const tasks = [];
     // 任务列表写入后索引可能仍是旧的。全库模式下其他笔记继续用索引跳过无关文件。
-    const cache = isTaskListFile(file) ? null : this.app.metadataCache.getFileCache(file);
+    const cache = direct || isTaskListFile(file) ? null : this.app.metadataCache.getFileCache(file);
     if (cache && (!cache.listItems || cache.listItems.length === 0)) {
       return tasks;
     }
     if (cache && cache.listItems && !cache.listItems.some((item) => this.isTaskItem(item))) {
       return tasks;
     }
-    const content = await this.app.vault.cachedRead(file);
+    const content = direct ? await this.app.vault.read(file) : await this.app.vault.cachedRead(file);
     const lines = content.split("\n");
+    const masked = scanTaskMarkdown(content).masked.split("\n");
     if (cache && cache.listItems) {
       for (const item of cache.listItems) {
         if (!this.isTaskItem(item))
           continue;
         const lineNumber = item.position.start.line;
         const line = lines[lineNumber];
-        if (!line || !isTaskLine(line))
+        if (!line || !isTaskLine(masked[lineNumber]))
           continue;
         const task = this.parseTaskLine(line, file.path, lineNumber);
         if (task) {
@@ -1583,7 +1670,6 @@ var TaskParser = class {
         }
       }
     } else {
-      const masked = scanTaskMarkdown(content).masked.split("\n");
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         if (!isTaskLine(masked[i])) continue;
@@ -1594,7 +1680,7 @@ var TaskParser = class {
         }
       }
     }
-    return tasks;
+    return rememberTaskRows(tasks, lines);
   }
   isTaskItem(item) {
     return item.task !== void 0;
@@ -1633,8 +1719,7 @@ var TaskParser = class {
   }
   toggleTask(task) {
     const run = () => this._toggleTaskImpl(task);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    return this.enqueue(run);
   }
   async _toggleTaskImpl(task) {
     try {
@@ -1645,19 +1730,9 @@ var TaskParser = class {
       }
       const wrote = await this._mutateFile(file, (content) => {
       const lines = content.split("\n");
-      if (task.lineNumber >= lines.length) {
-        console.error(tr("error.lineRange", { line: task.lineNumber }));
-        return false;
-      }
+      if (findTaskLineIdx(lines, task) < 0) return false;
       const line = lines[task.lineNumber];
-      if (!isTaskLine(line)) {
-        console.error(tr("error.lineInvalid1", { line: task.lineNumber }));
-        return false;
-      }
-      if (task.rawLine && task.rawLine.replace(/\s+$/, "") !== line.replace(/\s+$/, "")) {
-        console.error(tr("error.lineInvalid2", { line: task.lineNumber }));
-        return false;
-      }
+
       let newLine;
       if (isTaskCompleted(line)) {
         newLine = line.replace(/([-*]) \[[xX]\]/, "$1 [ ]");
@@ -1669,7 +1744,7 @@ var TaskParser = class {
       return lines.join("\n");
       });
       if (!wrote) return false;
-      this.invalidateCache();
+
       return true;
     } catch (error) {
       console.error(tr("error.toggleFail"), error);
@@ -1678,8 +1753,7 @@ var TaskParser = class {
   }
   async deleteTask(task) {
     const run = () => this._deleteTaskImpl(task);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    return this.enqueue(run);
   }
   async _deleteTaskImpl(task) {
     try {
@@ -1690,22 +1764,13 @@ var TaskParser = class {
       }
       let deltaOut = 0;
       let promotedOut = [];
+      let undo;
       const wrote = await this._mutateFile(file, (content) => {
       const lines = content.split("\n");
       const lineCountBefore = lines.length;
-      if (task.lineNumber >= lines.length) {
-        console.error(tr("error.lineRange", { line: task.lineNumber }));
-        return false;
-      }
+      if (findTaskLineIdx(lines, task) < 0) return false;
       const lineToDelete = lines[task.lineNumber];
-      if (!isTaskLine(lineToDelete)) {
-        console.error(tr("error.lineInvalidDel1", { line: task.lineNumber }));
-        return false;
-      }
-      if (task.rawLine && task.rawLine.replace(/\s+$/, "") !== lineToDelete.replace(/\s+$/, "")) {
-        console.error(tr("error.lineInvalidDel2", { line: task.lineNumber }));
-        return false;
-      }
+
       const hadCRLF = /\r$/.test(lineToDelete);
       const blankLine = hadCRLF ? "\r" : "";
       promotedOut = promoteChildLines(lines, task.lineNumber).promoted;
@@ -1730,99 +1795,130 @@ var TaskParser = class {
         lines.splice(selfHealIdx, 1);
       }
       deltaOut = lines.length - lineCountBefore;
-      return lines.join("\n");
+      const result = lines.join("\n");
+      undo = { file, path: file.path, before: content, after: result };
+      return result;
       });
       if (!wrote) return false;
-      this.invalidateCache();
-      return { ok: true, delta: deltaOut, promoted: promotedOut };
+
+      return { ok: true, undo, delta: deltaOut, promoted: promotedOut };
     } catch (error) {
       console.error(tr("error.deleteFail"), error);
       return false;
     }
   }
-  // 插入新行后按行数偏移校验旧行，坐标失效时禁止按同文猜测删除对象。
-  async deleteTaskByRawLine(filePath, rawLine, preferredLineNumber, options) {
-    const run = () => this._deleteTaskByRawLineImpl(filePath, rawLine, preferredLineNumber, options);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+  enqueue(run) {
+    const result = this.writeQueue.then(run, run);
+    this.writeQueue = result.then(() => {}, () => {});
+    return result;
   }
-  async _deleteTaskByRawLineImpl(filePath, rawLine, preferredLineNumber, options) {
-    try {
-      const norm = (s) => s.replace(/\s+$/, "");
-      const want = norm(rawLine);
-      const createdToken = options && options.created ? options.created : null;
-      const createdInFile = !!(createdToken && createdToken.filePath === filePath);
-      const isNewRow = (n) => !!(createdInFile && createdToken.index === n);
-      const file = this.app.vault.getAbstractFileByPath(filePath);
-      if (!(file instanceof import_obsidian.TFile)) {
-        console.error(tr("error.fileNotFound2", { path: filePath }));
+  // 只允许撤销刚才那一次写入，绝不拿旧快照覆盖后续编辑。
+  undoDelete(token) {
+    return this.enqueue(async () => {
+      if (!token || this.app.vault.getAbstractFileByPath(token.path) !== token.file) return false;
+      try {
+        return await this._mutateFile(token.file, text => text === token.after ? token.before : false);
+      } catch (err) {
+        console.error(tr("task.undoFail"), err);
         return false;
       }
-      const wrote = await this._mutateFile(file, (content) => {
-      const linesArr = content.split("\n");
-      if (createdInFile && (createdToken.index < 0 || createdToken.index >= linesArr.length || norm(linesArr[createdToken.index]) !== norm(createdToken.text))) {
-        console.error(tr("error.rawLineNotFound", { path: filePath }));
-        return false;
+    });
+  }
+  moveTask(task, fields, folder) {
+    return this.enqueue(async () => {
+      const vault = this.app.vault;
+      const source = vault.getAbstractFileByPath(task.filePath);
+      if (!(source instanceof import_obsidian.TFile)) return false;
+      const original = await vault.read(source);
+      const rows = original.split("\n");
+      const idx = findTaskLineIdx(rows, task);
+      if (idx < 0) return false;
+      if (!isValidDateStr(fields.startDate) || !isValidDateStr(fields.dueDate) || fields.dueDate < fields.startDate) return false;
+      const sameMonth = (task.startDate || task.dueDate).slice(0, 7) === fields.startDate.slice(0, 7);
+      const notes = noteBlock(rows, idx);
+      const children = taskChildren(rows, idx + 1 + notes.length);
+      // 子项单独改期时留在父项下；同月带子树的父项也无需重新排序。
+      if (/^[ \t]/.test(rows[idx]) || (sameMonth && (!children || children.length))) {
+        return fields.scheduleOnly ? this._writeSchedule(task, fields.startDate, fields.time) : this._rewriteTaskImpl(task, fields);
       }
-      const insertedBeforeOld = createdInFile && createdToken.index <= preferredLineNumber;
-      const expectedLineNumber = preferredLineNumber + (insertedBeforeOld ? createdToken.lineDelta : 0);
-      let idx = -1;
-      if (expectedLineNumber >= 0 && expectedLineNumber < linesArr.length &&
-          isTaskLine(linesArr[expectedLineNumber]) && norm(linesArr[expectedLineNumber]) === want &&
-          !isNewRow(expectedLineNumber)) {
-        idx = expectedLineNumber;
-      }
-      if (idx === -1) {
-        console.error(tr("error.rawLineNotFound", { path: filePath }));
-        return false;
-      }
-      promoteChildLines(linesArr, idx);
-      if (options && options.dropNote) {
-        let dn = idx + 1;
-        while (dn < linesArr.length && /^[ \t]*>/.test(linesArr[dn])) {
-          linesArr.splice(dn, 1);
+      if (!children || children.join("\n") !== (task.childRaw || "")) return false;
+      const tail = [...(fields.note === task.note ? notes : noteTextToLines(fields.note).map(l => l ? "> " + l : ">")), ...children];
+      const ids = [task.rawLine, ...tail].map(l => splitBlockId(l).blockId).filter(Boolean);
+      if (ids.length !== new Set(ids).size) return false;
+      const targetPath = await this.getOrCreateDefaultTaskFile(dateFromStr(fields.startDate), folder);
+      const dest = targetPath && vault.getAbstractFileByPath(targetPath);
+      if (!(dest instanceof import_obsidian.TFile)) return false;
+      const exactLine = fields.scheduleOnly ? scheduledLine(rows[idx], fields.startDate, fields.time) : null;
+      if (fields.scheduleOnly && !exactLine) return false;
+      const insert = text => {
+        if (ids.length && text.split("\n").some(line => ids.includes(splitBlockId(line).blockId))) return false;
+        return this._insertTask(text, dest, fields.content, fields.dueDate, fields.isAllDay,
+          fields.time, fields.priority, fields.startDate, fields.category, task.completed, fields.note, task.rawLine, tail, exactLine);
+      };
+      rows.splice(idx, 1 + notes.length + children.length);
+      const removed = rows.join("\n");
+      if (dest === source) return this._mutateFile(source, data => data === original ? insert(removed) : false);
+      // 两个文件没有联合事务：先写目标，再比较源文件；源文件变化时仅回滚未被改动的目标。
+      let before, after;
+      try {
+        if (!await this._mutateFile(dest, text => {
+          before = text;
+          return after = insert(text);
+        })) return false;
+        // 目标被同步服务替换、移动或改写时，不再删除源任务。
+        if (vault.getAbstractFileByPath(targetPath) !== dest || await vault.read(dest) !== after) {
+          new import_obsidian.Notice(tr("task.movePartial"));
+          return false;
         }
+        if (vault.getAbstractFileByPath(task.filePath) === source &&
+            await this._mutateFile(source, text => text === original ? removed : false)) return true;
+      } catch (err) {
+        // I/O 异常可能发生在实际提交之后，不能盲目删除目标副本。
+        console.error(tr("task.movePartial"), err);
+        new import_obsidian.Notice(tr("task.movePartial"));
+        return false;
       }
-      linesArr.splice(idx, 1);
-      const prevLine = linesArr[idx - 1];
-      const nextLine = linesArr[idx];
-      if (prevLine !== undefined && nextLine !== undefined &&
-          prevLine.trim() === "" && nextLine.trim() === "") {
-        linesArr.splice(idx, 1);
-      }
-      return linesArr.join("\n");
-      });
-      if (!wrote) return false;
-      this.invalidateCache();
-      return true;
-    } catch (error) {
-      console.error(tr("error.deleteOldFail"), error);
+      try {
+        if (vault.getAbstractFileByPath(targetPath) === dest && await this._mutateFile(dest, text => text === after ? before : false)) return false;
+      } catch (err) { console.error(tr("task.movePartial"), err); }
+      new import_obsidian.Notice(tr("task.movePartial"));
       return false;
-    }
+    });
   }
+
   async _mutateFile(file, transform) {
     const vault = this.app.vault;
-    if (typeof vault.process === "function") {
-      let wrote = false;
-      await vault.process(file, (data) => {
-        const out = transform(data);
-        if (typeof out !== "string") return data;
-        wrote = true;
-        return out;
-      });
-      if (wrote) this.invalidateFile(file);
-      return wrote;
+    let written;
+    const apply = data => {
+      written = undefined;
+      const lines = data.split("\n");
+      if (frontmatterEnd(lines) === lines.length) {
+        new import_obsidian.Notice(tr("task.yaml"));
+        return data;
+      }
+      const next = transform(data);
+      if (typeof next !== "string") return data;
+      written = next;
+      return next;
+    };
+    if (typeof vault.process === "function") await vault.process(file, apply);
+    else {
+      const old = await vault.read(file);
+      const next = apply(old);
+      if (written === undefined || old !== await vault.read(file)) return false;
+      await vault.modify(file, next);
     }
-    const out = transform(await vault.read(file));
-    if (typeof out !== "string") return false;
-    await vault.modify(file, out);
+    if (written === undefined) return false;
+    this.directReads.add(file.path);
     this.invalidateFile(file);
+    this.invalidateCache();
+    this.plugin?.onTaskWrite?.(file, written);
     return true;
   }
+
   async updateTaskNote(task, noteText) {
     const run = () => this._updateTaskNoteImpl(task, noteText);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    return this.enqueue(run);
   }
   async _updateTaskNoteImpl(task, noteText) {
     try {
@@ -1842,7 +1938,7 @@ var TaskParser = class {
       return lines.join("\n");
       });
       if (!wrote) return false;
-      this.invalidateCache();
+
       return true;
     } catch (error) {
       console.error(tr("error.noteSaveFail"), error);
@@ -1851,8 +1947,7 @@ var TaskParser = class {
   }
   async rewriteTask(task, fields) {
     const run = () => this._rewriteTaskImpl(task, fields);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    return this.enqueue(run);
   }
   async _rewriteTaskImpl(task, fields) {
     try {
@@ -1863,7 +1958,7 @@ var TaskParser = class {
       }
       const wrote = await this._mutateFile(file, (content) => {
         const lines = content.split("\n");
-        const idx = findTaskLineIdx(lines, task);
+        const idx = findTaskLineIdx(lines, task, fields.note === task.note);
         if (idx === -1) {
           console.error(tr("error.rawLineNotFound", { path: task.filePath }));
           return false;
@@ -1874,11 +1969,11 @@ var TaskParser = class {
         let prefix = old.match(/^\s*[-*] \[[ x]\]\s*/i)[0];
         if (!/\s$/.test(prefix)) prefix += " ";
         lines[idx] = (prefix + buildTaskBody({ ...fields, preserveFromRawLine: old })).replace(/\s+$/u, "") + cr;
-        writeNoteAfter(lines, idx, fields.note, content.includes("\r\n"));
+        if (fields.note !== task.note) writeNoteAfter(lines, idx, fields.note, content.includes("\r\n"));
         return lines.join("\n");
       });
       if (!wrote) return false;
-      this.invalidateCache();
+
       return true;
     } catch (error) {
       console.error(tr("error.createFail"), error);
@@ -1886,108 +1981,29 @@ var TaskParser = class {
     }
   }
   async updateTaskTime(task, time) {
-    const run = () => this._updateTaskTimeImpl(task, time);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
-  }
-  async _updateTaskTimeImpl(task, time) {
-    try {
-      const file = this.app.vault.getAbstractFileByPath(task.filePath);
-      if (!(file instanceof import_obsidian.TFile)) {
-        console.error(tr("error.fileNotFound", { path: task.filePath }));
-        return false;
-      }
-      const value = String(time || "").trim();
-      if (value && !(/^\d{1,2}:\d{2}(?:~\d{1,2}:\d{2})?$/.test(value) && isValidTimeValue(value))) return false;
-      const wrote = await this._mutateFile(file, (content) => {
-        const lines = content.split("\n");
-        const idx = findTaskLineIdx(lines, task);
-        if (idx === -1) {
-          console.error(tr("error.rawLineNotFound", { path: task.filePath }));
-          return false;
-        }
-        const rawLine = lines[idx];
-        const cr = rawLine.endsWith("\r") ? "\r" : "";
-        const { body: line, blockId } = splitBlockId(cr ? rawLine.slice(0, -1) : rawLine);
-        const timeRe = /⏰\s*\d{1,2}:\d{1,2}(?:\s*[~～]\s*\d{1,2}:\d{1,2})?\s*/u;
-        let newLine;
-        if (timeRe.test(line)) {
-          newLine = value ? line.replace(timeRe, `⏰ ${value} `) : line.replace(timeRe, "");
-        } else if (value) {
-          if (/📅\s*\d{4}-\d{1,2}-\d{1,2}/u.test(line)) {
-            newLine = line.replace(/(\s*)(📅\s*\d{4}-\d{1,2}-\d{1,2})/u, ` ⏰ ${value} $2`);
-          } else {
-            const tags = line.match(/(?:\s#[^\s#]+)+\s*$/u);
-            newLine = tags
-              ? line.slice(0, tags.index) + ` ⏰ ${value}` + line.slice(tags.index)
-              : `${line.trimEnd()} ⏰ ${value}`;
-          }
-        } else {
-          return false;
-        }
-        lines[idx] = newLine.replace(/\s+$/u, "") + (blockId ? ` ${blockId}` : "") + cr;
-        return lines.join("\n");
-      });
-      if (!wrote) return false;
-      this.invalidateCache();
-      return true;
-    } catch (error) {
-      console.error(tr("error.noteSaveFail"), error);
-      return false;
-    }
+    if (!validScheduleTime(time) || isMultiDayTask(task)) return false;
+    return this.enqueue(() => this._writeSchedule(task, null, time));
   }
   async updateTaskSchedule(task, dateKey, time) {
-    const run = () => this._updateTaskScheduleImpl(task, dateKey, time);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    if (!isValidDateStr(dateKey) || isMultiDayTask(task) || !validScheduleTime(time)) return false;
+    if (isTaskListPath(task.filePath) && (task.startDate || task.dueDate)?.slice(0, 7) !== dateKey.slice(0, 7)) {
+      return this.moveTask(task, { ...task, time, isAllDay: !time, startDate: dateKey, dueDate: dateKey, scheduleOnly: true }, this.plugin?.settings.customTaskFolder);
+    }
+    return this.enqueue(() => this._writeSchedule(task, dateKey, time));
   }
-  async _updateTaskScheduleImpl(task, dateKey, time) {
+  async _writeSchedule(task, dateKey, time) {
+    const file = this.app.vault.getAbstractFileByPath(task.filePath);
+    if (!(file instanceof import_obsidian.TFile)) return false;
     try {
-      const file = this.app.vault.getAbstractFileByPath(task.filePath);
-      if (!(file instanceof import_obsidian.TFile)) {
-        console.error(tr("error.fileNotFound", { path: task.filePath }));
-        return false;
-      }
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateKey || ""))) return false;
-      const value = String(time || "").trim();
-      if (value && !(/^\d{1,2}:\d{2}(?:~\d{1,2}:\d{2})?$/.test(value) && isValidTimeValue(value))) return false;
-      const wrote = await this._mutateFile(file, (content) => {
+      return await this._mutateFile(file, content => {
         const lines = content.split("\n");
         const idx = findTaskLineIdx(lines, task);
-        if (idx === -1) {
-          console.error(tr("error.rawLineNotFound", { path: task.filePath }));
-          return false;
-        }
-        const rawLine = lines[idx];
-        const cr = rawLine.endsWith("\r") ? "\r" : "";
-        const split = splitBlockId(cr ? rawLine.slice(0, -1) : rawLine);
-        const blockId = split.blockId;
-        let line = split.body;
-        let touched = false;
-        line = line.replace(/(🛫|📅)\s*\d{4}-\d{1,2}-\d{1,2}/gu, (m, mark) => {
-          touched = true;
-          return `${mark} ${dateKey}`;
-        });
-        if (!touched) return false;
-        const timeRe = /⏰\s*\d{1,2}:\d{1,2}(?:\s*[~～]\s*\d{1,2}:\d{1,2})?\s*/u;
-        if (timeRe.test(line)) {
-          line = value ? line.replace(timeRe, `⏰ ${value} `) : line.replace(timeRe, "");
-        } else if (value) {
-          if (/📅\s*\d{4}-\d{1,2}-\d{1,2}/u.test(line)) {
-            line = line.replace(/(\s*)(📅\s*\d{4}-\d{1,2}-\d{1,2})/u, ` ⏰ ${value} $2`);
-          } else {
-            const tags = line.match(/(?:\s#[^\s#]+)+\s*$/u);
-            line = tags
-              ? line.slice(0, tags.index) + ` ⏰ ${value}` + line.slice(tags.index)
-              : `${line.trimEnd()} ⏰ ${value}`;
-          }
-        }
-        lines[idx] = line.replace(/\s+$/u, "") + (blockId ? ` ${blockId}` : "") + cr;
+        if (idx < 0) return false;
+        const next = scheduledLine(lines[idx], dateKey, time);
+        if (!next) return false;
+        lines[idx] = next + (lines[idx].endsWith("\r") ? "\r" : "");
         return lines.join("\n");
       });
-      if (!wrote) return false;
-      this.invalidateCache();
-      return true;
     } catch (error) {
       console.error(tr("error.noteSaveFail"), error);
       return false;
@@ -1995,8 +2011,7 @@ var TaskParser = class {
   }
   async createTask(filePath, content, dueDate, isAllDay, time, priority, startDate, category, completed, note, preserveFromRawLine) {
     const run = () => this._createTaskImpl(filePath, content, dueDate, isAllDay, time, priority, startDate, category, completed, note, preserveFromRawLine);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    return this.enqueue(run);
   }
   async _createTaskImpl(filePath, content, dueDate, isAllDay, time, priority, startDate, category, completed, note, preserveFromRawLine) {
     try {
@@ -2005,151 +2020,140 @@ var TaskParser = class {
         console.error(tr("error.fileNotFound2", { path: filePath }));
         return false;
       }
-      let createdIndex = -1;
-      let createdLine = "";
-      let createdLineDelta = 0;
-      const wrote = await this._mutateFile(file, (fileContent) => {
-      const originalLineCount = fileContent.split("\n").length;
-      const normDate = (s) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(s) ? normalizeDateStr(s) : s;
-      dueDate = normDate(dueDate);
-      startDate = startDate ? normDate(startDate) : startDate;
-      let taskLine = createdLine = `- [${completed ? "x" : " "}] ${buildTaskBody({ content, priority, startDate, dueDate, time, isAllDay, category, preserveFromRawLine })}`.trimEnd();
-      const { masked, end } = scanTaskMarkdown(fileContent);
-      const noteBody = noteTextToLines(note);
-
-      const isMultiDay = startDate && startDate !== dueDate;
-      const sortDate = isMultiDay ? startDate : dueDate;
-
-      if (sortDate) {
-        const [y, m] = sortDate.split("-");
-        const fileLang = (parseTaskListName(file.name.replace(/\.md$/i, "")) || {}).lang || I18N_LANG;
-        const mNum = parseInt(m, 10);
-        const enMonth = MONTH_NAMES_EN[mNum - 1];
-        const monthSection = `## ${monthSectionTitle(y, m, fileLang)}`;
-        // 月份标题须匹配整行，避免将用户的日期标题误当成月份。
-        const sectionMatch = masked.match(new RegExp(`^## (?:${y}年0*${mNum}月|${enMonth} ${y})[ \\t]*\\r?$`, "m"));
-        const sectionIdx = sectionMatch ? sectionMatch.index : -1;
-        if (sectionIdx === -1) {
-          const monthRegex = /^## (?:(\d{4})年(\d{1,2})月|(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4}))[ \t]*\r?$/gm;
-          const months = [];
-          let match;
-          while ((match = monthRegex.exec(masked)) !== null) {
-            months.push({
-              year: parseInt(match[1] || match[4], 10),
-              month: match[2] ? parseInt(match[2], 10) : MONTH_NAME_NUM[match[3]],
-              pos: match.index
-            });
-          }
-          const newYear = parseInt(y, 10);
-          const newMonth = parseInt(m, 10);
-          let insertPos = end;
-          for (const mo of months) {
-            if (mo.year > newYear || (mo.year === newYear && mo.month > newMonth)) {
-              insertPos = mo.pos;
-              break;
-            }
-          }
-          const eol = fileContent.includes("\r\n") ? "\r\n" : "\n";
-          const before = fileContent.slice(0, insertPos);
-          const sepBefore = /(?:^|\n)---[ \t]*$/.test(before.replace(/(?:[ \t]*\r?\n)+$/, ""));
-          const leadBlank = /(?:^|\n)[ \t]*\r?\n$/.test(before) ? "" : eol;
-          const tailSep = insertPos < fileContent.length ? `---${eol}${eol}` : "";
-          const noteStr = noteBody.length ? noteBody.map((l) => (l === "" ? ">" : "> " + l)).join(eol) + eol : "";
-          const newSection = sepBefore || !before.trim()
-            ? `${leadBlank}${monthSection}${eol}${eol}${taskLine}${eol}${noteStr}${eol}${tailSep}`
-            : `${leadBlank}---${eol}${eol}${monthSection}${eol}${eol}${taskLine}${eol}${noteStr}${eol}${tailSep}`;
-          fileContent = fileContent.slice(0, insertPos) + newSection + fileContent.slice(insertPos);
-          createdIndex = (fileContent.slice(0, insertPos + newSection.indexOf(taskLine)).match(/\n/g) || []).length;
-        } else {
-          const sectionBodyStart = sectionIdx + sectionMatch[0].length;
-          const afterSection = masked.slice(sectionBodyStart);
-          const boundaryMatch = afterSection.match(/^(?:#{1,6}[ \t]+.*|(?:-{3,}|\*{3,}|_{3,})[ \t]*)\r?$/m);
-          const sectionEnd = boundaryMatch ? sectionBodyStart + boundaryMatch.index : end;
-          const sectionContent = fileContent.slice(sectionIdx, sectionEnd);
-          const newTime = time && !isAllDay ? time.split("~")[0] : null;
-          const lines = sectionContent.split("\n");
-          const maskedLines = masked.slice(sectionIdx, sectionEnd).split("\n");
-          let insertIdx = lines.length;
-          for (let i = 1; i < lines.length; i++) {
-            if (/^[ \t]/.test(lines[i]) || !isTaskLine(maskedLines[i])) continue;
-            const line = lines[i].trim();
-            const existingSortDate = extractStartDate(line) || extractDueDate(line) || null;
-            if (!existingSortDate) continue;
-            if (existingSortDate > sortDate) {
-              insertIdx = i;
-              break;
-            }
-            if (existingSortDate === sortDate) {
-              const taskTimeRaw = extractTime(line);
-              const taskTime = taskTimeRaw ? taskTimeRaw.split("~")[0] : null;
-              if (newTime && taskTime && newTime < taskTime) {
-                insertIdx = i;
-                break;
-              }
-              if (newTime && !taskTime) {
-                insertIdx = i;
-                break;
-              }
-            }
-          }
-          const useCRLF = fileContent.includes("\r\n");
-          const taskLineWithEol = useCRLF ? taskLine + "\r" : taskLine;
-          const parts = [taskLineWithEol];
-          let emptySection = false;
-          if (insertIdx >= lines.length) {
-            while (insertIdx > 0 && lines[insertIdx - 1].trim() === "") insertIdx--;
-            emptySection = insertIdx === 1;
-          }
-          // 插入时保持任务与紧随其后的引用备注相邻。
-          const isNoteLine = (s) => /^[ \t]*>/.test(s);
-          if (insertIdx > 0 && insertIdx < lines.length && isNoteLine(lines[insertIdx])) {
-            while (insertIdx < lines.length && isNoteLine(lines[insertIdx])) insertIdx++;
-          }
-          if (noteBody.length) {
-            parts.push(...noteBody.map((l) => {
-              const text = l === "" ? ">" : "> " + l;
-              return useCRLF ? text + "\r" : text;
-            }));
-          }
-          if (emptySection) {
-            const blank = useCRLF ? "\r" : "";
-            if (useCRLF && !lines[0].endsWith("\r")) lines[0] += "\r";
-            const tail = sectionEnd < fileContent.length ? [blank, ""] : [""];
-            lines.splice(1, lines.length - 1, blank, ...parts, ...tail);
-            insertIdx = 2;
-          } else {
-            if (useCRLF && insertIdx === lines.length) {
-              lines[insertIdx - 1] += "\r";
-              parts.push("");
-            }
-            lines.splice(insertIdx, 0, ...parts);
-          }
-          fileContent = fileContent.slice(0, sectionIdx) + lines.join("\n") + fileContent.slice(sectionEnd);
-          createdIndex = (fileContent.slice(0, sectionIdx).match(/\n/g) || []).length + insertIdx;
-        }
-      } else {
-        const eol = fileContent.includes("\r\n") ? "\r\n" : "\n";
-        const before = fileContent.slice(0, end);
-        const needEol = before.length > 0 && !/\r?\n$/.test(before);
-        createdIndex = (before.match(/\n/g) || []).length + (needEol ? 1 : 0);
-        fileContent = before + (needEol ? eol : "") + taskLine + eol + fileContent.slice(end);
-      }
-      createdLineDelta = fileContent.split("\n").length - originalLineCount;
-      return fileContent;
-      });
-      if (!wrote) return false;
-      this.lastCreatedInfo = createdIndex >= 0 ? { filePath, index: createdIndex, text: createdLine, lineDelta: createdLineDelta } : null;
-      this.invalidateCache();
-      return true;
+      return await this._mutateFile(file, text => this._insertTask(text, file, content, dueDate, isAllDay, time, priority, startDate, category, completed, note, preserveFromRawLine));
     } catch (error) {
       console.error(tr("error.createFail"), error);
       return false;
     }
   }
+  _insertTask(fileContent, file, content, dueDate, isAllDay, time, priority, startDate, category, completed, note, preserveFromRawLine, rawTail, exactLine) {
+
+    const normDate = (s) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(s) ? normalizeDateStr(s) : s;
+    dueDate = normDate(dueDate);
+    startDate = startDate ? normDate(startDate) : startDate;
+    const taskLine = exactLine || `- [${completed ? "x" : " "}] ${buildTaskBody({ content, priority, startDate, dueDate, time, isAllDay, category, preserveFromRawLine })}`.trimEnd();
+    const { masked, end } = scanTaskMarkdown(fileContent);
+    const noteBody = rawTail ? rawTail.map(l => l.replace(/\r$/, "")) : noteTextToLines(note).map(l => l ? "> " + l : ">");
+
+    const isMultiDay = startDate && startDate !== dueDate;
+    const sortDate = isMultiDay ? startDate : dueDate;
+
+    if (sortDate) {
+      const [y, m] = sortDate.split("-");
+      const fileLang = (parseTaskListName(file.name.replace(/\.md$/i, "")) || {}).lang || I18N_LANG;
+      const mNum = parseInt(m, 10);
+      const enMonth = MONTH_NAMES_EN[mNum - 1];
+      const monthSection = `## ${monthSectionTitle(y, m, fileLang)}`;
+      // 月份标题须匹配整行，避免将用户的日期标题误当成月份。
+      const sectionMatch = masked.match(new RegExp(`^## (?:${y}年0*${mNum}月|${enMonth} ${y})[ \\t]*\\r?$`, "m"));
+      const sectionIdx = sectionMatch ? sectionMatch.index : -1;
+      if (sectionIdx === -1) {
+        const monthRegex = /^## (?:(\d{4})年(\d{1,2})月|(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4}))[ \t]*\r?$/gm;
+        const months = [];
+        let match;
+        while ((match = monthRegex.exec(masked)) !== null) {
+          months.push({
+            year: parseInt(match[1] || match[4], 10),
+            month: match[2] ? parseInt(match[2], 10) : MONTH_NAME_NUM[match[3]],
+            pos: match.index
+          });
+        }
+        const newYear = parseInt(y, 10);
+        const newMonth = parseInt(m, 10);
+        let insertPos = end;
+        for (const mo of months) {
+          if (mo.year > newYear || (mo.year === newYear && mo.month > newMonth)) {
+            insertPos = mo.pos;
+            break;
+          }
+        }
+        const eol = fileContent.includes("\r\n") ? "\r\n" : "\n";
+        const before = fileContent.slice(0, insertPos);
+        const sepBefore = /(?:^|\n)---[ \t]*$/.test(before.replace(/(?:[ \t]*\r?\n)+$/, ""));
+        const leadBlank = /(?:^|\n)[ \t]*\r?\n$/.test(before) ? "" : eol;
+        const tailSep = insertPos < fileContent.length ? `---${eol}${eol}` : "";
+        const noteStr = noteBody.length ? noteBody.join(eol) + eol : "";
+        const newSection = sepBefore || !before.trim()
+          ? `${leadBlank}${monthSection}${eol}${eol}${taskLine}${eol}${noteStr}${eol}${tailSep}`
+          : `${leadBlank}---${eol}${eol}${monthSection}${eol}${eol}${taskLine}${eol}${noteStr}${eol}${tailSep}`;
+        fileContent = fileContent.slice(0, insertPos) + newSection + fileContent.slice(insertPos);
+
+      } else {
+        const sectionBodyStart = sectionIdx + sectionMatch[0].length;
+        const afterSection = masked.slice(sectionBodyStart);
+        const boundaryMatch = afterSection.match(/^(?:#{1,6}[ \t]+.*|(?:-{3,}|\*{3,}|_{3,})[ \t]*)\r?$/m);
+        const sectionEnd = boundaryMatch ? sectionBodyStart + boundaryMatch.index : end;
+        const sectionContent = fileContent.slice(sectionIdx, sectionEnd);
+        const newTime = time && !isAllDay ? time.split("~")[0] : null;
+        const lines = sectionContent.split("\n");
+        const maskedLines = masked.slice(sectionIdx, sectionEnd).split("\n");
+        let insertIdx = lines.length;
+        for (let i = 1; i < lines.length; i++) {
+          if (/^[ \t]/.test(lines[i]) || !isTaskLine(maskedLines[i])) continue;
+          const line = lines[i].trim();
+          const existingSortDate = extractStartDate(line) || extractDueDate(line) || null;
+          if (!existingSortDate) continue;
+          if (existingSortDate > sortDate) {
+            insertIdx = i;
+            break;
+          }
+          if (existingSortDate === sortDate) {
+            const taskTimeRaw = extractTime(line);
+            const taskTime = taskTimeRaw ? taskTimeRaw.split("~")[0] : null;
+            if (newTime && taskTime && newTime < taskTime) {
+              insertIdx = i;
+              break;
+            }
+            if (newTime && !taskTime) {
+              insertIdx = i;
+              break;
+            }
+          }
+        }
+        const useCRLF = fileContent.includes("\r\n");
+        const taskLineWithEol = useCRLF ? taskLine + "\r" : taskLine;
+        const parts = [taskLineWithEol];
+        let emptySection = false;
+        if (insertIdx >= lines.length) {
+          while (insertIdx > 0 && lines[insertIdx - 1].trim() === "") insertIdx--;
+          emptySection = insertIdx === 1;
+        }
+        // 插入时保持任务与紧随其后的引用备注相邻。
+        const isNoteLine = (s) => /^[ \t]*>/.test(s);
+        if (insertIdx > 0 && insertIdx < lines.length && isNoteLine(lines[insertIdx])) {
+          while (insertIdx < lines.length && isNoteLine(lines[insertIdx])) insertIdx++;
+        }
+        for (const line of noteBody) parts.push(useCRLF ? line + "\r" : line);
+        if (emptySection) {
+          const blank = useCRLF ? "\r" : "";
+          if (useCRLF && !lines[0].endsWith("\r")) lines[0] += "\r";
+          const tail = sectionEnd < fileContent.length ? [blank, ""] : [""];
+          lines.splice(1, lines.length - 1, blank, ...parts, ...tail);
+          insertIdx = 2;
+        } else {
+          if (useCRLF && insertIdx === lines.length) {
+            lines[insertIdx - 1] += "\r";
+            parts.push("");
+          }
+          lines.splice(insertIdx, 0, ...parts);
+        }
+        fileContent = fileContent.slice(0, sectionIdx) + lines.join("\n") + fileContent.slice(sectionEnd);
+
+      }
+    } else {
+      const eol = fileContent.includes("\r\n") ? "\r\n" : "\n";
+      const before = fileContent.slice(0, end);
+      const needEol = before.length > 0 && !/\r?\n$/.test(before);
+
+      fileContent = before + (needEol ? eol : "") + [taskLine, ...noteBody].join(eol) + eol + fileContent.slice(end);
+    }
+
+    return fileContent;
+  }
+
   async createTaskForDate(date, content, isAllDay = true, time, priority, endDate, customFolderPath, category, completed, note, preserveFromRawLine) {
     const run = () => this._createTaskForDateImpl(date, content, isAllDay, time, priority, endDate, customFolderPath, category, completed, note, preserveFromRawLine);
-    this.writeQueue = this.writeQueue.then(run, run);
-    return this.writeQueue;
+    return this.enqueue(run);
   }
   async _createTaskForDateImpl(date, content, isAllDay, time, priority, endDate, customFolderPath, category, completed, note, preserveFromRawLine) {
     const dateStr = this.formatDate(date);
@@ -2240,7 +2244,10 @@ var TaskParser = class {
     }
   }
   invalidateFile(file) {
-    if (file && file.path) this.fileTaskCache.delete(file.path);
+    if (!file?.path) return;
+    this.fileTaskCache.delete(file.path);
+    // 正在读取的旧内容不能在事件发生后重新填入同 mtime 缓存。
+    if (this.parsingPromise) this.invalidateCache();
   }
   invalidateCache() {
     this.parseSeq = (this.parseSeq || 0) + 1;
@@ -3386,6 +3393,21 @@ var ICON_DELETE = {
   ]
 };
 
+function enableTaskKeys(el, label) {
+  el.setAttribute("tabindex", "0");
+  el.setAttribute("role", "button");
+  if (label) el.setAttribute("aria-label", label);
+  el.addEventListener("keydown", event => {
+    if (event.target !== el || event.repeat || event.isComposing || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    el.click();
+  });
+}
+function visibleTasks(tasks, settings, categories) {
+  return tasks.filter(t => (settings.showCompletedTasks || !t.completed) && (!categories?.size || categories.has(t.category)));
+}
+
 var MonthlyView = class extends import_obsidian.ItemView {
   constructor(leaf, taskParser, plugin) {
     super(leaf);
@@ -3435,6 +3457,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
   }
   async onClose() {
     this.viewClosed = true;
+    this._tgCancelPointer?.();
     this._tgClearDraft();
     this.renderRequestId = (this.renderRequestId || 0) + 1;
     if (this.pendingTimers && this.pendingTimers.size > 0) {
@@ -3658,7 +3681,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     modal.open();
   }
   async refresh(force = false) {
-    if (force) this.taskParser.invalidateCache();
+    if (force) await this.taskParser.parseAllTasks(true);
     const rendered = force ? await this.render() : await this.renderCalendarGridSafe("refresh");
     if (!rendered) throw new Error("calendar refresh failed");
   }
@@ -3742,8 +3765,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
     this.lastFirstDayOfWeek = this.plugin.settings.firstDayOfWeek;
     this.lastLang = I18N_LANG;
   }
-  async renderCalendarGrid() {
-    const rendered = await this._renderCalendarGridCore();
+  async renderCalendarGrid(incremental = false) {
+    const rendered = await this._renderCalendarGridCore(incremental);
     if (rendered) this._applyStrikeClasses({ modal: false });
     if (rendered) {
       this._mtMeasureMobileCells("render");
@@ -3751,7 +3774,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       this._calibrateSelectedBadge();
       this._watchBadgeFonts();
     }
-    return true;
+    return rendered;
   }
   _calibrateSelectedBadge() {
     const el = this.rootEl && this.rootEl.querySelector(".day-cell.sel .day-number");
@@ -3768,12 +3791,12 @@ var MonthlyView = class extends import_obsidian.ItemView {
     }).catch(() => {});
   }
   renderCalendarGridSafe(reason) {
-    return this.renderCalendarGrid().then(() => true).catch((err) => {
+    return this.renderCalendarGrid(reason === "tasks").catch((err) => {
       console.error(tr("error.renderGrid"), reason || "", err);
       return false;
     });
   }
-  async _renderCalendarGridCore() {
+  async _renderCalendarGridCore(incremental = false) {
     this.renderRequestId = (this.renderRequestId || 0) + 1;
     const myRequestId = this.renderRequestId;
     if (this.viewClosed || !this.rootEl) return false;
@@ -3786,7 +3809,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     for (const day of this.visibleDays(calendar)) {
       yearsToEnsure.add(day.date.getFullYear());
     }
-    const ensured = Promise.all(Array.from(yearsToEnsure).map((y) => this.plugin.holidayManager.ensureYearData(y)));
+    const ensured = Promise.all((this.plugin.settings.showHoliday ? Array.from(yearsToEnsure) : []).map((y) => this.plugin.holidayManager.ensureYearData(y)));
     ensured.then((fetched) => {
       if (fetched.some(Boolean) && myRequestId === this.renderRequestId && this.rootEl && this.rootEl.isConnected) {
         this.renderCalendarGridSafe("holiday-year-ensured");
@@ -3795,7 +3818,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
     });
     let taskMap;
     try {
-      taskMap = await this.taskParser.parseAllTasks(false);
+      const parsed = await this.taskParser.parseAllTasks(false);
+      if (myRequestId !== this.renderRequestId) return false;
+      const days = this.visibleDays(calendar);
+      taskMap = groupTasksByDate(parsed.tasks, formatDate(days[0].date), formatDate(days[days.length - 1].date));
     } catch (e) {
       console.error(tr("error.loadTasks"), e);
       if (myRequestId !== this.renderRequestId) return false;
@@ -3813,36 +3839,73 @@ var MonthlyView = class extends import_obsidian.ItemView {
     }
     if (myRequestId !== this.renderRequestId) return false;
     if (!this.gridEl) return false;
-    this.gridEl.empty();
+    const days = this.visibleDays(calendar);
+    const cells = Array.from(this.gridEl.querySelectorAll(".day-cell[data-date]"));
+    const patch = incremental && !this.isTimeGrid() && cells.length === days.length &&
+      days.every((day, i) => cells[i].dataset.date === formatDate(day.date) && cells[i].dataset.mode === this.plugin.settings.viewMode);
+    const active = this.gridEl.ownerDocument.activeElement;
+    const oldScroll = new Map(cells.map(c => [c.dataset.date, c.querySelector(".day-tasks")?.scrollTop || 0]));
     if (this.isTimeGrid()) {
+      const scroll = this.gridEl.querySelector(".tg-scroll");
+      if (scroll && this._tgLastAnchor === this.threeDayAnchor()) this._tgLastScrollTop = scroll.scrollTop;
+      const focusKey = this.gridEl.contains(active) && active?.dataset?.taskId;
+      this._tgCancelPointer?.();
+      this.gridEl.empty();
       this.renderTimeGrid(calendar, taskMap);
+      if (focusKey) Array.from(this.gridEl.querySelectorAll("[data-task-id]"))
+        .find(el => el.dataset.taskId === focusKey)?.focus({ preventScroll: true });
       this.removeAgendaDetail();
       this.updateFilterButton();
       return true;
     }
-    const weekTaskSet = this.isBigWeek() ? /* @__PURE__ */ new Set() : null;
-    for (const day of this.visibleDays(calendar)) {
-      const dateStr = formatDate(day.date);
-      let tasks = taskMap.taskMap.get(dateStr) || [];
-      const hadBeforeFilter = tasks.length;
-      if (this.activeCategories && this.activeCategories.size > 0) {
-        tasks = tasks.filter((x) => this.activeCategories.has(x.category));
+    if (!patch) this.gridEl.empty();
+    let selectedChanged = !patch;
+    const weekTaskSet = this.isBigWeek() ? new Set() : null;
+    for (const [index, day] of days.entries()) {
+      const key = formatDate(day.date);
+      const all = taskMap.get(key) || [];
+      const tasks = visibleTasks(all, this.plugin.settings, this.activeCategories);
+      if (weekTaskSet) for (const t of all) {
+        if (!this.activeCategories?.size || this.activeCategories.has(t.category)) weekTaskSet.add(t);
       }
-      this.renderDayCell(day, tasks, hadBeforeFilter);
-      if (weekTaskSet) for (const t of tasks) weekTaskSet.add(t);
+      const old = patch && cells[index];
+      const count = this.plugin.settings.showCompletedTasks ? all.length : all.filter(t => !t.completed).length;
+      // 同文件中行号变化时必须更新事件处理器，不能只对比标题。
+      const signature = JSON.stringify([count, this.selectedDate === key, tasks.map(t =>
+        [t.filePath, t.lineNumber, t.rawLine, t.noteRaw, t.childRaw, t.twins, t.neighbors])]);
+      if (old && old._mtSignature === signature) continue;
+      if (this.selectedDate === key) selectedChanged = true;
+      const focused = old && old.contains(active);
+      this.renderDayCell(day, tasks, count);
+      const cell = this.gridEl.lastElementChild;
+      cell._mtSignature = signature;
+      if (old) old.replaceWith(cell);
+      const scroller = cell.querySelector(".day-tasks");
+      if (scroller && oldScroll.get(key)) scroller.scrollTop = oldScroll.get(key);
+      if (focused) {
+        const next = Array.from(cell.querySelectorAll(".task-item")).find(el => el.dataset.taskId === active.dataset.taskId);
+        (next || cell).focus({ preventScroll: true });
+      }
     }
+
     if (weekTaskSet) {
+      this.gridEl.querySelector(".week-summary")?.remove();
       this.gridEl.insertBefore(this.renderWeekSummaryCell(weekTaskSet), this.gridEl.firstChild);
     }
 
-    if (this.isCompactCell()) {
-      let dayTasks = taskMap.taskMap.get(this.selectedDate) || [];
-      if (this.activeCategories && this.activeCategories.size > 0) {
-        dayTasks = dayTasks.filter((x) => this.activeCategories.has(x.category));
-      }
-      this.renderAgendaDetail(dayTasks);
-    } else {
+    if (!this.isCompactCell()) {
       this.removeAgendaDetail();
+    } else if (selectedChanged || !this.detailEl?.isConnected) {
+      const dayTasks = visibleTasks(taskMap.get(this.selectedDate) || [], this.plugin.settings, this.activeCategories);
+      const top = patch && this.detailEl?.querySelector(".agenda-list")?.scrollTop;
+      const focusedRow = patch && this.detailEl?.contains(active) && active.closest(".agenda-item");
+      this.renderAgendaDetail(dayTasks);
+      const list = this.detailEl?.querySelector(".agenda-list");
+      if (list && top) list.scrollTop = top;
+      if (focusedRow && list) {
+        const row = Array.from(list.querySelectorAll(".agenda-item")).find(el => el.dataset.taskId === focusedRow.dataset.taskId);
+        row?.querySelector(active.matches("input") ? ".agenda-check" : ".agenda-text")?.focus({ preventScroll: true });
+      }
     }
 
     this.updateFilterButton();
@@ -3852,6 +3915,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
     const cellEl = this.gridEl.createDiv("day-cell");
     const agenda = this.isCompactCell();
     const dateKey = formatDate(day.date);
+    cellEl.dataset.date = dateKey;
+    cellEl.dataset.mode = this.plugin.settings.viewMode;
+    enableTaskKeys(cellEl, dateKey);
     if (!day.isCurrentMonth) {
       cellEl.addClass("other-month");
     }
@@ -3918,10 +3984,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
     }
     const tasksEl = cellEl.createDiv("day-tasks");
     const tasksInner = tasksEl.createDiv("day-tasks-inner");
-    let displayTasksList = tasks;
-    if (!this.plugin.settings.showCompletedTasks) {
-      displayTasksList = tasks.filter((t) => !t.completed);
-    }
+    const displayTasksList = tasks;
+
     tasksEl.dataset.mtTotal = String(displayTasksList.length);
     tasksEl.mtDayDate = day.date;
     tasksEl.mtTaskList = displayTasksList;
@@ -3940,6 +4004,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     if (remainingCount > 0) {
       const moreEl = tasksInner.createDiv("more-tasks");
       moreEl.textContent = `+${remainingCount}`;
+      enableTaskKeys(moreEl, `${dateKey} +${remainingCount}`);
       moreEl.addEventListener("click", (e) => {
         e.stopPropagation();
         this.openCreateTaskModal(day.date, displayTasksList);
@@ -3952,6 +4017,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     if (touchAdd) {
       this._mtEnableLongPressAdd(cellEl, day.date, displayTasksList);
       cellEl.addEventListener("click", (e) => {
+        if (e.detail === 0 && e.target === cellEl) { this.openCreateTaskModal(day.date, displayTasksList); return; }
         if (e.target.closest(".task-item") || e.target.closest(".more-tasks")) {
           return;
         }
@@ -4036,9 +4102,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     const catFilter = this.activeCategories;
     const dayTasks = days.map((day) => {
       const key = formatDate(day.date);
-      let tasks = taskMap.taskMap.get(key) || [];
-      if (catFilter && catFilter.size > 0) tasks = tasks.filter((t) => catFilter.has(t.category));
-      if (!this.plugin.settings.showCompletedTasks) tasks = tasks.filter((t) => !t.completed);
+      const tasks = visibleTasks(taskMap.get(key) || [], this.plugin.settings, catFilter);
       return { day, key, tasks };
     });
     this._tgDayTasks = dayTasks;
@@ -4050,6 +4114,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     const headCols = headRow.createDiv("tg-head-cols");
     for (const { day, tasks } of dayTasks) {
       const head = headCols.createDiv("tg-day-head");
+      enableTaskKeys(head, formatDate(day.date));
       if (day.isToday) head.addClass("is-today");
       if (day.isWeekend) head.addClass("is-weekend");
       head.createDiv("tg-head-weekday").textContent = weekdayFullNames()[day.date.getDay()];
@@ -4098,6 +4163,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
         }
         for (const task of items) {
           const row = cell.createDiv("tg-allday-item");
+          row.dataset.taskId = task.id;
+          enableTaskKeys(row, task.content);
           this._tgPaintTaskColor(row, task);
           if (task.completed) {
             row.addClass("completed");
@@ -4126,6 +4193,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
       label.textContent = `${String(h).padStart(2, "0")}:00`;
     }
     const daysEl = canvasEl.createDiv("tg-days");
+    // 分栏按可见高度计算，避免相邻的短任务或临近午夜的任务互相遮挡。
+    const minMinutes = 20 * 1440 / (canvasEl.getBoundingClientRect().height || 52 * 24);
     dayTasks.forEach(({ day, key, tasks }) => {
       const col = daysEl.createDiv("tg-day-col");
       col.dataset.date = key;
@@ -4142,7 +4211,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
         const range = this._tgParseRange(task.time);
         if (range) timed.push({ task, ...range });
       }
-      this._tgLayoutOverlaps(timed);
+      this._tgLayoutOverlaps(timed, minMinutes);
       for (const item of timed) this._tgRenderBlock(col, item, day, tasks);
       col.addEventListener("click", (e) => {
         if (e.target.closest(".tg-block")) return;
@@ -4308,6 +4377,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     };
   }
   _tgClearDraft() {
+    this._tgStopDraftDrag?.();
     if (this._tgDraftDismiss) {
       const doc = (this._tgDraftEl && this._tgDraftEl.ownerDocument) || activeDocument;
       doc.removeEventListener("click", this._tgDraftDismiss, true);
@@ -4337,7 +4407,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     el.createDiv("tg-resize tg-resize-top").setAttribute("aria-hidden", "true");
     el.createDiv("tg-resize tg-resize-bottom").setAttribute("aria-hidden", "true");
     const paint = () => {
-      el.style.top = `${(curStart / 1440) * 100}%`;
+      el.style.top = `min(${(curStart / 1440) * 100}%, calc(100% - 20px))`;
       el.style.height = `${((curEnd - curStart) / 1440) * 100}%`;
       el.toggleClass("is-short", curEnd - curStart < 45);
       el.querySelector(".tg-draft-time").textContent =
@@ -4368,6 +4438,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
       el.removeEventListener("pointermove", onMove);
       win.removeEventListener("pointerup", onUp);
       win.removeEventListener("pointercancel", onUp);
+      win.removeEventListener("blur", onUp);
+      if (this._tgStopDraftDrag === cleanup) this._tgStopDraftDrag = null;
       fx.end();
       el.removeClass("is-dragging");
       if (pointerId != null) {
@@ -4378,19 +4450,12 @@ var MonthlyView = class extends import_obsidian.ItemView {
     };
     const apply = () => {
       const delta = snap(((lastY - startY + fx.scrollDy()) / hourPx()) * 60);
-      if (mode === "start") {
-        curStart = Math.max(0, Math.min(baseEnd - 15, baseStart + delta));
-        curEnd = baseEnd;
-      } else if (mode === "end") {
-        curStart = baseStart;
-        curEnd = Math.max(baseStart + 15, Math.min(1439, baseEnd + delta));
-      } else {
-        const span = baseEnd - baseStart;
-        curStart = Math.max(0, Math.min(Math.floor((1439 - span) / 15) * 15, baseStart + delta));
-        curEnd = curStart + span;
+      [curStart, curEnd] = this._tgAdjustRange(baseStart, baseEnd, delta, mode);
+      if (mode === "move") {
         const hit = pickCol(lastX);
         if (hit && hit.col !== el.parentElement) {
           hit.col.appendChild(el);
+          try { el.setPointerCapture(pointerId); } catch { }
           const target = (this._tgDayTasks || []).find((d) => d.key === hit.col.dataset.date);
           if (target) {
             curDay = target.day;
@@ -4422,7 +4487,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
     };
     el.addEventListener("pointerdown", (ev) => {
       if (ev.button != null && ev.button !== 0) return;
-      if (ev.target.closest(".tg-draft-add")) return;
+      if (ev.target.closest(".tg-draft-add") || ev.isPrimary === false || pointerId != null) return;
+      this._tgStopDraftDrag = cleanup;
+      win.addEventListener("blur", onUp);
       mode = ev.target.closest(".tg-resize-top") ? "start"
         : ev.target.closest(".tg-resize-bottom") ? "end" : "move";
       pointerId = ev.pointerId;
@@ -4469,6 +4536,20 @@ var MonthlyView = class extends import_obsidian.ItemView {
   _tgIsAllDayTask(task) {
     return !task.time || !this._tgParseRange(task.time) || this._tgIsMultiDayTask(task);
   }
+  // 单点任务的显示长度不是实际持续时间。水平拖动不能把 23:59 改成 23:45。
+  _tgAdjustRange(start, end, delta, mode, single = false) {
+    if (mode === "move" && single) {
+      const next = Math.max(0, Math.min(1439, start + delta));
+      return [next, Math.min(1440, next + 60)];
+    }
+    const last = Math.min(1439, end);
+    const minimum = Math.min(15, Math.max(1, last - start));
+    if (mode === "start") return [Math.max(0, Math.min(last - minimum, start + delta)), last];
+    if (mode === "end") return [start, Math.min(1439, Math.max(start + minimum, last + delta))];
+    const span = last - start;
+    const next = Math.max(0, Math.min(1439 - span, start + delta));
+    return [next, next + span];
+  }
   _tgParseRange(time) {
     const parts = String(time || "").split(/[~～]/);
     const toMin = (s) => {
@@ -4482,13 +4563,16 @@ var MonthlyView = class extends import_obsidian.ItemView {
     if (start == null) return null;
     let end = parts[1] ? toMin(parts[1]) : null;
     const single = end == null;
-    if (single) end = Math.min(start + 60, 1439);
+    if (single) end = Math.min(start + 60, 1440);
     const invalid = end <= start;
-    if (invalid) end = Math.min(start + 15, 1439);
+    if (invalid) end = Math.min(start + 15, 1440);
     return { start, end, single, invalid };
   }
-  _tgLayoutOverlaps(items) {
-    const sorted = items.slice().sort((a, b) => a.start - b.start || b.end - a.end);
+  _tgLayoutOverlaps(items, minMinutes = 0) {
+    const sorted = items.map(task => {
+      const start = Math.min(task.start, 1440 - minMinutes);
+      return { task, start, end: start + Math.max(minMinutes, task.end - task.start) };
+    }).sort((a, b) => a.start - b.start || b.end - a.end);
     const clusters = [];
     let cur = null;
     for (const item of sorted) {
@@ -4506,9 +4590,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
         while (lane < laneEnds.length && laneEnds[lane] > item.start) lane++;
         if (lane === laneEnds.length) laneEnds.push(item.end);
         else laneEnds[lane] = item.end;
-        item.lane = lane;
+        item.task.lane = lane;
       }
-      for (const item of cluster.items) item.lanes = laneEnds.length;
+      for (const item of cluster.items) item.task.lanes = laneEnds.length;
     }
   }
   _tgFmtMinutes(m) {
@@ -4528,13 +4612,15 @@ var MonthlyView = class extends import_obsidian.ItemView {
   _tgRenderBlock(col, item, day, dayTasks) {
     const task = item.task;
     const el = col.createDiv("tg-block");
+    el.dataset.taskId = task.id;
+    enableTaskKeys(el, task.content);
     this._tgPaintTaskColor(el, task);
     if (task.completed) {
       el.addClass("completed");
       el.toggleClass("completed-strike", !this.plugin.settings.showCompletedStrike);
     }
     if (item.end - item.start < 45) el.addClass("is-short");
-    el.style.top = `${(item.start / 1440) * 100}%`;
+    el.style.top = `min(${(item.start / 1440) * 100}%, calc(100% - 20px))`;
     el.style.height = `${((item.end - item.start) / 1440) * 100}%`;
     const lanes = item.lanes || 1;
     el.style.left = `calc(${(item.lane / lanes) * 100}% + 2px)`;
@@ -4595,7 +4681,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
       return h > 0 ? h / 24 : 52;
     };
     const paint = () => {
-      el.style.top = `${(previewStart / 1440) * 100}%`;
+      el.style.top = `min(${(previewStart / 1440) * 100}%, calc(100% - 20px))`;
       el.style.height = `${((previewEnd - previewStart) / 1440) * 100}%`;
       el.toggleClass("is-short", previewEnd - previewStart < 45);
       const t = el.querySelector(".tg-block-time");
@@ -4626,6 +4712,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
     };
     const cleanup = () => {
       cancelLongPress();
+      if (this._tgCancelPointer === onCancel) this._tgCancelPointer = null;
+      win.removeEventListener("blur", onCancel);
       el.removeEventListener("pointermove", onMove);
       win.removeEventListener("pointerup", onUp);
       win.removeEventListener("pointercancel", onCancel);
@@ -4644,19 +4732,13 @@ var MonthlyView = class extends import_obsidian.ItemView {
       const delta = snap(((lastY - startY + fx.scrollDy()) / hourPx()) * 60);
       if (mode === "move") {
         const hit = pickCol(lastX);
-        if (hit && hit.col !== el.parentElement) hit.col.appendChild(el);
+        if (hit && hit.col !== el.parentElement) {
+          hit.col.appendChild(el);
+          try { el.setPointerCapture(pointerId); } catch { }
+        }
       }
-      if (mode === "resizeStart") {
-        previewStart = Math.max(0, Math.min(baseEnd - 15, baseStart + delta));
-        previewEnd = baseEnd;
-      } else if (mode === "resizeEnd") {
-        previewStart = baseStart;
-        previewEnd = Math.max(baseStart + 15, Math.min(1439, baseEnd + delta));
-      } else {
-        const span = baseEnd - baseStart;
-        previewStart = Math.max(0, Math.min(Math.floor((1439 - span) / 15) * 15, baseStart + delta));
-        previewEnd = previewStart + span;
-      }
+      const action = mode === "resizeStart" ? "start" : mode === "resizeEnd" ? "end" : "move";
+      [previewStart, previewEnd] = this._tgAdjustRange(baseStart, baseEnd, delta, action, item.single);
       paint();
       fx.show(previewStart, previewEnd, mode, item.single && mode === "move");
     };
@@ -4703,24 +4785,17 @@ var MonthlyView = class extends import_obsidian.ItemView {
         return;
       }
       el._tgSuppressClick = true;
+      win.setTimeout(() => { el._tgSuppressClick = false; }, 350);
       const newTime = mode === "move" && item.single
         ? this._tgFmtMinutes(previewStart)
         : `${this._tgFmtMinutes(previewStart)}~${this._tgFmtMinutes(previewEnd)}`;
       try {
-        if (dayChanged) {
-          const ok = await this.taskParser.updateTaskSchedule(task, newDateKey, newTime);
-          if (!ok) throw new Error("updateTaskSchedule returned false");
-          if (task.dueDate) task.dueDate = newDateKey;
-          if (task.startDate) task.startDate = newDateKey;
-        } else {
-          const ok = await this.taskParser.updateTaskTime(task, newTime);
-          if (!ok) throw new Error("updateTaskTime returned false");
-        }
-        task.time = newTime;
-        await this.refresh(true);
+        const ok = dayChanged
+          ? await this.taskParser.updateTaskSchedule(task, newDateKey, newTime)
+          : await this.taskParser.updateTaskTime(task, newTime);
+        if (!ok) throw new Error("Time grid write rejected");
       } catch (err) {
         console.error(err);
-        el._tgSuppressClick = false;
         if (originCol && el.parentElement !== originCol) originCol.appendChild(el);
         previewStart = baseStart;
         previewEnd = baseEnd;
@@ -4730,12 +4805,17 @@ var MonthlyView = class extends import_obsidian.ItemView {
     };
     el.addEventListener("pointerdown", (ev) => {
       if (ev.button != null && ev.button !== 0) return;
+      if (ev.isPrimary === false || pointerId != null) return;
+      this._tgCancelPointer?.();
+      this._tgCancelPointer = onCancel;
+      win.addEventListener("blur", onCancel);
       isTouch = ev.pointerType === "touch";
       liftedAtDown = el.hasClass("is-lifted");
       liftedByPress = false;
       const handles = !isTouch || liftedAtDown;
       mode = handles && ev.target.closest(".tg-resize-top") ? "resizeStart"
         : handles && ev.target.closest(".tg-resize-bottom") ? "resizeEnd" : "move";
+      if (mode === "resizeEnd" && baseStart === 1439) mode = "move";
       pointerId = ev.pointerId;
       startX = lastX = ev.clientX;
       startY = lastY = ev.clientY;
@@ -4808,7 +4888,10 @@ var MonthlyView = class extends import_obsidian.ItemView {
     try {
       if (this.viewClosed || !this.gridEl || !this.gridEl.isConnected) return;
       const win = this.gridEl.ownerDocument.defaultView || window;
-      if (!win.matchMedia || !win.matchMedia("(max-width: 480px)").matches) {
+      const width = this.rootEl.clientWidth;
+      const narrow = width > 0 && width <= 480;
+      this.rootEl.classList.toggle("mt-narrow", narrow);
+      if (!narrow) {
         for (const c of Array.from(this.gridEl.querySelectorAll(".mt-pan-hint"))) {
           c.classList.remove("mt-pan-hint");
           c.classList.remove("mt-pan-scrolled");
@@ -4914,7 +4997,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     };
     el.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) { stopAll(); return; }
-      if (!win.matchMedia("(max-width: 480px)").matches) return;
+      if (!this.rootEl.classList.contains("mt-narrow")) return;
       stopAll();
       if (this._mtPanStop && this._mtPanStop !== stopAll) this._mtPanStop();
       this._mtPanStop = stopAll;
@@ -5059,6 +5142,9 @@ var MonthlyView = class extends import_obsidian.ItemView {
   }
   renderTaskItem(container, task, dayDate) {
     const taskEl = container.createDiv("task-item");
+    taskEl.dataset.taskId = task.id;
+    enableTaskKeys(taskEl, task.content);
+    taskEl.setAttribute("aria-pressed", String(task.completed));
     if (task.completed) {
       taskEl.addClass("completed");
       if (!this.plugin.settings.showCompletedStrike) taskEl.addClass("completed-strike");
@@ -5100,24 +5186,8 @@ var MonthlyView = class extends import_obsidian.ItemView {
     this.togglingTasks.add(taskKey);
     try {
       const success = await this.taskParser.toggleTask(task);
-      if (success) {
-        this.taskParser.invalidateCache();
-        if (!this.rootEl || !this.rootEl.isConnected) return true;
-        if (!this.pendingTimers) this.pendingTimers = /* @__PURE__ */ new Set();
-        const timerId = window.setTimeout(async () => {
-          if (this.pendingTimers) this.pendingTimers.delete(timerId);
-          try {
-            await this.refresh();
-          } catch (e) {
-            console.error(tr("error.delayRefresh"), e);
-          }
-        }, 200);
-        this.pendingTimers.add(timerId);
-        return true;
-      } else {
-        new import_obsidian.Notice(tr("notice.opFail"));
-        return false;
-      }
+      if (!success) new import_obsidian.Notice(tr("notice.opFail"));
+      return success;
     } finally {
       this.togglingTasks.delete(taskKey);
     }
@@ -5138,53 +5208,17 @@ var MonthlyView = class extends import_obsidian.ItemView {
           && (isAllDay ? "" : time || "") === (editOld.time || "")
           && fmtD(editOld.startDate || editOld.dueDate) === newStart
           && fmtD(editOld.dueDate) === newDue;
-        if (rowSame) {
-          if (nextNote === oldNote) return;
-          const kept = await this.taskParser.updateTaskNote(editOld, nextNote);
-          if (!kept) throw new Error("updateTaskNote returned false");
-          try {
-            await this.refresh(true);
-          } catch (refreshErr) {
-            console.error(tr("error.postCreateRefresh"), refreshErr);
-            new import_obsidian.Notice(tr("notice.createdRefreshFail"), 3e3);
-          }
-          return;
-        }
-        const sameDate = fmtD(editOld.startDate || editOld.dueDate) === newStart
-          && fmtD(editOld.dueDate) === newDue;
-        if (sameDate || !isTaskListPath(editOld.filePath)) {
-          const rewritten = await this.taskParser.rewriteTask(editOld, {
-            content, isAllDay, time, priority, startDate: newStart, dueDate: newDue, category, note: noteText
-          });
-          if (rewritten) {
-            try {
-              await this.refresh(true);
-            } catch (refreshErr) {
-              console.error(tr("error.postCreateRefresh"), refreshErr);
-              new import_obsidian.Notice(tr("notice.createdRefreshFail"), 3e3);
-            }
-            return;
-          }
-        }
-      }
-      const success = await this.taskParser.createTaskForDate(modal.date, content, isAllDay, time, priority, endDate, customFolderPath, category, editOld ? editOld.completed : void 0, noteText || void 0, editOld ? editOld.rawLine : void 0);
-      if (success) {
-        if (editOld) {
-          // 先建新任务再删原行。立即取得新行位置，避免同文件中误删刚写入的任务。
-          const createdToken = this.taskParser.lastCreatedInfo;
-          this.taskParser.lastCreatedInfo = null;
-          const removed = await this.taskParser.deleteTaskByRawLine(editOld.filePath, editOld.rawLine, editOld.lineNumber, { created: createdToken, dropNote: true });
-          if (!removed) new import_obsidian.Notice(tr("notice.editSavedBut"), 5e3);
-        }
-        try {
-          await this.refresh(true);
-        } catch (refreshErr) {
-          console.error(tr("error.postCreateRefresh"), refreshErr);
-          new import_obsidian.Notice(tr("notice.createdRefreshFail"), 3e3);
-        }
-      } else {
+        if (rowSame && nextNote === oldNote) return;
+        const fields = { content, isAllDay, time, priority, startDate: newStart, dueDate: newDue, category, note: nextNote };
+        const sameDate = fmtD(editOld.startDate || editOld.dueDate) === newStart && fmtD(editOld.dueDate) === newDue;
+        const ok = rowSame ? await this.taskParser.updateTaskNote(editOld, nextNote)
+          : sameDate || !isTaskListPath(editOld.filePath) ? await this.taskParser.rewriteTask(editOld, fields)
+          : await this.taskParser.moveTask(editOld, fields, customFolderPath);
+        if (!ok) throw new Error(tr("task.conflict"));
+      } else if (!await this.taskParser.createTaskForDate(modal.date, content, isAllDay, time, priority, endDate, customFolderPath, category, false, noteText)) {
         throw new Error("createTaskForDate returned false");
       }
+
     }, this.plugin, existingTasks, editTask, prefill);
     modal.ownerView = this;
     modal.open();
@@ -5435,6 +5469,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
   renderAgendaEntry(container, task, allTasks, dayDate) {
     const entryEl = container.createDiv("agenda-entry");
     const itemEl = entryEl.createDiv("agenda-item");
+    itemEl.dataset.taskId = task.id;
     if (task.completed) itemEl.addClass("completed");
     const checkEl = itemEl.createEl("input", {
       cls: "agenda-check",
@@ -5458,6 +5493,7 @@ var MonthlyView = class extends import_obsidian.ItemView {
     });
     const textEl = itemEl.createEl("span", { cls: "agenda-text", text: task.content });
     textEl.setAttribute("title", task.content);
+    enableTaskKeys(textEl, task.content);
     if (task.category) {
       const catEl = itemEl.createSpan({ cls: "agenda-cat", text: `#${task.category}` });
       catEl.setAttribute("title", tr("view.cell.category", { category: task.category }));
@@ -6037,7 +6073,7 @@ function watchEditorViewport(host, scroller) {
     if (!field || !scroller.contains(field) || !field.matches("input, textarea")) return;
     const area = scroller.getBoundingClientRect();
     const rect = field.getBoundingClientRect();
-    if (rect.top < area.top) scroller.scrollTop += rect.top - area.top - 4;
+    if (rect.height > area.height || rect.top < area.top) scroller.scrollTop += rect.top - area.top - 4;
     else if (rect.bottom > area.bottom) scroller.scrollTop += rect.bottom - area.bottom + 4;
   };
   const resize = () => {
@@ -6080,9 +6116,9 @@ var CreateTaskModal = class extends import_obsidian.Modal {
     this.datePickerCloseHandler = null;
     this.onSubmit = onSubmit;
     this.plugin = plugin;
-    this.existingTasks = existingTasks;
+    this.existingTasks = existingTasks.map(t => ({ ...t }));
     this.prefillTime = prefill && typeof prefill.time === "string" ? prefill.time : "";
-    this.editingTask = editTask;
+    this.editingTask = this.existingTasks[existingTasks.indexOf(editTask)] || editTask;
     this.deleteChain = Promise.resolve();
   }
   onOpen() {
@@ -6118,7 +6154,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
     const body = import_obsidian.Platform.isMobile ? this.modalEl.createDiv("mt-editor-body") : this.modalEl;
     const dateInfoEl = body.createDiv("modal-date-info");
     const weekday = [tr("modal.create.weekday.sun"), tr("modal.create.weekday.mon"), tr("modal.create.weekday.tue"), tr("modal.create.weekday.wed"), tr("modal.create.weekday.thu"), tr("modal.create.weekday.fri"), tr("modal.create.weekday.sat")][this.date.getDay()];
-    const holidayInfo = this.plugin.holidayManager.getHolidayInfo(this.date);
+    const holidayInfo = this.plugin.settings.showHoliday && this.plugin.holidayManager.getHolidayInfo(this.date);
     const dateMainEl = dateInfoEl.createDiv("date-main");
     dateMainEl.textContent = tr("modal.create.dateLine", { m: this.date.getMonth() + 1, day: this.date.getDate(), weekday: weekday });
     if (holidayInfo) {
@@ -6253,6 +6289,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
             this.deleteChain = this.deleteChain.then(async () => {
               const deletedLineNumber = task.lineNumber;
               const deletedFilePath = task.filePath;
+              const snapshot = this.existingTasks.map(t => ({ ...t }));
               const res = await this.plugin.taskParser.deleteTask(task);
               if (res) {
                 taskEl.addClass("task-deleting");
@@ -6281,7 +6318,12 @@ var CreateTaskModal = class extends import_obsidian.Modal {
                 const titleEl2 = titleRow.querySelector(".existing-tasks-title");
                 if (titleEl2) titleEl2.textContent = tr("modal.create.existingCount", { n: this.existingTasks.length });
                 renderTasks();
-                this.plugin.showDeleteUndo(task, doc);
+                this.plugin.showDeleteUndo(res.undo, doc, () => {
+                  if (!this.modalEl?.isConnected) return;
+                  this.existingTasks = snapshot;
+                  if (titleEl2) titleEl2.textContent = tr("modal.create.existingCount", { n: snapshot.length });
+                  renderTasks();
+                });
               } else {
                 new import_obsidian.Notice(tr("modal.create.deleteFail"), 3e3);
                 deleteBtn.disabled = false;
@@ -6834,7 +6876,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
           this.close();
         }).catch((err) => {
           console.error(tr("error.createFail"), err);
-          new import_obsidian.Notice(tr("modal.create.fail"), 3e3);
+          new import_obsidian.Notice(this.editingTask ? tr("task.conflict") : tr("modal.create.fail"), 3e3);
           submitTask.submitted = false;
           confirmBtn.disabled = false;
         });
@@ -6844,7 +6886,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
       this.stopViewport = watchEditorViewport(this.containerEl, body);
       this._mtEnableSheetDrag(body);
     } else {
-      win.setTimeout(() => inputEl.focus(), 100);
+      win.setTimeout(() => { if (inputEl.isConnected && !this.modalEl.contains(doc.activeElement)) inputEl.focus(); }, 100);
     }
     confirmBtn.addEventListener("click", submitTask);
     inputEl.addEventListener("keydown", (e) => {
@@ -7003,7 +7045,7 @@ var DEFAULT_SETTINGS = {
 };
 
 var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
-  showDeleteUndo(task, doc) {
+  showDeleteUndo(token, doc, restoreList) {
     if (this.dismissUndo) this.dismissUndo();
     const toast = doc.body.createDiv({ cls: "mt-undo-toast" });
     const dismiss = () => {
@@ -7018,11 +7060,9 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     btn.textContent = tr("task.undo");
     btn.addEventListener("click", async () => {
       btn.disabled = true;
-      const ok = await this.taskParser.createTask(
-        task.filePath, task.content, task.dueDate, !task.time, task.time,
-        task.priority || 0, task.startDate || null, task.category || "", !!task.completed,
-        task.note || "", task.rawLine
-      );
+      const ok = await this.taskParser.undoDelete(token);
+      if (ok) restoreList?.();
+
       dismiss();
       if (!ok) new import_obsidian.Notice(tr("task.undoFail"));
     });
@@ -7031,9 +7071,9 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
   async onload() {
     this.holidayManager = new HolidayManager();
 
+    this.unloaded = false;
     await this.loadSettings();
-    if (this.settings.autoUpdateHolidays) {
-      this.unloaded = false;
+    if (this.settings.autoUpdateHolidays && this.settings.showHoliday) {
       (async () => {
         const currentYear = new Date().getFullYear();
         const years = [currentYear - 1, currentYear, currentYear + 1];
@@ -7073,7 +7113,7 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     this.addCommand({
       id: "refresh-monthly-view",
       name: tr("cmd.refresh"),
-      callback: () => this.refreshView()
+      callback: () => this.refreshView(true)
     });
     this.addCommand({
       id: "toggle-agenda-view",
@@ -7083,30 +7123,23 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     this.settingTab = new MonthlyTasksSettingTab(this.app, this);
     this.addSettingTab(this.settingTab);
     this.refreshTimer = null;
-    const debouncedRefresh = () => {
-      if (this.refreshTimer) window.clearTimeout(this.refreshTimer);
-      this.refreshTimer = window.setTimeout(() => {
-        this.taskParser.invalidateCache();
-        this.refreshView();
-        if (this.settingTab) {
-          this.settingTab.folderOptionsCache = null;
-          this.settingTab.folderOptionsCacheTime = 0;
-        }
-      }, 500);
-    };
+    this.recentWrites = new Map();
+    const debouncedRefresh = () => this.scheduleTaskRefresh(250);
+    const changed = file => this.onTaskFileChange(file);
+
     this.registerEvent(
       this.app.vault.on("modify", (file) => {
         if (file instanceof import_obsidian.TFile && file.extension === "md" && this.isPossibleTaskFile(file)) {
-          this.taskParser.invalidateFile(file);
-          debouncedRefresh();
+          changed(file);
+
         }
       })
     );
     this.registerEvent(
       this.app.vault.on("create", (file) => {
         if (file instanceof import_obsidian.TFile && file.extension === "md" && this.isPossibleTaskFile(file)) {
-          this.taskParser.invalidateFile(file);
-          debouncedRefresh();
+          changed(file);
+
         } else if (file instanceof import_obsidian.TFolder && this.settingTab) {
           this.settingTab.folderOptionsCache = null;
           this.settingTab.folderOptionsCacheTime = 0;
@@ -7130,14 +7163,17 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
       this.app.metadataCache.on("changed", (file) => {
         if (!(file instanceof import_obsidian.TFile) || file.extension !== "md") return;
         if (this.isPossibleTaskFile(file)) {
-          this.taskParser.invalidateFile(file);
-          debouncedRefresh();
+          changed(file);
+
         }
       })
     );
   }
   onunload() {
     this.unloaded = true;
+    this.dismissUndo?.();
+    window.clearTimeout(this.echoTimer);
+    this.recentWrites?.clear();
     if (this.refreshTimer) {
       window.clearTimeout(this.refreshTimer);
       this.refreshTimer = null;
@@ -7206,7 +7242,7 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     this.addCommand({
       id: "refresh-monthly-view",
       name: tr("cmd.refresh"),
-      callback: () => this.refreshView()
+      callback: () => this.refreshView(true)
     });
     this.addCommand({
       id: "toggle-agenda-view",
@@ -7412,13 +7448,55 @@ var MonthlyTasksPlugin = class extends import_obsidian.Plugin {
     this.app.workspace.setActiveLeaf(leaf, { focus: true });
     await leaf.view.toggleViewMode();
   }
-  async refreshView() {
+  async onTaskFileChange(file) {
+    if (this.unloaded) return;
+    const path = file.path;
+    const own = this.recentWrites.get(path);
+    if (own && own.expires > Date.now()) {
+      // 仅忽略与最近一次写入完全相同的回声。读取失败或记录过期时仍然刷新。
+      let text;
+      try { text = await this.app.vault.read(file); } catch { /* 下次解析重试 */ }
+      if (this.unloaded) return;
+      const latest = this.recentWrites.get(path);
+      if (latest && (latest !== own || text === own.text)) return;
+      this.recentWrites.delete(path);
+    }
+    this.taskParser.invalidateFile(file);
+    this.scheduleTaskRefresh(250);
+  }
+  onTaskWrite(file, text) {
+    if (this.unloaded) return;
+    const path = file.path;
+    this.recentWrites.set(path, { text, expires: Date.now() + 1800 });
+    if (this.recentWrites.size > 12) this.recentWrites.delete(this.recentWrites.keys().next().value);
+    window.clearTimeout(this.echoTimer);
+    this.echoTimer = window.setTimeout(() => this.recentWrites.clear(), 2000);
+    this.scheduleTaskRefresh(65);
+  }
+  scheduleTaskRefresh(delay) {
+    if (this.unloaded) return;
+    const due = Date.now() + delay;
+    if (this.refreshTimer && this.refreshDue <= due) return;
+    window.clearTimeout(this.refreshTimer);
+    this.refreshDue = due;
+    this.refreshTimer = window.setTimeout(() => {
+      this.refreshTimer = null;
+      if (this.unloaded) return;
+      if (this.settingTab) this.settingTab.folderOptionsCache = null;
+      this.taskParser.invalidateCache();
+      void this.refreshView(false, true);
+    }, delay);
+  }
+  async refreshView(rebuild = false, incremental = false) {
     const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_MONTHLY);
+    if (!incremental && !rebuild) this.taskParser.invalidateCache();
+    if (rebuild) await this.taskParser.parseAllTasks(true);
     for (const leaf of leaves) {
       const view = leaf.view;
       if (view instanceof MonthlyView) {
         try {
-          await view.refresh(true);
+          const ok = incremental ? await view.renderCalendarGridSafe("tasks") : await view.render();
+          if (!ok && !view.viewClosed && !incremental) new import_obsidian.Notice(tr("view.cell.loadError"));
         } catch (e) {
           console.error(tr("error.refreshView"), e);
         }
@@ -7479,6 +7557,7 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
       this.plugin.settings.showCompletedStrike = value;
       await this.plugin.saveSettings();
       this.plugin._applyStrikeToViews();
+      await this.plugin.refreshView();
     }));
     new import_obsidian.Setting(displayEl).setName(tr("settings.showLunar.name")).setDesc(tr("settings.showLunar.desc")).addToggle((toggle) => toggle.setValue(this.plugin.settings.showLunar).onChange(async (value) => {
       this.plugin.settings.showLunar = value;

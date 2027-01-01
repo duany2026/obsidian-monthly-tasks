@@ -4,6 +4,10 @@
 
 安装：Obsidian 设置 → 第三方插件 → 浏览，搜「Monthly Tasks」→ 安装启用。手动安装 / BRAT 方式见[文末](#安装)。
 
+**写入保护**：删除后 6 秒内可恢复原文；若删除后笔记又有修改，撤销会停止，避免覆盖新内容。出现冲突请刷新再编辑。如果提示移动状态未确认，先核对源文件和目标文件，不要立即重复提交。
+
+**跨月改期**：任务列表中的顶层任务会携带紧随其后、缩进明确的子列表迁移，子项日期不变。单独改子项日期时保留原父子位置。混合缩进正文或结构不明确时，请在笔记中手动移动。普通笔记内任务始终原位修改。
+
 ## Monthly Tasks
 
 Monthly Tasks is a TickTick-style task calendar for Obsidian: month grid, week, or a three-day hour-by-hour timeline, with Chinese lunar dates, statutory holidays and make-up workdays marked. Tasks are plain Obsidian checklist lines in Markdown notes — no database, no account. The interface follows Obsidian's language (Simplified Chinese / Traditional Chinese / English); the view title and commands stay in Chinese.

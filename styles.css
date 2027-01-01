@@ -4942,3 +4942,24 @@ body.is-phone .modal-container .modal.category-filter-modal {
 	touch-action: none;
 	padding-top: 8px;
 }
+
+/* 窄分栏按视图宽度适配，不改变独立弹窗和其他插件。 */
+.monthly-tasks-container.mt-narrow { padding: 4px; }
+.mt-scope.mt-narrow .monthly-header { padding: 6px 4px; gap: 3px; flex-wrap: wrap; margin-bottom: 6px; }
+.mt-scope.mt-narrow .header-btn-group { gap: 3px; }
+.mt-scope.mt-narrow .nav-btn { width: 28px; height: 28px; }
+.mt-scope.mt-narrow .month-title { font-size: 15px; padding: 4px; margin: 0 2px; }
+.mt-scope.mt-narrow .today-btn { font-size: 11px; padding: 4px 6px; }
+.mt-scope.mt-narrow .day-cell { min-width: 0; }
+.mt-scope.mt-narrow .weekday-cell { font-size: 11px; padding-inline: 0; }
+.mt-scope .tg-block { min-height: 20px; }
+.mt-editor-host .mt-editor-body { min-width: 0; scroll-padding-block: 6px; }
+.mt-editor-host .mt-editor-body textarea { max-height: min(140px, 25vh); }
+@media (max-height: 420px) {
+  .mt-editor-host .modal-buttons { margin-top: 0; padding-block: 4px; }
+  .mt-editor-host .mt-modal-grabber { padding-top: 5px; }
+  .mt-editor-host .modal-date-info { padding-block: 4px; }
+}
+.mt-scope :is(.day-cell,.task-item,.more-tasks,.tg-block,.tg-allday-item,.tg-day-head,.agenda-text):focus-visible {
+  outline: 2px solid var(--interactive-accent); outline-offset: -2px;
+}

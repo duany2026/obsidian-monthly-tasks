@@ -56,6 +56,7 @@ jobs:
       - name: 校验移动端手势行为（长按添加 / 弹窗下滑关闭）
         run: |
           set -euo pipefail
+          node scripts/check-data.mjs
           node scripts/check-gestures.mjs
 
       - name: 校验 i18n 三语词典完整
