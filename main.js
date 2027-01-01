@@ -200,7 +200,7 @@ var I18N = {
     "modal.create.to": "至",
     "modal.create.toggleComplete": "切换完成状态",
     "modal.create.toggleFail": "操作失败，该任务可能已被修改，将刷新列表",
-    "modal.create.viewAll": "查看全部 {n} 个任务 ▾",
+    "modal.create.viewAll": "查看全部 {n} 个任务",
     "modal.create.weekday.fri": "周五",
     "modal.create.weekday.mon": "周一",
     "modal.create.weekday.sat": "周六",
@@ -532,7 +532,7 @@ var I18N = {
     "modal.create.to": "至",
     "modal.create.toggleComplete": "切換完成狀態",
     "modal.create.toggleFail": "操作失敗，該任務可能已被修改，將重新整理列表",
-    "modal.create.viewAll": "檢視全部 {n} 個任務 ▾",
+    "modal.create.viewAll": "檢視全部 {n} 個任務",
     "modal.create.weekday.fri": "週五",
     "modal.create.weekday.mon": "週一",
     "modal.create.weekday.sat": "週六",
@@ -864,7 +864,7 @@ var I18N = {
     "modal.create.to": "to",
     "modal.create.toggleComplete": "Toggle completion status",
     "modal.create.toggleFail": "That didn't work — the task may have changed; refreshing",
-    "modal.create.viewAll": "View all {n} tasks ▾",
+    "modal.create.viewAll": "View all {n} tasks",
     "modal.create.weekday.fri": "Friday",
     "modal.create.weekday.mon": "Monday",
     "modal.create.weekday.sat": "Saturday",
@@ -6360,6 +6360,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
         });
         if (this.existingTasks.length > LIMIT) {
           const moreEl = tasksListEl.createDiv("existing-tasks-more");
+          moreEl.setAttribute("aria-expanded", String(showAll));
           moreEl.textContent = showAll ? tr("modal.create.collapse") : tr("modal.create.viewAll", { n: this.existingTasks.length });
           moreEl.addEventListener("click", () => {
             showAll = !showAll;
@@ -6638,10 +6639,12 @@ var CreateTaskModal = class extends import_obsidian.Modal {
         } catch { }
       };
       const navRow = popup.createDiv("date-picker-nav");
-      const prevBtn = navRow.createEl("button", { cls: "picker-nav-btn", text: "◀" });
+      const prevBtn = navRow.createEl("button", { cls: "picker-nav-btn", attr: {"aria-label":tr("view.header.prevMonth"),type:"button"} });
+      setSvgIcon(prevBtn, ICON_CHEVRON_LEFT);
       const yearSelect = navRow.createEl("select", { cls: "picker-select picker-select-year" });
       const monthSelect = navRow.createEl("select", { cls: "picker-select picker-select-month" });
-      const nextBtn = navRow.createEl("button", { cls: "picker-nav-btn", text: "▶" });
+      const nextBtn = navRow.createEl("button", { cls: "picker-nav-btn", attr: {"aria-label":tr("view.header.nextMonth"),type:"button"} });
+      setSvgIcon(nextBtn, ICON_CHEVRON_RIGHT);
       for (let y = Math.max(PICKER_MIN_YEAR, pickerYear - 1); y <= Math.min(PICKER_MAX_YEAR, pickerYear + 1); y++) {
         const opt = yearSelect.createEl("option", { value: String(y), text: tr("modal.date.yearSuffix", { y: y }) });
         if (y === pickerYear) opt.selected = true;
@@ -6815,7 +6818,7 @@ var CreateTaskModal = class extends import_obsidian.Modal {
       const apply = () => {
         hidden.forEach((c) => { c.style.display = open ? "" : "none"; });
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.textContent = open ? tr("modal.create.collapse") + " ⌃" : tr("modal.create.catMore") + " " + hidden.length + " ⌄";
+        toggle.textContent = open ? tr("modal.create.collapse") : tr("modal.create.catMore") + " " + hidden.length;
         toggle.toggleClass("is-open", open);
       };
       toggle.addEventListener("click", (e) => {

@@ -1622,12 +1622,51 @@ body:not(.is-mobile) .modal-container.mt-modal-host .modal-bg {
 	border: 1px solid #e2e8f0;
 }
 
+.date-picker-popup.mt-scope .date-picker-nav {
+	width:100%; max-width:none; height:auto; min-height:34px; gap:4px;
+}
+.date-picker-popup.mt-scope .date-picker-nav .picker-select {
+	box-sizing:border-box; min-width:0; padding-inline:3px; text-align:center; text-align-last:center; height:36px;
+}
+.date-picker-popup.mt-scope .picker-select-year { width:6.3em; }
+.date-picker-popup.mt-scope .picker-select-month { width:4.7em; }
+.mt-scope {
+  --mt-small-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.theme-dark .mt-scope {
+  --mt-small-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23adb5bf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.date-picker-popup.mt-scope .date-picker-nav select.picker-select {
+  appearance:none; padding-inline:4px 23px; background-image:var(--mt-small-chevron); background-size:16px 16px;
+  background-position:right 5px center; background-repeat:no-repeat; background-blend-mode:normal;
+}
+.date-picker-popup.mt-scope .date-picker-nav select.picker-select:focus-visible { outline:2px solid var(--interactive-accent); outline-offset:-2px; }
+.mt-scope :is(.category-more-btn,.existing-tasks-more)::after {
+  content:""; display:inline-block; width:16px; height:16px; vertical-align:middle; margin-inline-start:3px;
+  background:var(--mt-small-chevron) center / contain no-repeat; pointer-events:none;
+}
+.mt-scope :is(.category-more-btn,.existing-tasks-more)[aria-expanded=true]::after { transform:rotate(180deg); }
 :where(.mt-scope) .date-picker-nav {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
 	margin-bottom: 12px;
+}
+.mt-scope :is(.nav-btn.prev-btn,.nav-btn.next-btn,.picker-nav-btn) svg {
+	width:20px; height:20px; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
+}
+.mt-scope .date-picker-nav button.picker-nav-btn {
+	display:inline-flex; align-items:center; justify-content:center; flex:none; width:34px; height:34px; padding:0; box-shadow:none; border-radius:10px; color:var(--text-muted); background:transparent;
+}
+.mt-scope .date-picker-nav button.picker-nav-btn:active { background:var(--background-modifier-hover); }
+@media (hover:hover) {
+	.mt-scope .date-picker-nav button.picker-nav-btn:hover { background:var(--background-modifier-hover); color:var(--text-normal); }
+}
+.is-mobile .mt-scope .date-picker-nav button.picker-nav-btn { width:40px; height:44px; }
+.mt-scope .date-picker-nav button.picker-nav-btn:focus-visible { outline:2px solid var(--interactive-accent); outline-offset:-2px; }
+@media (hover:none) {
+	.mt-scope .date-picker-nav button.picker-nav-btn:hover:not(:active) { background:transparent; color:var(--text-muted); }
 }
 :where(.mt-scope) .picker-nav-btn {
 	background: none;
