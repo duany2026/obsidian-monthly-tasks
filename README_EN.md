@@ -16,7 +16,12 @@ Requires Obsidian 0.15.0 or later on desktop or mobile. The interface follows Ob
 
 **Task source controls discovery, not write access.** Task-list files only is the default for new users. Entire vault also includes dated checklists from ordinary notes. In both modes, checking, editing and deleting change the source note. Deletion can be undone for six seconds if the source has not changed.
 
-Use the storage dialog to select a preferred folder and yearly or monthly archives. Existing matching files may be reused in other folders. Changing preferences does not move old notes. English archives use `Tasks/Tasks YYYY.md` or `Tasks/Tasks YYYY-MM.md`. Chinese archive names are recognized too.
+In plugin settings, open **Data and storage → Change**, choose a folder and a yearly or monthly archive period, then save.
+
+- The folder is a preference for new files. An existing task file for the same period in another folder takes precedence.
+- The period applies to new tasks only. Changing either setting leaves existing files in place and older tasks visible.
+
+English archives use `Tasks/Tasks YYYY.md` or `Tasks/Tasks YYYY-MM.md`. Chinese archive names are recognized too.
 
 ```markdown
 - [ ] Finish report 📅 2026-04-22
