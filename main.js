@@ -236,7 +236,7 @@ var I18N = {
     "notice.settingsBackup": "设置读取失败，已回退默认值；原文件已另存为 data.corrupt-时间戳.json，需要时可手动恢复",
     "notice.settingsBackupFail": "无法备份损坏的设置文件，已取消保存以保护原文件；请检查插件目录的文件权限与磁盘空间",
     "notice.settingsSaveFail": "设置保存失败，请检查磁盘空间与文件权限",
-    "settings.archive.desc": "决定新任务写入哪个文件。切换后不影响已有文件，历史任务仍会全部显示。",
+    "settings.archive.desc": "仅影响新任务，历史任务仍可查看。",
     "settings.archive.month": "按月（{file}）",
     "settings.archive.year": "按年（{file}）",
     "settings.autoHoliday.desc": "启动时预取节假日，浏览其他年份时按需获取。",
@@ -258,7 +258,7 @@ var I18N = {
     "settings.firstDow.name": "每周第一天",
     "settings.folder.dead": "{folder}（已失效）",
     "settings.folder.default": "默认（任务）",
-    "settings.folder.desc": "新建任务列表文件时优先使用此文件夹。如果这里没有对应年份或月份的文件，插件会先查找并使用其他文件夹中已有的对应文件。更改位置不会移动旧文件。",
+    "settings.folder.desc": "新文件优先存这里。其他目录有同一时期的文件时会优先沿用，不移动旧文件。",
     "settings.hideStrike.desc": "同时隐藏已完成任务的过期标记。",
     "settings.hideStrike.name": "已完成隐藏删除线",
     "settings.loading": "加载中...",
@@ -568,7 +568,7 @@ var I18N = {
     "notice.settingsBackup": "設定讀取失敗，已回退預設值；原檔案已另存為 data.corrupt-時間戳.json，需要時可手動還原",
     "notice.settingsBackupFail": "無法備份損毀的設定檔，已取消儲存以保護原檔；請檢查外掛目錄的檔案權限與磁碟空間",
     "notice.settingsSaveFail": "設定儲存失敗，請檢查磁碟空間與檔案權限",
-    "settings.archive.desc": "決定新任務寫入哪個檔案。切換後不影響已有檔案，歷史任務仍會全部顯示。",
+    "settings.archive.desc": "僅影響新任務，歷史任務仍可查看。",
     "settings.archive.month": "按月（{file}）",
     "settings.archive.year": "按年（{file}）",
     "settings.autoHoliday.desc": "啟動時預取節假日，瀏覽其他年份時按需取得。",
@@ -590,7 +590,7 @@ var I18N = {
     "settings.firstDow.name": "每週第一天",
     "settings.folder.dead": "{folder}（已失效）",
     "settings.folder.default": "預設（任務）",
-    "settings.folder.desc": "新增任務列表檔案時優先使用此資料夾。如果這裡沒有對應年份或月份的檔案，外掛會先尋找並使用其他資料夾中已有的對應檔案。變更位置不會移動舊檔案。",
+    "settings.folder.desc": "新檔案優先存這裡。其他目錄有同一時期的檔案時會優先沿用，不移動舊檔案。",
     "settings.hideStrike.desc": "同時隱藏已完成任務的逾期標記。",
     "settings.hideStrike.name": "已完成隱藏刪除線",
     "settings.loading": "載入中…",
@@ -900,7 +900,7 @@ var I18N = {
     "notice.settingsBackup": "Settings failed to load and reverted to defaults; the original file was preserved as data.corrupt-<timestamp>.json",
     "notice.settingsBackupFail": "The damaged settings file could not be backed up. Saving was cancelled to protect it; check plugin-folder permissions and disk space",
     "notice.settingsSaveFail": "Couldn't save settings — check disk space and file permissions",
-    "settings.archive.desc": "Which file new tasks are written to. Switching doesn't affect existing files; history still shows.",
+    "settings.archive.desc": "Applies to new tasks. History stays visible.",
     "settings.archive.month": "By Month ({file})",
     "settings.archive.year": "By Year ({file})",
     "settings.autoHoliday.desc": "Fetch holidays at startup and load other years as needed.",
@@ -922,7 +922,7 @@ var I18N = {
     "settings.firstDow.name": "First Day of Week",
     "settings.folder.dead": "{folder} (missing)",
     "settings.folder.default": "Default (Tasks)",
-    "settings.folder.desc": "Preferred folder for new task lists. If no file here matches the year or month, an existing match elsewhere is used before creating a file. Changing this setting does not move files.",
+    "settings.folder.desc": "New files go here. Matching files elsewhere are reused, not moved.",
     "settings.hideStrike.desc": "Also hide overdue markers on completed tasks.",
     "settings.hideStrike.name": "Hide Strikethrough for Completed",
     "settings.loading": "Loading…",
@@ -7859,6 +7859,7 @@ var MonthlyTasksSettingTab = class extends import_obsidian.PluginSettingTab {
     const preview = () => pending.setText(tr("settings.pendingPath") + ": " + describe());
     preview();
     const actions = new import_obsidian.Setting(taskEl);
+    actions.settingEl.addClass("mt-storage-actions");
     actions.addButton(b => b.setButtonText(tr("settings.discard")).onClick(close));
     actions.addButton(b => b.setCta().setButtonText(tr("settings.confirmStorage")).onClick(async () => {
       if (taskEl.inert) return;

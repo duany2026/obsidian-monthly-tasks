@@ -5008,3 +5008,32 @@ body.is-phone .modal-container .modal.category-filter-modal {
 .mt-config :is(.setting-item-info,.setting-item-control,input,select) { min-width:0; max-width:100%; }
 .mt-config .setting-item-control { flex-wrap:wrap; }
 .mt-config .pref-path { color:var(--text-muted); font-size:var(--font-ui-small); }
+
+/* Storage settings only; leave views and editors unchanged. */
+.modal:has(.mt-config) {border-radius:16px;color:var(--text-normal)}
+.mt-config {container-type:inline-size}
+.mt-config .pref-path {margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
+.mt-config .setting-item {min-width:0;gap:8px;flex-wrap:wrap}
+.mt-config .setting-item-info {flex:1 1 12em;margin-inline-end:0}
+.mt-config .setting-item-control {flex:1 1 15em;gap:6px}
+.mt-config .setting-item-description:empty,.mt-config .mt-storage-actions .setting-item-info {display:none}
+.mt-config .setting-item-control :is(input[type=text],select) {width:100%;min-width:0;box-sizing:border-box;font-size:var(--font-ui-medium);text-overflow:ellipsis}
+.mt-config .setting-item-control button {min-height:36px;border-radius:9px}
+.mt-config .setting-item-control:has(:is(input,select) ~ button) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.mt-config .setting-item-control :is(input,select) ~ button {width:auto;padding-inline:12px;white-space:nowrap}
+.mt-config .mt-storage-actions {position:static}
+.mt-config .mt-storage-actions .setting-item-control {flex-flow:row nowrap;justify-content:flex-end}
+.mt-config .mt-storage-actions .setting-item-control button {width:auto;min-width:0}
+.is-mobile .mt-config .setting-item {padding-block:8px;gap:5px}
+.is-mobile .mt-config .setting-item .setting-item-control :is(input[type=text],select,button) {height:max(44px,2.65em);font-size:max(16px,var(--font-ui-medium,16px));border-radius:10px}
+.mt-config .setting-item .setting-item-control :is(input,select):focus {outline:2px solid var(--interactive-accent);outline-offset:-2px;box-shadow:none}
+@container (max-width:480px) {
+ .mt-config .setting-item {display:flex;flex-direction:column;align-items:stretch}
+ .mt-config .setting-item :is(.setting-item-info,.setting-item-control) {flex:0 0 auto;margin:0;width:100%}
+}
+.mt-config .setting-item .setting-item-control select {
+  appearance:none;-webkit-appearance:none;padding-inline:12px 36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23747474' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:right 12px center;background-size:16px 16px;background-blend-mode:normal;background-repeat:no-repeat;
+}
+.theme-dark .mt-config .setting-item-control select:is(.dropdown,select) {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23b2b2b2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(forced-colors:active){.mt-config .setting-item-control select:is(.dropdown,select){appearance:auto;background-image:none!important;padding-inline:6px}}
